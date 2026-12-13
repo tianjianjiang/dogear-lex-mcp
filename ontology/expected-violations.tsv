@@ -1,0 +1,5 @@
+node	shape	path	constraint
+ctl:noLocator	dg:SuccessCriterionShape	dg:locator	MinCount
+ctl:twoLocators	dg:SuccessCriterionShape	dg:locator	MaxCount
+ctl:wrongDocument	dg:SuccessCriterionShape	dg:locator	Pattern
+ctl:wrongDatatype	dg:SuccessCriterionShape	dg:locator	Datatype

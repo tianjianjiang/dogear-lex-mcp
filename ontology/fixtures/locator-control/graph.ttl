@@ -1,0 +1,17 @@
+@prefix dg: <https://github.com/tianjianjiang/dogear-lex-mcp/ontology#> .
+@prefix ctl: <https://github.com/tianjianjiang/dogear-lex-mcp/locator-control#> .
+
+ctl:first a dg:SuccessCriterion ;
+    dg:locator "docs/intent.md#first-v0.1.0-sha256-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" .
+
+ctl:firstAgain a dg:SuccessCriterion ;
+    dg:locator "docs/intent.md#first-v0.1.0-sha256-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" .
+
+ctl:outOfSection a dg:SuccessCriterion ;
+    dg:locator "docs/intent.md#something-v0.1.0-sha256-cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc" .
+
+ctl:missingAnchor a dg:SuccessCriterion ;
+    dg:locator "docs/intent.md#first-v0.1.0-sha256-dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" .
+
+ctl:lineLocator a dg:SuccessCriterion ;
+    dg:locator "docs/intent.md#line=4,5" .

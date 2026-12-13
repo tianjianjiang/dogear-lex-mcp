@@ -1,0 +1,6 @@
+source	locator	kind	subjects	object
+I01	https://github.com/tianjianjiang/smith/blob/f7d3128523f567d94b9869dbca369b6d90013d12/smith-sdlc/SKILL.md#L71; http://purl.obolibrary.org/obo/IAO_0000005	subclass-of	dg:SuccessCriterion	obo:IAO_0000005
+I02	docs/intent.md#no-legal-advice-v0.1.0-sha256-187efa75f96bdbcefa00168d83ed91dcb1e694c064ca84d5c8d5395fab2894a7	never-relates	dg:DogearServer	dg:produces dg:LegalAdvice
+I03	docs/intent.md#version-and-force-stated-v0.1.0-sha256-32a1b270b8fc4a4d353880a5eaa06cfad193beed3eef4207ef68bc8e9618bcfb	must-relate	dg:CarriedLawText	dg:states dg:VersionStatement
+I04	docs/intent.md#version-and-force-stated-v0.1.0-sha256-32a1b270b8fc4a4d353880a5eaa06cfad193beed3eef4207ef68bc8e9618bcfb	must-relate	dg:CarriedLawText	dg:states dg:InForceStatement
+I05	docs/intent.md#no-reply-cut-off-v0.1.0-sha256-34a3533abf5dfe3e5bdb42d67925dc47ed21b8dd6191f67ff26a22f1f03f5f33	must-relate	dg:CutOffReply	dg:offers dg:Continuation

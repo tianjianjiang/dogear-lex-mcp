@@ -1,0 +1,33 @@
+# Intent: locator control
+
+## Success criteria
+
+<a name="first-v0.1.0-sha256-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"></a>
+### First
+
+First criterion.
+
+<a name="second-v0.1.0-sha256-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"></a>
+### Second
+
+Second criterion.
+
+### Third without an anchor
+
+Third criterion.
+
+## Out of scope
+
+<a name="something-v0.1.0-sha256-cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"></a>
+### Something
+
+Something.
+
+### Something else without an anchor
+
+Something else.
+
+```markdown
+<a name="fenced-v0.1.0-sha256-ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"></a>
+### Fenced example
+```

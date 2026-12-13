@@ -1,0 +1,7 @@
+@prefix dg: <https://github.com/tianjianjiang/dogear-lex-mcp/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ctl: <https://github.com/tianjianjiang/dogear-lex-mcp/unsatisfiable-control#> .
+
+ctl:Empty a owl:Class ;
+    rdfs:subClassOf dg:DogearServer , [ a owl:Class ; owl:complementOf dg:DogearServer ] .
