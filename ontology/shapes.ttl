@@ -1,0 +1,13 @@
+@prefix dg: <https://github.com/tianjianjiang/dogear-lex-mcp/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dg:SuccessCriterionShape a sh:NodeShape ;
+    sh:targetClass dg:SuccessCriterion ;
+    sh:property [
+        sh:path dg:locator ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^docs/intent\\.md#[a-z0-9]+(-[a-z0-9]+)*-v[0-9]+\\.[0-9]+\\.[0-9]+-sha256-[0-9a-f]{64}$" ;
+    ] .

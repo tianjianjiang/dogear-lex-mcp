@@ -1,0 +1,3 @@
+source	locator	check	why the graph cannot hold it	where it runs
+X02	docs/intent.md#second-v0.1.0-sha256-dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd	control	control	control
+X03	https://example.org/only-a-url	control	control	control

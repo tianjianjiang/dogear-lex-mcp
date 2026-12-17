@@ -1,0 +1,2 @@
+verify-anchors: docs/intent.md:3: anchor planted-v0.1.0-sha256-0000000000000000000000000000000000000000000000000000000000000000 does not match its section, whose SHA-256 is 79cf42bdba01dcd08eba7d2e10c0ed42b2027994c8c08f4b43885644c8f44b05
+verify-anchors: docs/intent.md:7: document reference docs/intent.md lacks the anchor missing-v0.1.0-sha256-1111111111111111111111111111111111111111111111111111111111111111

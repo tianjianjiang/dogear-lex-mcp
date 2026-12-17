@@ -1,0 +1,14 @@
+@prefix dg: <https://github.com/tianjianjiang/dogear-lex-mcp/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ctl: <https://github.com/tianjianjiang/dogear-lex-mcp/shacl-control#> .
+
+ctl:noLocator a dg:SuccessCriterion .
+
+ctl:twoLocators a dg:SuccessCriterion ;
+    dg:locator "docs/intent.md#one-v0.1.0-sha256-0000000000000000000000000000000000000000000000000000000000000000" , "docs/intent.md#two-v0.1.0-sha256-0000000000000000000000000000000000000000000000000000000000000000" .
+
+ctl:wrongDocument a dg:SuccessCriterion ;
+    dg:locator "docs/spec.md#one-v0.1.0-sha256-0000000000000000000000000000000000000000000000000000000000000000" .
+
+ctl:wrongDatatype a dg:SuccessCriterion ;
+    dg:locator "docs/intent.md#one-v0.1.0-sha256-0000000000000000000000000000000000000000000000000000000000000000"^^xsd:anyURI .

@@ -1,0 +1,7 @@
+# Intent: anchor control
+
+<a name="planted-v0.1.0-sha256-0000000000000000000000000000000000000000000000000000000000000000"></a>
+## Planted
+
+A section whose anchor carries a wrong hash, citing a missing anchor:
+`docs/intent.md#missing-v0.1.0-sha256-1111111111111111111111111111111111111111111111111111111111111111`.

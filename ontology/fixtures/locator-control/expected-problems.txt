@@ -1,0 +1,10 @@
+criterion heading in docs/intent.md without an individual: second-v0.1.0-sha256-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+criterion with more than one individual: first-v0.1.0-sha256-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+decision-axioms.tsv X01: 'docs/intent.md#L5' is a malformed anchor reference, expected a URL or docs/intent.md#«anchor id»
+decision-axioms.tsv X04: row cites a missing anchor: docs/intent.md#fenced-v0.1.0-sha256-ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+heading in docs/intent.md without an anchor: ### Something else without an anchor
+heading in docs/intent.md without an anchor: ### Third without an anchor
+individual cites a missing anchor: docs/intent.md#first-v0.1.0-sha256-dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+individual locator 'docs/intent.md#line=4,5' is a malformed anchor reference, expected docs/intent.md#«anchor id»
+individual without a criterion in docs/intent.md: docs/intent.md#something-v0.1.0-sha256-cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+out-of-graph-checks.tsv X02: row cites a missing anchor: docs/intent.md#second-v0.1.0-sha256-dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd

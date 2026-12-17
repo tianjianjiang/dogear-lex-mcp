@@ -1,0 +1,95 @@
+@prefix dg: <https://github.com/tianjianjiang/dogear-lex-mcp/ontology#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://github.com/tianjianjiang/dogear-lex-mcp/ontology> a owl:Ontology ;
+    rdfs:label "dogear-lex-mcp intent ontology" .
+
+obo:IAO_0000005 a owl:Class ;
+    rdfs:label "objective specification" .
+
+dg:SuccessCriterion a owl:Class ;
+    rdfs:label "success criterion" ;
+    rdfs:subClassOf obo:IAO_0000005 .
+
+dg:DogearServer a owl:Class ;
+    rdfs:label "the dogear-lex-mcp server" ;
+    rdfs:subClassOf [ a owl:Class ;
+        owl:complementOf [ a owl:Restriction ;
+            owl:onProperty dg:produces ;
+            owl:someValuesFrom dg:LegalAdvice ] ] .
+
+dg:LegalAdvice a owl:Class ;
+    rdfs:label "legal advice or judgment of any kind, such as how a law applies to a reader's situation, whether a contract or situation complies with a law, or which version of a law governs a case" .
+
+dg:Reply a owl:Class ;
+    rdfs:label "reply" .
+
+dg:CarriedLawText a owl:Class ;
+    rdfs:label "the text of one law as carried in one reply, which the reply describes" ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty dg:states ; owl:someValuesFrom dg:VersionStatement ] ,
+        [ a owl:Restriction ; owl:onProperty dg:states ; owl:someValuesFrom dg:InForceStatement ] .
+
+dg:CutOffReply a owl:Class ;
+    rdfs:label "reply cut off before its end" ;
+    rdfs:subClassOf dg:Reply ,
+        [ a owl:Restriction ; owl:onProperty dg:offers ; owl:someValuesFrom dg:Continuation ] .
+
+dg:VersionStatement a owl:Class ;
+    rdfs:label "statement, attached to the carried text of one law in a reply, of which version of that law the text is" .
+
+dg:InForceStatement a owl:Class ;
+    rdfs:label "statement, attached to the carried text of one law in a reply, of whether that version of that law is in force on the day of reading" .
+
+dg:Continuation a owl:Class ;
+    rdfs:label "way to read the rest of the reply that offers it" .
+
+dg:produces a owl:ObjectProperty ;
+    rdfs:label "produces" .
+
+dg:states a owl:ObjectProperty ;
+    rdfs:label "has attached, in the reply that carries it, the statement" .
+
+dg:offers a owl:ObjectProperty ;
+    rdfs:label "offers" .
+
+dg:locator a owl:DatatypeProperty ;
+    rdfs:label "locator" .
+
+dg:criterion01 a dg:SuccessCriterion ;
+    dg:locator "docs/intent.md#comparison-set-fixed-first-v0.1.0-sha256-a2acb5b7af8a0070296bf2aaac8e1aa6dade0fcce7acce5fca6be1bc2f6157c0" .
+
+dg:criterion02 a dg:SuccessCriterion ;
+    dg:locator "docs/intent.md#small-footprint-before-reading-v0.1.0-sha256-4c1031d67013fc1234076df0ab5f37c3797763b20ef0a5d533ac20a529af380e" .
+
+dg:criterion03 a dg:SuccessCriterion ;
+    dg:locator "docs/intent.md#contents-first-then-one-part-v0.1.0-sha256-0c1c512e1b3891606f2afa6cdf26e4de81c0035b6f01c2b950aa47fb8066b95f" .
+
+dg:criterion04 a dg:SuccessCriterion ;
+    dg:locator "docs/intent.md#less-text-to-reach-the-answer-v0.1.0-sha256-1a3ae3a29229ce6b14f3095b9709f888f6d766ff71d9ffc62ee711336646a0ac" .
+
+dg:criterion05 a dg:SuccessCriterion ;
+    dg:locator "docs/intent.md#every-item-once-in-order-v0.1.0-sha256-d8db155c299b8e7c39e8ec2ada37bd5fc9f83999457b6965b780f5de7d8393d7" .
+
+dg:criterion06 a dg:SuccessCriterion ;
+    dg:locator "docs/intent.md#whole-law-with-nothing-left-out-v0.1.0-sha256-28e0d6f1f43599960f9c2d5c5522d9193a7d0aee671e59e0c8357887d44dab61" .
+
+dg:criterion07 a dg:SuccessCriterion ;
+    dg:locator "docs/intent.md#no-reply-cut-off-v0.1.0-sha256-34a3533abf5dfe3e5bdb42d67925dc47ed21b8dd6191f67ff26a22f1f03f5f33" .
+
+dg:criterion08 a dg:SuccessCriterion ;
+    dg:locator "docs/intent.md#return-to-the-same-place-later-v0.1.0-sha256-c6f3a9096eb2154c5691dcab2735de0e1b5dfe88a417ba2c3cc1b674875b28ef" .
+
+dg:criterion09 a dg:SuccessCriterion ;
+    dg:locator "docs/intent.md#version-and-force-stated-v0.1.0-sha256-32a1b270b8fc4a4d353880a5eaa06cfad193beed3eef4207ef68bc8e9618bcfb" .
+
+dg:criterion10 a dg:SuccessCriterion ;
+    dg:locator "docs/intent.md#one-way-to-continue-v0.1.0-sha256-4b92f01a639c252640c402c136c2da73e0616316dfd8aedb882a7a82b8707dee" .
+
+dg:criterion11 a dg:SuccessCriterion ;
+    dg:locator "docs/intent.md#works-behind-gateways-v0.1.0-sha256-628b27355f25c95a74eac613c5f270199e7eb355ca7f825e5e43ff3cbdc90dd6" .
+
+dg:criterion12 a dg:SuccessCriterion ;
+    dg:locator "docs/intent.md#reading-guide-helps-v0.1.0-sha256-58954e0b5886aac23f79ab426bed0e18c4e9fad3c07c01ebc975cfe847f7c555" .

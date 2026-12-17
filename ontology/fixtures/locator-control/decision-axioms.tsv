@@ -1,0 +1,3 @@
+source	locator	kind	subjects	object
+X01	docs/intent.md#L5	subclass-of	dg:A	dg:B
+X04	docs/intent.md#fenced-v0.1.0-sha256-ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff	subclass-of	dg:A	dg:B

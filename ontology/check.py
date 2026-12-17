@@ -1,0 +1,212 @@
+import contextlib
+import re
+import sys
+import tempfile
+from pathlib import Path
+
+import rdflib
+
+HERE = Path(__file__).resolve().parent
+REPOSITORY = HERE.parent
+DG = rdflib.Namespace("https://github.com/tianjianjiang/dogear-lex-mcp/ontology#")
+CTL = "https://github.com/tianjianjiang/dogear-lex-mcp/shacl-control#"
+SH = rdflib.Namespace("http://www.w3.org/ns/shacl#")
+INTENT = "docs/intent.md"
+CRITERIA_HEADING = "## Success criteria"
+ANCHOR_ID = r"[a-z0-9]+(?:-[a-z0-9]+)*-v[0-9]+\.[0-9]+\.[0-9]+-sha256-[0-9a-f]{64}"
+ANCHOR_LINE = re.compile(rf'^<a name="({ANCHOR_ID})"></a>$')
+REFERENCE = re.compile(rf"^{re.escape(INTENT)}#({ANCHOR_ID})$")
+
+
+TABLE_HEADERS = {
+    "decision-axioms.tsv": "source\tlocator\tkind\tsubjects\tobject",
+    "out-of-graph-checks.tsv": "source\tlocator\tcheck\twhy the graph cannot hold it\twhere it runs",
+    "expected-violations.tsv": "node\tshape\tpath\tconstraint",
+}
+
+
+def table_body(path):
+    lines = path.read_text(encoding="utf-8").splitlines()
+    if not lines or lines[0] != TABLE_HEADERS[path.name]:
+        sys.exit(f"{path}: the first line is not the header {TABLE_HEADERS[path.name]!r}")
+    return [line for line in lines[1:] if line.strip()]
+
+
+def merged_graph(paths):
+    graph = rdflib.Graph()
+    for path in paths:
+        graph.parse(HERE / path, format="turtle")
+    return graph
+
+
+@contextlib.contextmanager
+def temporary_directory_holding_only_hermit_input():
+    shared = tempfile.tempdir
+    with tempfile.TemporaryDirectory() as private:
+        tempfile.tempdir = private
+        try:
+            yield
+        finally:
+            tempfile.tempdir = shared
+
+
+@temporary_directory_holding_only_hermit_input()
+def run_hermit(paths):
+    import owlready2
+
+    with tempfile.NamedTemporaryFile(suffix=".nt", delete=False) as handle:
+        merged_graph(paths).serialize(handle.name, format="nt", encoding="utf-8")
+        ntriples_path = handle.name
+    world = owlready2.World()
+    with open(ntriples_path, "rb") as source:
+        ontology = world.get_ontology("https://github.com/tianjianjiang/dogear-lex-mcp/ontology").load(
+            fileobj=source, format="ntriples")
+    try:
+        with ontology:
+            owlready2.sync_reasoner_hermit(world, infer_property_values=False, debug=0)
+    except owlready2.OwlReadyInconsistentOntologyError:
+        print("HermiT: INCONSISTENT")
+        return 2
+    unsatisfiable = [cls.iri for cls in world.inconsistent_classes()]
+    print(f"HermiT: consistent; unsatisfiable classes: {unsatisfiable}")
+    return 1 if unsatisfiable else 0
+
+
+def shacl_report(paths):
+    import pyshacl
+
+    shapes = merged_graph(["shapes.ttl"])
+    conforms, report, _ = pyshacl.validate(merged_graph(paths), shacl_graph=shapes, inference="none")
+    return conforms, report, shapes
+
+
+def run_shacl(paths):
+    conforms, _, _ = shacl_report(paths)
+    print(f"SHACL: conforms {conforms}")
+    return 0 if conforms else 1
+
+
+def run_shacl_negative(paths):
+    _, report, shapes = shacl_report(paths)
+    found = set()
+    for result in report.subjects(rdflib.RDF.type, SH.ValidationResult):
+        node = str(report.value(result, SH.focusNode))
+        source = report.value(result, SH.sourceShape)
+        shape = str(shapes.value(predicate=SH.property, object=source) or source)
+        path = str(report.value(result, SH.resultPath))
+        component = str(report.value(result, SH.sourceConstraintComponent)).rsplit("#", 1)[1]
+        found.add((node, shape, path, component.removesuffix("ConstraintComponent")))
+    expected = {(CTL + node.split(":", 1)[1], DG + shape.split(":", 1)[1], DG + path.split(":", 1)[1], constraint)
+                for node, shape, path, constraint in (row.split("\t") for row in table_body(HERE / "expected-violations.tsv"))}
+    missing = sorted(expected - found)
+    unexpected = sorted(found - expected)
+    for item in missing:
+        print(f"  FAIL not flagged: {item}")
+    for item in unexpected:
+        print(f"  FAIL flagged without an expected row: {item}")
+    if not expected:
+        print("  FAIL expected-violations.tsv lists no bad node")
+    ok = bool(expected) and not missing and not unexpected
+    print(f"SHACL negative: {len(expected)} expected, {len(found)} flagged, "
+          f"{'every bad node flagged for the expected reason' if ok else 'mismatch'}")
+    return 0 if ok else 1
+
+
+def anchor_sections(lines):
+    section = None
+    found = {}
+    unanchored = []
+    fenced = False
+    for position, line in enumerate(lines):
+        if line.startswith(("```", "~~~")):
+            fenced = not fenced
+        if fenced:
+            continue
+        if line.startswith("## "):
+            section = line
+        if line.startswith("### ") and not (position and ANCHOR_LINE.match(lines[position - 1])):
+            unanchored.append(line)
+        match = ANCHOR_LINE.match(line)
+        if match:
+            heading = lines[position + 1] if position + 1 < len(lines) else ""
+            found[match.group(1)] = section if heading.startswith("### ") else None
+    return found, unanchored
+
+
+def table_rows(path):
+    for row in table_body(path):
+        source, locator = row.split("\t")[:2]
+        yield source, [part.strip() for part in locator.split(";")]
+
+
+def criterion_locators(graph):
+    return sorted(str(locator) for criterion in graph.subjects(rdflib.RDF.type, DG.SuccessCriterion)
+                  for locator in graph.objects(criterion, DG.locator))
+
+
+def locator_problems(document, graph_paths, table_folder):
+    anchors, unanchored = anchor_sections(document.read_text(encoding="utf-8").splitlines())
+    criteria = {anchor for anchor, section in anchors.items() if section == CRITERIA_HEADING}
+    problems = [f"heading in {INTENT} without an anchor: {heading}" for heading in unanchored]
+    if not criteria:
+        problems.append(f"no success criteria found under {CRITERIA_HEADING!r} in {INTENT}")
+    stated = criterion_locators(merged_graph(graph_paths))
+    cited = []
+    for locator in stated:
+        match = REFERENCE.match(locator)
+        if not match:
+            problems.append(f"individual locator {locator!r} is a malformed anchor reference, "
+                            f"expected {INTENT}#«anchor id»")
+        elif match.group(1) not in anchors:
+            problems.append(f"individual cites a missing anchor: {locator}")
+        elif match.group(1) not in criteria:
+            problems.append(f"individual without a criterion in {INTENT}: {locator}")
+        else:
+            cited.append(match.group(1))
+    problems += [f"criterion heading in {INTENT} without an individual: {a}" for a in sorted(criteria - set(cited))]
+    problems += [f"criterion with more than one individual: {a}" for a in sorted(set(cited)) if cited.count(a) > 1]
+    checked = 0
+    for table in ("decision-axioms.tsv", "out-of-graph-checks.tsv"):
+        for source, parts in table_rows(table_folder / table):
+            for part in parts:
+                checked += 1
+                if part.startswith(("http://", "https://")):
+                    continue
+                match = REFERENCE.match(part)
+                if not match:
+                    problems.append(f"{table} {source}: {part!r} is a malformed anchor reference, "
+                                    f"expected a URL or {INTENT}#«anchor id»")
+                elif match.group(1) not in anchors:
+                    problems.append(f"{table} {source}: row cites a missing anchor: {part}")
+    if not checked:
+        problems.append("no table locators found")
+    print(f"Locators: {len(criteria)} criteria, {len(stated)} individuals, {checked} table locators; "
+          f"{len(problems)} problems")
+    return problems
+
+
+def run_locators(paths):
+    problems = locator_problems(REPOSITORY / INTENT, paths, HERE)
+    for problem in problems:
+        print(f"  FAIL {problem}")
+    return 1 if problems else 0
+
+
+def run_locators_negative(paths):
+    control = HERE / paths[0]
+    expected = sorted((control / "expected-problems.txt").read_text(encoding="utf-8").splitlines())
+    found = sorted(locator_problems(control / "intent.md.fixture", [control / "graph.ttl"], control))
+    for problem in sorted(set(expected) - set(found)):
+        print(f"  FAIL not reported: {problem}")
+    for problem in sorted(set(found) - set(expected)):
+        print(f"  FAIL reported without an expected line: {problem}")
+    ok = bool(expected) and expected == found
+    print(f"Locators negative: {len(expected)} expected problems, {len(found)} reported, "
+          f"{'every expected problem reported and no other' if ok else 'mismatch'}")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    runners = {"hermit": run_hermit, "shacl": run_shacl, "shacl-negative": run_shacl_negative,
+               "locators": run_locators, "locators-negative": run_locators_negative}
+    sys.exit(runners[sys.argv[1]](sys.argv[2:]))
