@@ -90,6 +90,3 @@ dg:criterion10 a dg:SuccessCriterion ;
 
 dg:criterion11 a dg:SuccessCriterion ;
     dg:locator "docs/intent.md#works-behind-gateways-v0.1.0-sha256-628b27355f25c95a74eac613c5f270199e7eb355ca7f825e5e43ff3cbdc90dd6" .
-
-dg:criterion12 a dg:SuccessCriterion ;
-    dg:locator "docs/intent.md#reading-guide-helps-v0.1.0-sha256-58954e0b5886aac23f79ab426bed0e18c4e9fad3c07c01ebc975cfe847f7c555" .
