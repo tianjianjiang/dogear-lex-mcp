@@ -56,8 +56,6 @@ way a careful person reads a long book:
   does not say which version governs a reader's own case: an older
   version can still apply in some cases, and judging that is legal
   advice, which is out of scope.
-- Come with short reading guides the assistant can follow, such as "read
-  the table of contents before the articles".
 - Run behind the shared gateways that organizations put in front of such
   servers, without special handling.
 
@@ -165,15 +163,6 @@ The server works unchanged behind at least two gateways, named and
 kept with the project before testing begins, and, reached through each
 of them, behaves exactly as it does over a direct connection.
 
-<a name="reading-guide-helps-v0.1.0-sha256-58954e0b5886aac23f79ab426bed0e18c4e9fad3c07c01ebc975cfe847f7c555"></a>
-### Reading guide helps
-
-The server offers at least one reading guide, and on each question in
-the comparison set (`docs/intent.md#comparison-set-fixed-first-v0.1.0-sha256-a2acb5b7af8a0070296bf2aaac8e1aa6dade0fcce7acce5fca6be1bc2f6157c0`),
-an assistant that follows it reaches the part or parts of the law that
-state it with no more text than the same assistant without it, and with
-less text on at least one question.
-
 ## Constraints
 
 - Public material only: in the first release, law text comes only from
@@ -229,3 +218,8 @@ stay or their home.
   force? May the assistant choose another?
 - How heavily may the data service be queried? Its documentation states
   no limit.
+- Does a current assistant reading Japanese law through this server make
+  recurring errors that a reading guide shipped with the server, such as
+  a skill, could prevent? This is decided by test: first run the
+  comparison-set questions without any guide and look for errors that
+  recur; a guide is built only for a gap found, and otherwise none ships.
