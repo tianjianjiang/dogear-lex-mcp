@@ -1,0 +1,3 @@
+no success criteria found under '## Success criteria' in docs/intent.md
+no table locators found
+no UseCase locators found

@@ -85,6 +85,8 @@ expect "SHACL flags every bad node in fixtures/shacl-invalid.ttl for the node, s
 expect "Locators match docs/intent.md" 0 "; 0 problems" "${py_cmd[@]}" locators "${graph[@]}"
 expect "Locator check reports every problem planted in fixtures/locator-control" 0 "every expected problem reported" "${py_cmd[@]}" locators-negative fixtures/locator-control
 expect "Locator check reports the empty inputs planted in fixtures/locator-control-empty" 0 "every expected problem reported" "${py_cmd[@]}" locators-negative fixtures/locator-control-empty
+expect "Locator check reports the use case kind missing beside an indicative statement in fixtures/locator-control-indicative-only" 0 "every expected problem reported" "${py_cmd[@]}" locators-negative fixtures/locator-control-indicative-only
+expect "Locator check reports the indicative statement kind missing beside a use case in fixtures/locator-control-usecase-only" 0 "every expected problem reported" "${py_cmd[@]}" locators-negative fixtures/locator-control-usecase-only
 
 echo "== Open world: HermiT OWL 2 DL consistency with no unsatisfiable class, and one negative control per subject of each row of decision-axioms.tsv"
 expect "HermiT on the intent graph: consistent, no unsatisfiable class" 0 "HermiT: consistent; unsatisfiable classes: \[\]" "${py_cmd[@]}" hermit "${graph[@]}"
