@@ -262,8 +262,8 @@ Code points are counted, not tokens, because a code point count is the
 same for every model. Token counts may be reported beside it, and no
 criterion is judged on them.
 
-<a name="pages-and-references-v0.1.1-sha256-d68f5d69134ed4432be0dea1d722b405d6d2a692256aa4b6d6c0a0c935a2c2e1"></a>
-### Pages, page sizes and references
+<a name="pages-and-cursors-v1.0.0-sha256-5604d83195fb7fa186cea6c5a3178ef6c9544bb9b5e1f912b5b1453e67554237"></a>
+### Pages, page sizes and cursors
 
 - A reply is the server's response to one call. A page is a reply of
   a tool that returns items. A result set is the sequence of pages returned
@@ -277,8 +277,7 @@ criterion is judged on them.
   exceeds the page size.
 - The overhead of a page is its length minus the lengths of the items
   and parts of items it holds:
-  its statements, its place references and the structure that holds
-  them.
+  its statements and the structure that holds them.
 - Law text is text taken from a law's full text: the items of the text
   of a law, table of contents entries, outline lines and matched
   passages.
@@ -306,13 +305,7 @@ criterion is judged on them.
   starts. It is how the assistant gives where to continue, as
   `docs/intent.md#one-way-to-continue-v0.1.1-sha256-35927ce16a24f347fea10b7b137ae360a4139777ad8bba32f1e6c6369985550f`
   speaks of it.
-- A place reference is a string the server returns with each item,
-  which the assistant passes back to open that item again and read on
-  from it in the same result set's sequence of items. It holds the position
-  of that item. A search result's place
-  reference also names the law the result points to and the part of it
-  that holds the match.
-- The data a cursor or a place reference was made from is the
+- The data a cursor was made from is the
   version read and the time the data service records as that version's
   last update (`updated`), for a search, every result the search
   returns, in order, each given by its law, version, update time and,
@@ -324,8 +317,7 @@ criterion is judged on them.
   smallest accepted page size, an error, that data changed, that no version
   is recorded for a date, or that a later version is in force.
 - The recorded call sequence is a sequence of calls kept in this
-  repository that uses every tool, a page size, a cursor and a
-  place reference.
+  repository that uses every tool, a page size and a cursor.
 
 <a name="comparison-set-v0.2.0-sha256-ca8d6abca55d51b5d9d7f825d81f8b09b8c5ccbd3a98664d0f7030b296aa2056"></a>
 ### Comparison set
@@ -536,7 +528,7 @@ length does not exceed the page size, except that a page holding only
 a single item that is not long, or only a single part of an item,
 may exceed the page size by no more than its overhead, all as defined
 in
-`docs/spec.md#pages-and-references-v0.1.1-sha256-d68f5d69134ed4432be0dea1d722b405d6d2a692256aa4b6d6c0a0c935a2c2e1`.
+`docs/spec.md#pages-and-cursors-v1.0.0-sha256-5604d83195fb7fa186cea6c5a3178ef6c9544bb9b5e1f912b5b1453e67554237`.
 
 **GWT**:
 - Given a search, a table of contents and the text of 民法
@@ -553,7 +545,7 @@ Serves `docs/intent.md#every-item-once-in-order-v1.0.0-sha256-01d3da6e398662179a
 **EARS**: If a tool that returns items, as defined in
 `docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373`, is called with a page size
 that is not accepted, as defined in
-`docs/spec.md#pages-and-references-v0.1.1-sha256-d68f5d69134ed4432be0dea1d722b405d6d2a692256aa4b6d6c0a0c935a2c2e1`,
+`docs/spec.md#pages-and-cursors-v1.0.0-sha256-5604d83195fb7fa186cea6c5a3178ef6c9544bb9b5e1f912b5b1453e67554237`,
 then the server shall reply with an error that states the smallest
 accepted page size and return no items.
 
@@ -571,7 +563,7 @@ Serves `docs/intent.md#every-item-once-in-order-v1.0.0-sha256-01d3da6e398662179a
 **EARS**: When a tool that returns items, as defined in
 `docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373`, is called without a page size,
 the server shall use the default page size, as defined in
-`docs/spec.md#pages-and-references-v0.1.1-sha256-d68f5d69134ed4432be0dea1d722b405d6d2a692256aa4b6d6c0a0c935a2c2e1`,
+`docs/spec.md#pages-and-cursors-v1.0.0-sha256-5604d83195fb7fa186cea6c5a3178ef6c9544bb9b5e1f912b5b1453e67554237`,
 and every such tool's description shall state it in the same words.
 
 **GWT**:
@@ -593,7 +585,7 @@ from has not changed, the server shall return the next items in order,
 so that the pages together return every item exactly once, and the last
 page shall carry no cursor, all as defined in
 `docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373` and
-`docs/spec.md#pages-and-references-v0.1.1-sha256-d68f5d69134ed4432be0dea1d722b405d6d2a692256aa4b6d6c0a0c935a2c2e1`.
+`docs/spec.md#pages-and-cursors-v1.0.0-sha256-5604d83195fb7fa186cea6c5a3178ef6c9544bb9b5e1f912b5b1453e67554237`.
 
 **GWT**:
 - Given a keyword search, the table of contents of 民法 and the text of
@@ -608,7 +600,7 @@ Serves `docs/intent.md#every-item-once-in-order-v1.0.0-sha256-01d3da6e398662179a
 
 **EARS**: If a single item, as defined in
 `docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373`, is long, as defined in
-`docs/spec.md#pages-and-references-v0.1.1-sha256-d68f5d69134ed4432be0dea1d722b405d6d2a692256aa4b6d6c0a0c935a2c2e1`,
+`docs/spec.md#pages-and-cursors-v1.0.0-sha256-5604d83195fb7fa186cea6c5a3178ef6c9544bb9b5e1f912b5b1453e67554237`,
 then the server shall return it in parts, each one page of its own
 and no longer than the page size, each ending at the last boundary of
 a paragraph, numbered clause, sub-clause or table row that keeps the
@@ -646,7 +638,7 @@ is too small for it, it starts the next page, alone if need be.
 Serves `docs/intent.md#every-item-once-in-order-v1.0.0-sha256-01d3da6e398662179aa95f86b04c2b520775d88761ec8deef019a6b8a490e391`.
 
 **EARS**: If the data a cursor was made from, as defined in
-`docs/spec.md#pages-and-references-v0.1.1-sha256-d68f5d69134ed4432be0dea1d722b405d6d2a692256aa4b6d6c0a0c935a2c2e1`,
+`docs/spec.md#pages-and-cursors-v1.0.0-sha256-5604d83195fb7fa186cea6c5a3178ef6c9544bb9b5e1f912b5b1453e67554237`,
 has changed, then the server shall say that the data changed and shall
 return no items, as defined in
 `docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373`, in that reply.
@@ -665,7 +657,7 @@ Serves `docs/intent.md#whole-law-with-nothing-left-out-v1.0.0-sha256-c0c7bb6c253
 
 **EARS**: When a whole law is read page by page to its end while the
 data it draws on, as defined in
-`docs/spec.md#pages-and-references-v0.1.1-sha256-d68f5d69134ed4432be0dea1d722b405d6d2a692256aa4b6d6c0a0c935a2c2e1`,
+`docs/spec.md#pages-and-cursors-v1.0.0-sha256-5604d83195fb7fa186cea6c5a3178ef6c9544bb9b5e1f912b5b1453e67554237`,
 does not change, the server shall return, among the items of its
 pages, every text node of the law's full text from the data service,
 including the table of contents, preamble, supplementary provisions of
@@ -694,7 +686,7 @@ Serves `docs/intent.md#no-reply-cut-off-v0.1.0-sha256-34a3533abf5dfe3e5bdb42d679
 and shall return every result set longer than the page size of its
 call in pages linked by cursors, each page as §pages-within-page-size
 requires, as defined in
-`docs/spec.md#pages-and-references-v0.1.1-sha256-d68f5d69134ed4432be0dea1d722b405d6d2a692256aa4b6d6c0a0c935a2c2e1`.
+`docs/spec.md#pages-and-cursors-v1.0.0-sha256-5604d83195fb7fa186cea6c5a3178ef6c9544bb9b5e1f912b5b1453e67554237`.
 
 **GWT**:
 - Given every tool of the server and, for each, an input whose full
@@ -717,66 +709,27 @@ shall not present partial text as a complete reply.
 - Then the reply is marked as an error and holds no law text presented
   as complete
 
-### §place-reference-for-every-item
+### §continue-in-a-later-conversation
 
 Serves `docs/intent.md#continue-in-a-later-conversation-v1.0.0-sha256-86edffe38ad374b50b61a1e34b9cd6def852bba1896251206c4b606d173ea718`.
 
-**EARS**: The server shall return a place reference with every item of
-every reply, as defined in
-`docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373` and
-`docs/spec.md#pages-and-references-v0.1.1-sha256-d68f5d69134ed4432be0dea1d722b405d6d2a692256aa4b6d6c0a0c935a2c2e1`.
-
-**GWT**:
-- Given replies of every tool that returns items
-- When their items are read
-- Then each item carries a place reference
-
-### §return-to-a-place
-
-Serves `docs/intent.md#continue-in-a-later-conversation-v1.0.0-sha256-86edffe38ad374b50b61a1e34b9cd6def852bba1896251206c4b606d173ea718`.
-
-**EARS**: When the assistant opens a place reference or a cursor
+**EARS**: When the assistant opens a cursor, as defined in
+`docs/spec.md#pages-and-cursors-v1.0.0-sha256-5604d83195fb7fa186cea6c5a3178ef6c9544bb9b5e1f912b5b1453e67554237`,
 that the server returned earlier, even after the server has restarted
-and in a new conversation, and the data it was made from, as defined in
-`docs/spec.md#pages-and-references-v0.1.1-sha256-d68f5d69134ed4432be0dea1d722b405d6d2a692256aa4b6d6c0a0c935a2c2e1`,
-has not changed, the server shall return items, as defined in
-`docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373`, starting at the same position as
-before, with the same law text from that position on, in a page of
-that call's page size.
+and in a new conversation, the server shall return items, as defined in
+`docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373`, starting at the position the cursor
+holds, with the law text the data service gives from that position on,
+in a page of that call's page size.
 
 **GWT**:
-- Given a place reference to 借地借家法 第三十八条 and a cursor in
-  the middle of 民法, both returned by the server
-- When the server is restarted and both are opened in a new connection,
-  once without a page size and once with twice the minimum page size
-- Then each reply starts at the same position as before, its law text
-  equals the law text read before from that position wherever both
-  readings cover the same text, and each page keeps to its own call's
-  page size as §pages-within-page-size requires
-
-### §changed-place-said
-
-Serves `docs/intent.md#continue-in-a-later-conversation-v1.0.0-sha256-86edffe38ad374b50b61a1e34b9cd6def852bba1896251206c4b606d173ea718`.
-
-**EARS**: When the assistant opens a place reference, as defined in
-`docs/spec.md#pages-and-references-v0.1.1-sha256-d68f5d69134ed4432be0dea1d722b405d6d2a692256aa4b6d6c0a0c935a2c2e1`,
-the server shall, if the data it was made from has changed, say that the
-data changed and return no items, as defined in
-`docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373`, and shall, if that data is unchanged
-but a version later than the referenced one is in force on the day of
-reading, as defined in
-`docs/spec.md#version-and-force-terms-v0.1.0-sha256-b566fd12d4e9fa676f04bf6b233d67d291de39675821e494fbfd93f95da30d59`,
-return the referenced items and state that a later version is in force,
-naming both versions.
-
-**GWT**:
-- Given two place references, one to a version whose update time the
-  data service has since changed, and one to a version superseded
-  by a later version now in force
-- When each is opened
-- Then the first reply states that the data changed and returns no
-  items, and the second returns the referenced items and names both
-  versions
+- Given a cursor in the middle of 民法 returned by the server
+- When the server is restarted and the cursor is opened in a new
+  connection, once without a page size and once with twice the minimum
+  page size
+- Then each reply starts at the position the cursor holds, its law text
+  equals the law text the data service gives from that position, and
+  each page keeps to its own call's page size as
+  §pages-within-page-size requires
 
 ### §version-and-force-in-every-reply
 
@@ -784,7 +737,7 @@ Serves `docs/intent.md#version-and-force-stated-v0.1.0-sha256-32a1b270b8fc4a4d35
 
 **EARS**: The server shall state, in every reply that carries law text,
 as defined in
-`docs/spec.md#pages-and-references-v0.1.1-sha256-d68f5d69134ed4432be0dea1d722b405d6d2a692256aa4b6d6c0a0c935a2c2e1`,
+`docs/spec.md#pages-and-cursors-v1.0.0-sha256-5604d83195fb7fa186cea6c5a3178ef6c9544bb9b5e1f912b5b1453e67554237`,
 and for each law whose text it carries, the law title and law number, as
 named in
 `docs/spec.md#law-structure-terms-v0.1.0-sha256-8446931ff69e5e736ec1a30665a088add971263ba0c456e1d5970e6bf0a8f8f2`,
@@ -851,7 +804,7 @@ Serves `docs/intent.md#one-way-to-continue-v0.1.1-sha256-35927ce16a24f347fea10b7
 **EARS**: The server shall give every tool that returns items, as defined
 in `docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373`, the same page size input and
 the same cursor input under the same names, as defined in
-`docs/spec.md#pages-and-references-v0.1.1-sha256-d68f5d69134ed4432be0dea1d722b405d6d2a692256aa4b6d6c0a0c935a2c2e1`,
+`docs/spec.md#pages-and-cursors-v1.0.0-sha256-5604d83195fb7fa186cea6c5a3178ef6c9544bb9b5e1f912b5b1453e67554237`,
 return the cursor
 under the same field name, and describe them in the same words in every
 tool description.
@@ -871,7 +824,7 @@ Serves `docs/intent.md#works-behind-gateways-v0.1.0-sha256-628b27355f25c95a74eac
 through IBM ContextForge or Docker MCP Gateway, each at a release
 recorded in this repository before testing begins, the server shall
 return, for every call of the recorded call sequence, as defined in
-`docs/spec.md#pages-and-references-v0.1.1-sha256-d68f5d69134ed4432be0dea1d722b405d6d2a692256aa4b6d6c0a0c935a2c2e1`,
+`docs/spec.md#pages-and-cursors-v1.0.0-sha256-5604d83195fb7fa186cea6c5a3178ef6c9544bb9b5e1f912b5b1453e67554237`,
 the same result as over a direct connection.
 
 **GWT**:
@@ -905,8 +858,8 @@ input, only law text from
 the data service, facts the data service records about it, the day of
 reading and force statements, as defined in
 `docs/spec.md#version-and-force-terms-v0.1.0-sha256-b566fd12d4e9fa676f04bf6b233d67d291de39675821e494fbfd93f95da30d59`,
-place references, cursors and reading notices, as defined in
-`docs/spec.md#pages-and-references-v0.1.1-sha256-d68f5d69134ed4432be0dea1d722b405d6d2a692256aa4b6d6c0a0c935a2c2e1`,
+cursors and reading notices, as defined in
+`docs/spec.md#pages-and-cursors-v1.0.0-sha256-5604d83195fb7fa186cea6c5a3178ef6c9544bb9b5e1f912b5b1453e67554237`,
 the source line and the statement that the text was divided and
 reformatted, shall offer no input whose stated purpose is a description
 of a reader's situation, and shall state in its instructions that it
@@ -915,7 +868,7 @@ hands over law text and does not judge how a law applies.
 **GWT**:
 - Given the tool list, the instructions, the
   replies to the recorded call sequence, as defined in
-  `docs/spec.md#pages-and-references-v0.1.1-sha256-d68f5d69134ed4432be0dea1d722b405d6d2a692256aa4b6d6c0a0c935a2c2e1`,
+  `docs/spec.md#pages-and-cursors-v1.0.0-sha256-5604d83195fb7fa186cea6c5a3178ef6c9544bb9b5e1f912b5b1453e67554237`,
   and a keyword search whose
   words describe a reader's situation
 - When a reviewer reads them against this requirement
@@ -931,7 +884,7 @@ answers its open question on attribution by attributing in every case.
 
 **EARS**: The server shall state, in every reply that carries law text,
 as defined in
-`docs/spec.md#pages-and-references-v0.1.1-sha256-d68f5d69134ed4432be0dea1d722b405d6d2a692256aa4b6d6c0a0c935a2c2e1`,
+`docs/spec.md#pages-and-cursors-v1.0.0-sha256-5604d83195fb7fa186cea6c5a3178ef6c9544bb9b5e1f912b5b1453e67554237`,
 the source line 出典：e-Gov法令検索（https://laws.e-gov.go.jp/） and that
 dogear-lex-mcp divided and reformatted the text.
 
@@ -975,10 +928,10 @@ question on the public connector directory.
 These decisions serve the requirements of this spec and may change in
 `docs/plan.md` as long as every requirement is still met.
 
-- Stateless: a cursor or a place reference is an opaque string
+- Stateless: a cursor is an opaque string
   that encodes the tool, the law, the part of it the call asked for,
   the version, the data service's last update time for that version
-  (`updated`) and the position. A cursor or a place reference in a search carries,
+  (`updated`) and the position. A cursor in a search carries,
   besides these, the query and a digest of
   every result the search returns, in order, each given by its law,
   version, update time and, for a matched passage, its position in the
@@ -1042,7 +995,7 @@ follows:
   search come from one snapshot. If they do not, running a search again
   may join pages from before and after a change and reproduce the old
   digest. This is checked at plan time.
-- A version-list cursor or place reference stores one version,
+- A version-list cursor stores one version,
   its update time and a position, not the whole list. If a revision is
   added to the list during a read, later positions may shift while every
   stored update time stays the same, so the stored values alone cannot
