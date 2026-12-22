@@ -80,13 +80,13 @@ dg:criterion07 a dg:SuccessCriterion ;
     dg:locator "docs/intent.md#no-reply-cut-off-v0.1.0-sha256-34a3533abf5dfe3e5bdb42d67925dc47ed21b8dd6191f67ff26a22f1f03f5f33" .
 
 dg:criterion08 a dg:SuccessCriterion ;
-    dg:locator "docs/intent.md#return-to-the-same-place-later-v1.0.0-sha256-2e8585a0f0732c78bd3467cf2067feb2d0659cd18d48d257b96aaeeb3d587a48" .
+    dg:locator "docs/intent.md#continue-in-a-later-conversation-v1.0.0-sha256-86edffe38ad374b50b61a1e34b9cd6def852bba1896251206c4b606d173ea718" .
 
 dg:criterion09 a dg:SuccessCriterion ;
     dg:locator "docs/intent.md#version-and-force-stated-v0.1.0-sha256-32a1b270b8fc4a4d353880a5eaa06cfad193beed3eef4207ef68bc8e9618bcfb" .
 
 dg:criterion10 a dg:SuccessCriterion ;
-    dg:locator "docs/intent.md#one-way-to-continue-v0.1.0-sha256-35927ce16a24f347fea10b7b137ae360a4139777ad8bba32f1e6c6369985550f" .
+    dg:locator "docs/intent.md#one-way-to-continue-v0.1.1-sha256-35927ce16a24f347fea10b7b137ae360a4139777ad8bba32f1e6c6369985550f" .
 
 dg:criterion11 a dg:SuccessCriterion ;
     dg:locator "docs/intent.md#works-behind-gateways-v0.1.0-sha256-628b27355f25c95a74eac613c5f270199e7eb355ca7f825e5e43ff3cbdc90dd6" .

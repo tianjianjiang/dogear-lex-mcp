@@ -46,8 +46,8 @@ way a careful person reads a long book:
   the same way, never silently shortened.
 - Continue the same way for every kind of long reply, so the assistant
   learns one habit for all of them.
-- Return later, even in another conversation, to the same article or the
-  same place in a long reply, without starting over.
+- Continue a long reply later, even in another conversation, from where
+  its last page ended, without starting over.
 - Say with every page of law text which version of the law it is and
   whether that version is in force on the day of reading. The server
   does not say which version governs a reader's own case: an older
@@ -78,6 +78,75 @@ way a careful person reads a long book:
   reader chose and pass on what comes back. A reading in pages during
   such a change may miss or repeat items, as reading the data service
   directly would.
+
+## Use cases
+
+In every case the actor is the AI assistant, acting for a reader. What
+is selected, and what it holds, is decided by the data service
+(`docs/intent.md#external-services-the-server-relies-on-v0.1.0-sha256-8ef45580ebd0f1566f6f3ef0a12285efb61e3f2bbf4842f967a8405f55f65631`).
+The server decides only how what comes back is cut into pages and how
+reading continues. In every case the assistant may also give a page
+size, or where to continue, and gets back the items in pages.
+
+<a name="find-a-law-v0.1.0-sha256-6723f194b0bdddabde6fe745afd0447fb05047e00fe2a7b7dde4604259532b3b"></a>
+### Find a law
+
+- When: a reader asks about a law by name, by number or by kind, and
+  the assistant does not yet know which law it is.
+- Goal: know which laws fit, and pick one to open.
+- Gives, to choose: a title or part of one, a law number, or other
+  conditions such as the kind of law or when it was promulgated.
+- Gets back: the laws that fit.
+- The data service decides: which laws fit, and in what order.
+
+<a name="find-where-laws-mention-something-v0.1.0-sha256-ff81e7c91f9d03e842889dca144e29878bf4952eae21f8e85647493cf8c5b2e9"></a>
+### Find where laws mention something
+
+- When: a reader asks where the law says something, and nobody knows
+  which law or article holds it.
+- Goal: reach every passage that mentions it.
+- Gives, to choose: the words to look for, and optionally which laws to
+  look in, such as a kind of law or the laws in force on a given day.
+- Gets back: the passages found, each naming its law and the part of
+  it that the data service names, with the version of the law it comes
+  from and whether that version is in force.
+- The data service decides: which passages match, and in what order.
+
+<a name="see-the-versions-of-a-law-v0.1.0-sha256-bd19c37e228a89afd921f704a3b3a4d2a35dcc8aab75e7ba080d6431c9ddec3d"></a>
+### See the versions of a law
+
+- When: a reader needs to know whether a law has changed, or wants it
+  as it stood on another day.
+- Goal: see the recorded versions and pick one.
+- Gives, to choose: the law.
+- Gets back: its versions, each with the day it takes or took effect and
+  whether it is in force on the day of reading.
+- The data service decides: which versions are recorded, and their
+  dates.
+
+<a name="look-at-the-table-of-contents-v0.1.0-sha256-8802d846bb996176b05e0ef14798d095d482ee27123875fea3ac8944ed90d6d4"></a>
+### Look at the table of contents
+
+- When: the assistant has picked a law and needs to know where in it to
+  look.
+- Goal: see how the law is laid out, without its text.
+- Gives, to choose: the law, and optionally a version or a day.
+- Gets back: the entries of its table of contents, or that the data
+  service gives none.
+- The data service decides: what the law holds.
+
+<a name="read-one-part-or-the-whole-law-v0.1.0-sha256-71a0d04bc25e89ab9fb9839bd4c70b70e33a982402c3c850bda2adca196829d6"></a>
+### Read one part, or the whole law
+
+- When: the assistant knows which chapter or article it needs, or needs
+  the whole law.
+- Goal: read that part, all of it and nothing outside it.
+- Gives, to choose: the law, the part to read, named as the data
+  service names it, or the whole law, and optionally a version or a
+  day.
+- Gets back: the text of that part, with which version it is and
+  whether that version is in force.
+- The data service decides: the text of each version.
 
 ## Success criteria
 
@@ -143,12 +212,12 @@ with nothing left out, tables, forms and figures included.
 
 No reply of any kind is cut off without a way to read the rest.
 
-<a name="return-to-the-same-place-later-v1.0.0-sha256-2e8585a0f0732c78bd3467cf2067feb2d0659cd18d48d257b96aaeeb3d587a48"></a>
-### Return to the same place later
+<a name="continue-in-a-later-conversation-v1.0.0-sha256-86edffe38ad374b50b61a1e34b9cd6def852bba1896251206c4b606d173ea718"></a>
+### Continue in a later conversation
 
-A place reached in one conversation can be opened again directly in a
-later conversation, and reads on from there in what the data service
-gives for it
+A reading stopped in one conversation can be continued in a later
+conversation from where its last page ended, with what the data
+service gives from there
 (`docs/intent.md#external-services-the-server-relies-on-v0.1.0-sha256-8ef45580ebd0f1566f6f3ef0a12285efb61e3f2bbf4842f967a8405f55f65631`).
 
 <a name="version-and-force-stated-v0.1.0-sha256-32a1b270b8fc4a4d353880a5eaa06cfad193beed3eef4207ef68bc8e9618bcfb"></a>
@@ -158,7 +227,7 @@ Every reply that carries law text says, for each law whose text it
 carries, which version of that law it is and whether that version is
 in force on the day of reading.
 
-<a name="one-way-to-continue-v0.1.0-sha256-35927ce16a24f347fea10b7b137ae360a4139777ad8bba32f1e6c6369985550f"></a>
+<a name="one-way-to-continue-v0.1.1-sha256-35927ce16a24f347fea10b7b137ae360a4139777ad8bba32f1e6c6369985550f"></a>
 ### One way to continue
 
 Every kind of reply that returns items
