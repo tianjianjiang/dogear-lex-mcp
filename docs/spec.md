@@ -21,8 +21,15 @@ relies on a definition, it cites that definition's anchor.
 ## Sources
 
 The grounds of this spec come from the public sources below. Each was
-retrieved on 2026-12-13 unless its entry gives another date. A hash is the
-SHA-256 of the bytes retrieved, so anyone can compare a fresh copy.
+retrieved on 2026-12-13 unless its entry gives another date. A web page
+is cited by its Wayback Machine capture,
+`https://web.archive.org/web/«timestamp»id_/«URL»`, whose timestamp is
+the time of capture and may differ from the retrieval date. A hash is
+the SHA-256 of the bytes of the cited capture or file, after any
+transfer compression is removed, so anyone can compare a fresh copy. The data service's
+terms and help pages, whose text comes from script files renamed with
+each release of the site, are cited otherwise: by their page URLs and
+the captures of those script files.
 
 - MCP specification, pinned to commit
   `f440e1ea5997b8d47a736435652f99ccb7b5eeed` of
@@ -36,54 +43,72 @@ SHA-256 of the bytes retrieved, so anyone can compare a fresh copy.
   (`docs/specification/2025-11-25/basic/lifecycle.mdx`, retrieved
   2026-12-17).
 - Data service OpenAPI document, `info.version` 2.1.139:
-  https://laws.e-gov.go.jp/api/2/swagger-ui/lawapi-v2.yaml
+  https://web.archive.org/web/20260511152902id_/https://laws.e-gov.go.jp/api/2/swagger-ui/lawapi-v2.yaml
   (sha256 `342e2760ffcafc6b43f966e4a2b1e31dc148ea85e7f0290306237d48eabc6fdc`).
 - Data service release notice, which states that point-in-time data
   starts on 1 April 2017 (「※平成29年4月1日以降のデータに対応」):
-  https://laws.e-gov.go.jp/file/法令APIバージョン2リリースのお知らせ.pdf
+  https://web.archive.org/web/20261221142841id_/https://laws.e-gov.go.jp/file/%E6%B3%95%E4%BB%A4API%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B32%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B.pdf
   (sha256 `2348c5bc6f7e1859cd9f87f6e1e766e03b42aedd6bcbe61714f69de92e7778ea`).
 - Data service responses read on 2026-12-17, for the observations in
   "Areas of concern":
-  https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089?elm=MainProvision-Article_622_2&response_format=json&json_format=light,
-  https://laws.e-gov.go.jp/api/2/law_data/403AC0000000090?elm=MainProvision-Chapter_3&response_format=json&json_format=light,
-  https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089?elm=MainProvision-Chapter_2&response_format=json&json_format=light
+  https://web.archive.org/web/20261221142540id_/https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089?elm=MainProvision-Article_622_2&response_format=json&json_format=light (sha256 `ffb0a18d29ca501011b4e2230348d8931a711d3a3cacfe134bcb670c754c9eab`),
+  https://web.archive.org/web/20261221142721id_/https://laws.e-gov.go.jp/api/2/law_data/403AC0000000090?elm=MainProvision-Chapter_3&response_format=json&json_format=light (sha256 `e2bac8c6c76e76b91890b8e63b311154e9e614e49f3a7c1314ce710ce1c9d401`),
+  https://web.archive.org/web/20261221142609id_/https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089?elm=MainProvision-Chapter_2&response_format=json&json_format=light (sha256 `018ddcd89f7251eff9d7c9a8c047d68a9e343142fc9d4b74c0766fe519c6a7fc`)
   and
-  https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089?elm=MainProvision-Part_3-Chapter_2-Section_7&response_format=json&json_format=light,
+  https://web.archive.org/web/20261221142647id_/https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089?elm=MainProvision-Part_3-Chapter_2-Section_7&response_format=json&json_format=light (sha256 `483b6d7df41d4172e74002de2532fe6175ab8b5e11206184b1a0d08377575bce`),
   and the revision history of 消費税法
-  https://laws.e-gov.go.jp/api/2/law_revisions/363AC0000000108?response_format=json
-  (retrieved 2026-12-18), which lists revisions newest first, including
+  https://web.archive.org/web/20261221142817id_/https://laws.e-gov.go.jp/api/2/law_revisions/363AC0000000108?response_format=json
+  (retrieved 2026-12-18, sha256 `f0102644490b0b3a415b218ebc9b2c7aec6a33905c7837a23b9a0600514f43d4`), which lists revisions newest first, including
   revisions that share an enforcement date.
-- Data service terms and help, read from the site's script files
-  https://laws.e-gov.go.jp/assets/terms-a5a45db6.js
+- Copyright Act (著作権法), Article 13, item 1, which states that laws
+  are not subject to copyright (「憲法その他の法令」):
+  https://web.archive.org/web/20261221142748id_/https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048?elm=MainProvision-Article_13&response_format=json&json_format=light
+  (retrieved 2026-12-21, sha256 `36ff1fb091e4c7c6f1c922dcf5a70cd110e719b2bf7653f8a297f14e38a65faf`).
+- Data service terms, https://laws.e-gov.go.jp/terms/, which state that
+  the Public Data License version 1.0 applies to the site
+  (「公共データ利用規約（第1.0版）」（PDL1.0）が適用されています), and help,
+  https://laws.e-gov.go.jp/help/, which states that the Official Gazette
+  prevails where the site's law data differs from it
+  (「官報が優先します」). The script files that hold their text are
+  https://web.archive.org/web/20261218015708id_/https://laws.e-gov.go.jp/assets/terms-a5a45db6.js
   (sha256 `72d3f23a32cce2f7dff62afd7d3669bad856ff23ff926b159907c2003f9b3277`)
-  and https://laws.e-gov.go.jp/assets/help-20adf7cc.js
+  and
+  https://web.archive.org/web/20261218015705id_/https://laws.e-gov.go.jp/assets/help-20adf7cc.js
   (sha256 `9184be4af3afb781a1e86b2fb079d4cb0d1bbcf10e3561d3d0484a8432375596`).
-- Public Data License version 1.0:
-  https://www.digital.go.jp/resources/open_data/public_data_license_v1.0
-  (sha256 `35591453722d709523038642cac076c19a2181eb723ce76026706ca14b690ff8`,
-  retrieved 2026-12-17, after the page changed).
+- Public Data License version 1.0 (PDL1.0), which requires a source line
+  (「本コンテンツを利用する際は出典を記載してください」) and, for edited
+  content, a statement that it was edited and by whom
+  (「編集・加工等を行ったこと及びその主体を記載してください」):
+  https://web.archive.org/web/20261221143001id_/https://www.digital.go.jp/resources/open_data/public_data_license_v1.0
+  (retrieved 2026-12-21, sha256 `cc4ef808d4fde8ca01928a501959bb6e115e1067387d79990e73cb20e7603adc`;
+  the page's hash changes with each release of the site, which renames
+  its style and script links, so the license text is what to compare).
 - Gateway documentation:
   - IBM ContextForge README
-    https://github.com/IBM/mcp-context-forge/blob/0aeca074bf14323fe5740565c6e057471f150a5a/README.md
+    https://raw.githubusercontent.com/IBM/mcp-context-forge/0aeca074bf14323fe5740565c6e057471f150a5a/README.md
     (sha256 `e2db18d2789af838f3d8a1d702443999068ed32fc11c5edde2c9e5502d454b48`)
     and configuration page
-    https://github.com/IBM/mcp-context-forge/blob/7e8c1a31afd32dc372573d57e5477f9742c8361d/docs/docs/manage/configuration.md
-    (retrieved 2026-12-17).
+    https://raw.githubusercontent.com/IBM/mcp-context-forge/7e8c1a31afd32dc372573d57e5477f9742c8361d/docs/docs/manage/configuration.md
+    (retrieved 2026-12-17, sha256 `d880f5fecc54b532e8b04b2911278770acbb0f44dd8cd1b8ab011661a2399121`).
   - Docker MCP Gateway README
-    https://github.com/docker/mcp-gateway/blob/a6ee3db2486cc7a3b2ed4c5bf3abd17568ef0c0b/README.md
+    https://raw.githubusercontent.com/docker/mcp-gateway/a6ee3db2486cc7a3b2ed4c5bf3abd17568ef0c0b/README.md
     (sha256 `f4da99dc742a72d221850989bd0bb112fc5f763f22f83a5ccd0120d1987899b6`).
-  - Kong AI MCP Proxy https://developer.konghq.com/plugins/ai-mcp-proxy/
+  - Kong AI MCP Proxy https://web.archive.org/web/20261221142413id_/https://developer.konghq.com/plugins/ai-mcp-proxy/
+    (sha256 `9629bbafcdcb9d72553e7a5b274e302d0e786caf7f711a11a14b708e79f275af`)
     and Azure API Management
-    https://learn.microsoft.com/en-us/azure/api-management/expose-existing-mcp-server
-    (both retrieved 2026-12-17).
+    https://web.archive.org/web/20261221142458id_/https://learn.microsoft.com/en-us/azure/api-management/expose-existing-mcp-server
+    (sha256 `4b8c9970927528d9651a6861267b125e3a46be79a3fdc40000fd47af682d61fb`),
+    both retrieved 2026-12-17.
 - Connector directory submission and review criteria:
-  https://claude.com/docs/connectors/building/submission.md
-  (sha256 `beeabf9d859d06caed897fb84a7b2221e7afc91d9de1c2562301e1e7620363b9`)
-  and https://claude.com/docs/connectors/building/review-criteria.md
-  (sha256 `3149644204b06f763aa8a8925a3791a1e88d8fc995accbb01094bb9f069d2e01`,
-  retrieved 2026-12-17, after the page changed).
+  https://web.archive.org/web/20261221142334id_/https://claude.com/docs/connectors/building/submission.md
+  (sha256 `53ba2cae5c17c4a50c3c18626e4331a199ebab0b724abcaf7e4f4c91149ec1d2`;
+  relied on at `#line=72,73`)
+  and https://web.archive.org/web/20261221142304id_/https://claude.com/docs/connectors/building/review-criteria.md
+  (sha256 `35be30bcb82cb12a9ba94e3d51d0852ef2b37417c28738d015114b809bd02953`;
+  relied on at `#line=42,43` and `#line=76,77`), both retrieved
+  2026-12-21.
 - The ten servers of the comparison set, at the commits listed in
-  `docs/spec.md#comparison-set-v0.1.0-sha256-bff8baabc19dbe376694cfca907f96795d128b103cef0b7aa761d459b758c55e`.
+  `docs/spec.md#comparison-set-v0.2.0-sha256-ca8d6abca55d51b5d9d7f825d81f8b09b8c5ccbd3a98664d0f7030b296aa2056`.
 
 ## Definitions
 
@@ -215,7 +240,7 @@ Code points are counted, not tokens, because a code point count is the
 same for every model. Token counts may be reported beside it, and no
 criterion is judged on them.
 
-<a name="pages-and-references-v0.1.0-sha256-2f8b621a55787b8841d95d8a5c7b2f4e7de221d640bab837d687838b16ad33a7"></a>
+<a name="pages-and-references-v0.1.1-sha256-1550fd8eeb8faab9fcfac52bc23490ca0273ead8096662bace3b785d339328bf"></a>
 ### Pages, page sizes and references
 
 - A reply is the server's response to one call. A page is a reply of
@@ -246,7 +271,7 @@ criterion is judged on them.
 - The minimum page size is one value shared by every tool and stated by every
   tool. It is no smaller than twice the largest overhead of a page that
   holds one item of a law of
-  `docs/spec.md#comparison-set-v0.1.0-sha256-bff8baabc19dbe376694cfca907f96795d128b103cef0b7aa761d459b758c55e`,
+  `docs/spec.md#comparison-set-v0.2.0-sha256-ca8d6abca55d51b5d9d7f825d81f8b09b8c5ccbd3a98664d0f7030b296aa2056`,
   so that the overhead of such a page takes at most half of the
   minimum page size.
 - A page size is accepted when it is a whole number no smaller than
@@ -278,7 +303,7 @@ criterion is judged on them.
   repository that uses every tool, a page size, a cursor and a
   place reference.
 
-<a name="comparison-set-v0.1.0-sha256-bff8baabc19dbe376694cfca907f96795d128b103cef0b7aa761d459b758c55e"></a>
+<a name="comparison-set-v0.2.0-sha256-ca8d6abca55d51b5d9d7f825d81f8b09b8c5ccbd3a98664d0f7030b296aa2056"></a>
 ### Comparison set
 
 Serves `docs/intent.md#comparison-set-fixed-first-v0.1.0-sha256-a2acb5b7af8a0070296bf2aaac8e1aa6dade0fcce7acce5fca6be1bc2f6157c0`.
@@ -286,20 +311,22 @@ Serves `docs/intent.md#comparison-set-fixed-first-v0.1.0-sha256-a2acb5b7af8a0070
 The comparison set is fixed before testing begins, kept in this
 repository, and changed only by a reviewed change to this section.
 
-Servers, at the commits reviewed in December 2026:
+Servers, at the commits reviewed in December 2026. The last column
+cites the code, at that commit, of a long reply that cannot be read in
+pages. This was found by reading the code, not by running the server:
 
-| Server | Commit |
-| --- | --- |
-| https://github.com/groundcobra009/hourei-mcp-server | `59fded68a2e73edbc36cfaceac57f1d0b59f97f9` |
-| https://github.com/kuro6061/e-gov-mcp | `2882c6c6bdf190166b21ecd505a87131f3e6aa47` |
-| https://github.com/shuji-bonji/houki-egov-mcp | `1ccd01051b6a5f1113d39d69996b776a3ad7f317` |
-| https://github.com/Laki-private/hourei-mcp | `8bb61abe6107773791db850c2b570b413068a219` |
-| https://github.com/kandotrun/hourei | `3cd6c82bb8f588f88a2febd43d47e50bc86c8096` |
-| https://github.com/michimani/jpn-laws-mcp-server | `050169fc0c5c75aabdcde080938942045a1b681c` |
-| https://github.com/yabooung/jp-law-mcp | `2785f27b9feff16e00994e636d1fe2295b64499b` |
-| https://github.com/ryoooo/e-gov-law-mcp | `955e7fd8f7f970395480c1c8fe7797683bcf7fcb` |
-| https://github.com/kannkyo/e-gov-law-mcp | `79762a1602d347b92ec3b43e3ef0a888cc88beb0` |
-| https://github.com/hrko9gis/e-gov-laws-mcp | `ad0ace66327c6a01e559a8ac7334852589e00ef9` |
+| Server | Commit | A long reply that cannot be read in pages |
+| --- | --- | --- |
+| https://github.com/groundcobra009/hourei-mcp-server | `59fded68a2e73edbc36cfaceac57f1d0b59f97f9` | https://raw.githubusercontent.com/groundcobra009/hourei-mcp-server/59fded68a2e73edbc36cfaceac57f1d0b59f97f9/index.js#line=130,184 |
+| https://github.com/kuro6061/e-gov-mcp | `2882c6c6bdf190166b21ecd505a87131f3e6aa47` | https://raw.githubusercontent.com/kuro6061/e-gov-mcp/2882c6c6bdf190166b21ecd505a87131f3e6aa47/src/mcp_server.py#line=1529,1570 |
+| https://github.com/shuji-bonji/houki-egov-mcp | `1ccd01051b6a5f1113d39d69996b776a3ad7f317` | https://raw.githubusercontent.com/shuji-bonji/houki-egov-mcp/1ccd01051b6a5f1113d39d69996b776a3ad7f317/src/tools/definitions.ts#line=34,65 |
+| https://github.com/Laki-private/hourei-mcp | `8bb61abe6107773791db850c2b570b413068a219` | https://raw.githubusercontent.com/Laki-private/hourei-mcp/8bb61abe6107773791db850c2b570b413068a219/src/index.ts#line=150,189 |
+| https://github.com/kandotrun/hourei | `3cd6c82bb8f588f88a2febd43d47e50bc86c8096` | https://raw.githubusercontent.com/kandotrun/hourei/3cd6c82bb8f588f88a2febd43d47e50bc86c8096/src/parser.ts#line=1268,1295 |
+| https://github.com/michimani/jpn-laws-mcp-server | `050169fc0c5c75aabdcde080938942045a1b681c` | https://raw.githubusercontent.com/michimani/jpn-laws-mcp-server/050169fc0c5c75aabdcde080938942045a1b681c/src/mcp/tools/index.ts#line=81,100 |
+| https://github.com/yabooung/jp-law-mcp | `2785f27b9feff16e00994e636d1fe2295b64499b` | https://raw.githubusercontent.com/yabooung/jp-law-mcp/2785f27b9feff16e00994e636d1fe2295b64499b/src/tools/search.ts#line=45,60 |
+| https://github.com/ryoooo/e-gov-law-mcp | `955e7fd8f7f970395480c1c8fe7797683bcf7fcb` | https://raw.githubusercontent.com/ryoooo/e-gov-law-mcp/955e7fd8f7f970395480c1c8fe7797683bcf7fcb/src/mcp_server.py#line=956,997 |
+| https://github.com/kannkyo/e-gov-law-mcp | `79762a1602d347b92ec3b43e3ef0a888cc88beb0` | https://raw.githubusercontent.com/kannkyo/e-gov-law-mcp/79762a1602d347b92ec3b43e3ef0a888cc88beb0/src/tools/getLawData.ts#line=5,26 |
+| https://github.com/hrko9gis/e-gov-laws-mcp | `ad0ace66327c6a01e559a8ac7334852589e00ef9` | https://raw.githubusercontent.com/hrko9gis/e-gov-laws-mcp/ad0ace66327c6a01e559a8ac7334852589e00ef9/e-gov-laws-mcp.py#line=308,332 |
 
 Laws, by law number:
 
@@ -342,7 +369,7 @@ Serves `docs/intent.md#small-footprint-before-reading-v0.1.0-sha256-4c1031d67013
 **EARS**: The server shall have a fixed overhead, as defined in
 `docs/spec.md#text-cost-v0.1.0-sha256-578d90aa6181df0ad6b9cd8529b49ee8232b2b9672fd37555dadeb72dc92c036`, smaller than the
 fixed overhead of every server in
-`docs/spec.md#comparison-set-v0.1.0-sha256-bff8baabc19dbe376694cfca907f96795d128b103cef0b7aa761d459b758c55e`.
+`docs/spec.md#comparison-set-v0.2.0-sha256-ca8d6abca55d51b5d9d7f825d81f8b09b8c5ccbd3a98664d0f7030b296aa2056`.
 
 **GWT**:
 - Given every server of the comparison set started at its listed commit
@@ -361,7 +388,7 @@ or appendix, as named in
 
 **GWT**:
 - Given each law of
-  `docs/spec.md#comparison-set-v0.1.0-sha256-bff8baabc19dbe376694cfca907f96795d128b103cef0b7aa761d459b758c55e`
+  `docs/spec.md#comparison-set-v0.2.0-sha256-ca8d6abca55d51b5d9d7f825d81f8b09b8c5ccbd3a98664d0f7030b296aa2056`
   that has a table of contents
 - When the assistant asks for its table of contents
 - Then the pages, read to their end, hold every entry of that table of
@@ -400,7 +427,7 @@ item outside it, as defined in
 
 **GWT**:
 - Given each law of
-  `docs/spec.md#comparison-set-v0.1.0-sha256-bff8baabc19dbe376694cfca907f96795d128b103cef0b7aa761d459b758c55e`,
+  `docs/spec.md#comparison-set-v0.2.0-sha256-ca8d6abca55d51b5d9d7f825d81f8b09b8c5ccbd3a98664d0f7030b296aa2056`,
   and in it one part of each kind it has, including 民法 第六百二十二条の二
   and 民法 第三編 第二章 第七節
 - When the assistant asks for each such part
@@ -413,7 +440,7 @@ item outside it, as defined in
 Serves `docs/intent.md#less-text-to-reach-the-answer-v0.1.0-sha256-1a3ae3a29229ce6b14f3095b9709f888f6d766ff71d9ffc62ee711336646a0ac`.
 
 **EARS**: For each question of
-`docs/spec.md#comparison-set-v0.1.0-sha256-bff8baabc19dbe376694cfca907f96795d128b103cef0b7aa761d459b758c55e`,
+`docs/spec.md#comparison-set-v0.2.0-sha256-ca8d6abca55d51b5d9d7f825d81f8b09b8c5ccbd3a98664d0f7030b296aa2056`,
 the lowest cost found for this server, as defined there and counted as
 in `docs/spec.md#text-cost-v0.1.0-sha256-578d90aa6181df0ad6b9cd8529b49ee8232b2b9672fd37555dadeb72dc92c036`,
 shall be lower than the lowest cost found for every server of the set.
@@ -437,7 +464,7 @@ length does not exceed the page size, except that a page holding only
 a single item that is not long, or only a single part of an item,
 may exceed the page size by no more than its overhead, all as defined
 in
-`docs/spec.md#pages-and-references-v0.1.0-sha256-2f8b621a55787b8841d95d8a5c7b2f4e7de221d640bab837d687838b16ad33a7`.
+`docs/spec.md#pages-and-references-v0.1.1-sha256-1550fd8eeb8faab9fcfac52bc23490ca0273ead8096662bace3b785d339328bf`.
 
 **GWT**:
 - Given a search, a table of contents and the text of 民法
@@ -454,7 +481,7 @@ Serves `docs/intent.md#every-item-once-in-order-v0.1.0-sha256-d8db155c299b8e7c39
 **EARS**: If a tool that returns items, as defined in
 `docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373`, is called with a page size
 that is not accepted, as defined in
-`docs/spec.md#pages-and-references-v0.1.0-sha256-2f8b621a55787b8841d95d8a5c7b2f4e7de221d640bab837d687838b16ad33a7`,
+`docs/spec.md#pages-and-references-v0.1.1-sha256-1550fd8eeb8faab9fcfac52bc23490ca0273ead8096662bace3b785d339328bf`,
 then the server shall reply with an error that states the smallest
 accepted page size and return no items.
 
@@ -472,7 +499,7 @@ Serves `docs/intent.md#every-item-once-in-order-v0.1.0-sha256-d8db155c299b8e7c39
 **EARS**: When a tool that returns items, as defined in
 `docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373`, is called without a page size,
 the server shall use the default page size, as defined in
-`docs/spec.md#pages-and-references-v0.1.0-sha256-2f8b621a55787b8841d95d8a5c7b2f4e7de221d640bab837d687838b16ad33a7`,
+`docs/spec.md#pages-and-references-v0.1.1-sha256-1550fd8eeb8faab9fcfac52bc23490ca0273ead8096662bace3b785d339328bf`,
 and every such tool's description shall state it in the same words.
 
 **GWT**:
@@ -494,7 +521,7 @@ from has not changed, the server shall return the next items in order,
 so that the pages together return every item exactly once, and the last
 page shall carry no cursor, all as defined in
 `docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373` and
-`docs/spec.md#pages-and-references-v0.1.0-sha256-2f8b621a55787b8841d95d8a5c7b2f4e7de221d640bab837d687838b16ad33a7`.
+`docs/spec.md#pages-and-references-v0.1.1-sha256-1550fd8eeb8faab9fcfac52bc23490ca0273ead8096662bace3b785d339328bf`.
 
 **GWT**:
 - Given a keyword search, the table of contents of 民法 and the text of
@@ -509,7 +536,7 @@ Serves `docs/intent.md#every-item-once-in-order-v0.1.0-sha256-d8db155c299b8e7c39
 
 **EARS**: If a single item, as defined in
 `docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373`, is long, as defined in
-`docs/spec.md#pages-and-references-v0.1.0-sha256-2f8b621a55787b8841d95d8a5c7b2f4e7de221d640bab837d687838b16ad33a7`,
+`docs/spec.md#pages-and-references-v0.1.1-sha256-1550fd8eeb8faab9fcfac52bc23490ca0273ead8096662bace3b785d339328bf`,
 then the server shall return it in parts, each one page of its own
 and no longer than the page size, each ending at the last boundary of
 a paragraph, numbered clause, sub-clause or table row that keeps the
@@ -547,7 +574,7 @@ is too small for it, it starts the next page, alone if need be.
 Serves `docs/intent.md#every-item-once-in-order-v0.1.0-sha256-d8db155c299b8e7c39e8ec2ada37bd5fc9f83999457b6965b780f5de7d8393d7`.
 
 **EARS**: If the data a cursor was made from, as defined in
-`docs/spec.md#pages-and-references-v0.1.0-sha256-2f8b621a55787b8841d95d8a5c7b2f4e7de221d640bab837d687838b16ad33a7`,
+`docs/spec.md#pages-and-references-v0.1.1-sha256-1550fd8eeb8faab9fcfac52bc23490ca0273ead8096662bace3b785d339328bf`,
 has changed, then the server shall say that the data changed and shall
 return no items, as defined in
 `docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373`, in that reply.
@@ -566,7 +593,7 @@ Serves `docs/intent.md#whole-law-with-nothing-left-out-v0.1.0-sha256-28e0d6f1f43
 
 **EARS**: When a whole law is read page by page to its end while the
 data it draws on, as defined in
-`docs/spec.md#pages-and-references-v0.1.0-sha256-2f8b621a55787b8841d95d8a5c7b2f4e7de221d640bab837d687838b16ad33a7`,
+`docs/spec.md#pages-and-references-v0.1.1-sha256-1550fd8eeb8faab9fcfac52bc23490ca0273ead8096662bace3b785d339328bf`,
 does not change, the server shall return, among the items of its
 pages, every text node of the law's full text from the data service,
 including the table of contents, preamble, supplementary provisions of
@@ -578,7 +605,7 @@ obtain the file.
 
 **GWT**:
 - Given each law of
-  `docs/spec.md#comparison-set-v0.1.0-sha256-bff8baabc19dbe376694cfca907f96795d128b103cef0b7aa761d459b758c55e` and its
+  `docs/spec.md#comparison-set-v0.2.0-sha256-ca8d6abca55d51b5d9d7f825d81f8b09b8c5ccbd3a98664d0f7030b296aa2056` and its
   full text from the data service with amending supplementary provisions
   included
 - When the law is read to its end through this server
@@ -595,7 +622,7 @@ Serves `docs/intent.md#no-reply-cut-off-v0.1.0-sha256-34a3533abf5dfe3e5bdb42d679
 and shall return every result set longer than the page size of its
 call in pages linked by cursors, each page as §pages-within-page-size
 requires, as defined in
-`docs/spec.md#pages-and-references-v0.1.0-sha256-2f8b621a55787b8841d95d8a5c7b2f4e7de221d640bab837d687838b16ad33a7`.
+`docs/spec.md#pages-and-references-v0.1.1-sha256-1550fd8eeb8faab9fcfac52bc23490ca0273ead8096662bace3b785d339328bf`.
 
 **GWT**:
 - Given every tool of the server and, for each, an input whose full
@@ -625,7 +652,7 @@ Serves `docs/intent.md#return-to-the-same-place-later-v0.1.0-sha256-c6f3a9096eb2
 **EARS**: The server shall return a place reference with every item of
 every reply, as defined in
 `docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373` and
-`docs/spec.md#pages-and-references-v0.1.0-sha256-2f8b621a55787b8841d95d8a5c7b2f4e7de221d640bab837d687838b16ad33a7`.
+`docs/spec.md#pages-and-references-v0.1.1-sha256-1550fd8eeb8faab9fcfac52bc23490ca0273ead8096662bace3b785d339328bf`.
 
 **GWT**:
 - Given replies of every tool that returns items
@@ -639,7 +666,7 @@ Serves `docs/intent.md#return-to-the-same-place-later-v0.1.0-sha256-c6f3a9096eb2
 **EARS**: When the assistant opens a place reference or a cursor
 that the server returned earlier, even after the server has restarted
 and in a new conversation, and the data it was made from, as defined in
-`docs/spec.md#pages-and-references-v0.1.0-sha256-2f8b621a55787b8841d95d8a5c7b2f4e7de221d640bab837d687838b16ad33a7`,
+`docs/spec.md#pages-and-references-v0.1.1-sha256-1550fd8eeb8faab9fcfac52bc23490ca0273ead8096662bace3b785d339328bf`,
 has not changed, the server shall return items, as defined in
 `docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373`, starting at the same position as
 before, with the same law text from that position on, in a page of
@@ -660,7 +687,7 @@ that call's page size.
 Serves `docs/intent.md#return-to-the-same-place-later-v0.1.0-sha256-c6f3a9096eb2154c5691dcab2735de0e1b5dfe88a417ba2c3cc1b674875b28ef`.
 
 **EARS**: When the assistant opens a place reference, as defined in
-`docs/spec.md#pages-and-references-v0.1.0-sha256-2f8b621a55787b8841d95d8a5c7b2f4e7de221d640bab837d687838b16ad33a7`,
+`docs/spec.md#pages-and-references-v0.1.1-sha256-1550fd8eeb8faab9fcfac52bc23490ca0273ead8096662bace3b785d339328bf`,
 the server shall, if the data it was made from has changed, say that the
 data changed and return no items, as defined in
 `docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373`, and shall, if that data is unchanged
@@ -685,7 +712,7 @@ Serves `docs/intent.md#version-and-force-stated-v0.1.0-sha256-32a1b270b8fc4a4d35
 
 **EARS**: The server shall state, in every reply that carries law text,
 as defined in
-`docs/spec.md#pages-and-references-v0.1.0-sha256-2f8b621a55787b8841d95d8a5c7b2f4e7de221d640bab837d687838b16ad33a7`,
+`docs/spec.md#pages-and-references-v0.1.1-sha256-1550fd8eeb8faab9fcfac52bc23490ca0273ead8096662bace3b785d339328bf`,
 and for each law whose text it carries, the law title and law number, as
 named in
 `docs/spec.md#law-structure-terms-v0.1.0-sha256-8446931ff69e5e736ec1a30665a088add971263ba0c456e1d5970e6bf0a8f8f2`,
@@ -752,7 +779,7 @@ Serves `docs/intent.md#one-way-to-continue-v0.1.0-sha256-4b92f01a639c252640c402c
 **EARS**: The server shall give every tool that returns items, as defined
 in `docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373`, the same page size input and
 the same cursor input under the same names, as defined in
-`docs/spec.md#pages-and-references-v0.1.0-sha256-2f8b621a55787b8841d95d8a5c7b2f4e7de221d640bab837d687838b16ad33a7`,
+`docs/spec.md#pages-and-references-v0.1.1-sha256-1550fd8eeb8faab9fcfac52bc23490ca0273ead8096662bace3b785d339328bf`,
 return the cursor
 under the same field name, and describe them in the same words in every
 tool description.
@@ -772,7 +799,7 @@ Serves `docs/intent.md#works-behind-gateways-v0.1.0-sha256-628b27355f25c95a74eac
 through IBM ContextForge or Docker MCP Gateway, each at a release
 recorded in this repository before testing begins, the server shall
 return, for every call of the recorded call sequence, as defined in
-`docs/spec.md#pages-and-references-v0.1.0-sha256-2f8b621a55787b8841d95d8a5c7b2f4e7de221d640bab837d687838b16ad33a7`,
+`docs/spec.md#pages-and-references-v0.1.1-sha256-1550fd8eeb8faab9fcfac52bc23490ca0273ead8096662bace3b785d339328bf`,
 the same result as over a direct connection.
 
 **GWT**:
@@ -807,7 +834,7 @@ the data service, facts the data service records about it, the day of
 reading and force statements, as defined in
 `docs/spec.md#version-and-force-terms-v0.1.0-sha256-b566fd12d4e9fa676f04bf6b233d67d291de39675821e494fbfd93f95da30d59`,
 place references, cursors and reading notices, as defined in
-`docs/spec.md#pages-and-references-v0.1.0-sha256-2f8b621a55787b8841d95d8a5c7b2f4e7de221d640bab837d687838b16ad33a7`,
+`docs/spec.md#pages-and-references-v0.1.1-sha256-1550fd8eeb8faab9fcfac52bc23490ca0273ead8096662bace3b785d339328bf`,
 the source line and the statement that the text was divided and
 reformatted, shall offer no input whose stated purpose is a description
 of a reader's situation, and shall state in its instructions that it
@@ -816,7 +843,7 @@ hands over law text and does not judge how a law applies.
 **GWT**:
 - Given the tool list, the instructions, the
   replies to the recorded call sequence, as defined in
-  `docs/spec.md#pages-and-references-v0.1.0-sha256-2f8b621a55787b8841d95d8a5c7b2f4e7de221d640bab837d687838b16ad33a7`,
+  `docs/spec.md#pages-and-references-v0.1.1-sha256-1550fd8eeb8faab9fcfac52bc23490ca0273ead8096662bace3b785d339328bf`,
   and a keyword search whose
   words describe a reader's situation
 - When a reviewer reads them against this requirement
@@ -832,7 +859,7 @@ answers its open question on attribution by attributing in every case.
 
 **EARS**: The server shall state, in every reply that carries law text,
 as defined in
-`docs/spec.md#pages-and-references-v0.1.0-sha256-2f8b621a55787b8841d95d8a5c7b2f4e7de221d640bab837d687838b16ad33a7`,
+`docs/spec.md#pages-and-references-v0.1.1-sha256-1550fd8eeb8faab9fcfac52bc23490ca0273ead8096662bace3b785d339328bf`,
 the source line 出典：e-Gov法令検索（https://laws.e-gov.go.jp/） and that
 dogear-lex-mcp divided and reformatted the text.
 
@@ -969,6 +996,4 @@ follows:
 - Whether a personal server over a public government API counts as an
   API it may "legitimately proxy" under the connector directory's review
   criteria is not settled by the sources.
-- Statements about outside systems are dated. A source whose hash no
-  longer matches is read again before the statement that relies on it is
-  used.
+- Statements about outside systems are dated.
