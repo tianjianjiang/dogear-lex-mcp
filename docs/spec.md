@@ -212,7 +212,7 @@ inside an article or table belongs to that item. Either item carries the
 figure's title, its file reference and how to obtain the file, which the
 data service holds as an attached file.
 
-<a name="text-cost-v0.1.0-sha256-8f59657d9baa6d312489dc67198130b5a3bac58c05629144ef7fa9ea4804c2a4"></a>
+<a name="text-cost-v0.1.1-sha256-8f59657d9baa6d312489dc67198130b5a3bac58c05629144ef7fa9ea4804c2a4"></a>
 ### Text cost
 
 Text cost is a count of Unicode code points of text that a server hands
@@ -237,7 +237,7 @@ Code points are counted, not tokens, because a code point count is the
 same for every model. Token counts may be reported beside it, and no
 criterion is judged on them.
 
-<a name="pages-and-cursors-v2.0.0-sha256-b7f0ec9a064d28600db61c39bad97ae5ceae981034c32f736d1b2d53636306a8"></a>
+<a name="pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960"></a>
 ### Pages, page sizes and cursors
 
 - A reply is the server's response to one call. A page is a reply of
@@ -255,10 +255,10 @@ criterion is judged on them.
   its statements and the structure that holds them.
 - Law text is text taken from a law's full text: the items of the text
   of a law, table of contents entries and matched passages.
-- The statements of a page are, for each law whose law text it
-  carries, the version and force statements, the source line and the
-  statement that the text was divided and reformatted, and, when items
-  remain, its cursor. The law title and law number in a page's
+- The statements of a page are the source line, its cursor when items
+  remain, and, for each law whose law text it carries, the version and
+  force statements and the statement that the text was divided and
+  reformatted. The law title and law number in a page's
   statements are not an item.
 - The default page size is the size a tool uses in a call that passes no
   page size. The page size of a call is the size it passes, or the default
@@ -407,7 +407,7 @@ each is dated, and a requirement that relies on one says so.
 Serves `docs/intent.md#small-footprint-before-reading-v0.1.0-sha256-4c1031d67013fc1234076df0ab5f37c3797763b20ef0a5d533ac20a529af380e`.
 
 **EARS**: The server shall have a fixed overhead, as defined in
-`docs/spec.md#text-cost-v0.1.0-sha256-8f59657d9baa6d312489dc67198130b5a3bac58c05629144ef7fa9ea4804c2a4`, smaller than the
+`docs/spec.md#text-cost-v0.1.1-sha256-8f59657d9baa6d312489dc67198130b5a3bac58c05629144ef7fa9ea4804c2a4`, smaller than the
 fixed overhead of every server in
 `docs/spec.md#comparison-set-v0.2.0-sha256-ca8d6abca55d51b5d9d7f825d81f8b09b8c5ccbd3a98664d0f7030b296aa2056`.
 
@@ -415,6 +415,78 @@ fixed overhead of every server in
 - Given every server of the comparison set started at its listed commit
 - When the fixed overhead of each server and of this server is measured
 - Then this server's fixed overhead is smaller than each of the others
+
+### §search-for-laws
+
+Serves `docs/intent.md#find-a-law-v0.1.0-sha256-6723f194b0bdddabde6fe745afd0447fb05047e00fe2a7b7dde4604259532b3b`.
+
+**EARS**: When the
+assistant asks for a search for laws with a title or
+part of one, a law number, a kind of law, a subject category, a
+promulgation date range or a date for the laws in force, the server
+shall pass these to the data service's search for laws and return, in
+pages, as defined in
+`docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960`,
+and as items, as defined in
+`docs/spec.md#items-v1.0.0-sha256-db06f89487a9fdd4c5df573ea9d2e459fde72b07b3ed0b9c25d5eedaced454f7`,
+every law the data service gives for that search, in its order, with
+none missing or repeated.
+
+**GWT**:
+- Given the title part 借地 and the kind of law Act
+- When the search is read to its end with the minimum page size
+- Then the laws returned are the laws the data service gives for that
+  search, in its order, with none missing or repeated
+
+### §keyword-search
+
+Serves `docs/intent.md#find-where-laws-mention-something-v0.1.0-sha256-ff81e7c91f9d03e842889dca144e29878bf4952eae21f8e85647493cf8c5b2e9`.
+Relies on `docs/spec.md#data-service-properties-v0.1.0-sha256-af44f6f324436e87ae1702e341d0330474ac46321e012ed75020e22a5a920efd`.
+
+**EARS**: When the
+assistant asks for a keyword search with words to
+look for and, optionally, a kind of law, a law number, a subject
+category, a promulgation date range or a date for the laws in force,
+the server shall pass these to the data service's keyword search and
+return, in pages, as defined in
+`docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960`,
+and as items, as defined in
+`docs/spec.md#items-v1.0.0-sha256-db06f89487a9fdd4c5df573ea9d2e459fde72b07b3ed0b9c25d5eedaced454f7`,
+every matched passage the data service gives for that search, in its
+order, with none missing or repeated, each with its law, the block the
+data service names for it, and the version and in-force statements of
+that law, as defined in
+`docs/spec.md#version-and-force-terms-v1.0.0-sha256-96d18faaf835589ca104310e63b2cfedbe4aa953d378efa23f521693b0adb93b`.
+
+**GWT**:
+- Given the words 敷金 and the kind of law Act
+- When the search is read to its end with the minimum page size, and
+  again with twenty times the minimum page size
+- Then each reading returns every matched passage the data service
+  gives for that search, in its order, with none missing or repeated,
+  each with the block the data service names for it
+
+### §list-versions
+
+Serves `docs/intent.md#see-the-versions-of-a-law-v0.1.0-sha256-bd19c37e228a89afd921f704a3b3a4d2a35dcc8aab75e7ba080d6431c9ddec3d`.
+
+**EARS**: When the
+assistant asks for the versions of a law, the server
+shall return, in pages, as defined in
+`docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960`,
+and as items, as defined in
+`docs/spec.md#items-v1.0.0-sha256-db06f89487a9fdd4c5df573ea9d2e459fde72b07b3ed0b9c25d5eedaced454f7`,
+every version the data service gives for that law, in its order, with
+none missing or repeated, each with its enforcement date and its force
+statement, as defined in
+`docs/spec.md#version-and-force-terms-v1.0.0-sha256-96d18faaf835589ca104310e63b2cfedbe4aa953d378efa23f521693b0adb93b`.
+
+**GWT**:
+- Given 借地借家法
+- When its versions are read to their end with the minimum page size
+- Then every version the data service gives for that law is returned, in
+  its order, with none missing or repeated, each with its enforcement
+  date and its force statement
 
 ### §table-of-contents-alone
 
@@ -477,7 +549,7 @@ Serves `docs/intent.md#less-text-to-reach-the-answer-v0.1.0-sha256-1a3ae3a29229c
 **EARS**: For each question of
 `docs/spec.md#comparison-set-v0.2.0-sha256-ca8d6abca55d51b5d9d7f825d81f8b09b8c5ccbd3a98664d0f7030b296aa2056`,
 the lowest cost found for this server, as defined there and counted as
-in `docs/spec.md#text-cost-v0.1.0-sha256-8f59657d9baa6d312489dc67198130b5a3bac58c05629144ef7fa9ea4804c2a4`,
+in `docs/spec.md#text-cost-v0.1.1-sha256-8f59657d9baa6d312489dc67198130b5a3bac58c05629144ef7fa9ea4804c2a4`,
 shall be lower than the lowest cost found for every server of the set.
 
 **GWT**:
@@ -499,7 +571,7 @@ length does not exceed the page size, except that a page holding only
 a single item that is not long, or only a single part of an item,
 may exceed the page size by no more than its overhead, all as defined
 in
-`docs/spec.md#pages-and-cursors-v2.0.0-sha256-b7f0ec9a064d28600db61c39bad97ae5ceae981034c32f736d1b2d53636306a8`.
+`docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960`.
 
 **GWT**:
 - Given a search, a table of contents and the text of 民法
@@ -516,7 +588,7 @@ Serves `docs/intent.md#every-item-once-in-order-v1.0.0-sha256-01d3da6e398662179a
 **EARS**: If a tool that returns items, as defined in
 `docs/spec.md#items-v1.0.0-sha256-db06f89487a9fdd4c5df573ea9d2e459fde72b07b3ed0b9c25d5eedaced454f7`, is called with a page size
 that is not accepted, as defined in
-`docs/spec.md#pages-and-cursors-v2.0.0-sha256-b7f0ec9a064d28600db61c39bad97ae5ceae981034c32f736d1b2d53636306a8`,
+`docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960`,
 then the server shall reply with an error that states the smallest
 accepted page size and return no items.
 
@@ -534,7 +606,7 @@ Serves `docs/intent.md#every-item-once-in-order-v1.0.0-sha256-01d3da6e398662179a
 **EARS**: When a tool that returns items, as defined in
 `docs/spec.md#items-v1.0.0-sha256-db06f89487a9fdd4c5df573ea9d2e459fde72b07b3ed0b9c25d5eedaced454f7`, is called without a page size,
 the server shall use the default page size, as defined in
-`docs/spec.md#pages-and-cursors-v2.0.0-sha256-b7f0ec9a064d28600db61c39bad97ae5ceae981034c32f736d1b2d53636306a8`,
+`docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960`,
 and every such tool's description shall state it in the same words.
 
 **GWT**:
@@ -557,7 +629,7 @@ taken from the data service's reply to the call made for that page,
 starting at the cursor's position, and the last page shall carry no
 cursor, all as defined in
 `docs/spec.md#items-v1.0.0-sha256-db06f89487a9fdd4c5df573ea9d2e459fde72b07b3ed0b9c25d5eedaced454f7` and
-`docs/spec.md#pages-and-cursors-v2.0.0-sha256-b7f0ec9a064d28600db61c39bad97ae5ceae981034c32f736d1b2d53636306a8`.
+`docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960`.
 
 **GWT**:
 - Given a keyword search, the table of contents of 民法 and the text of
@@ -575,7 +647,7 @@ Serves `docs/intent.md#every-item-once-in-order-v1.0.0-sha256-01d3da6e398662179a
 
 **EARS**: If a single item, as defined in
 `docs/spec.md#items-v1.0.0-sha256-db06f89487a9fdd4c5df573ea9d2e459fde72b07b3ed0b9c25d5eedaced454f7`, is long, as defined in
-`docs/spec.md#pages-and-cursors-v2.0.0-sha256-b7f0ec9a064d28600db61c39bad97ae5ceae981034c32f736d1b2d53636306a8`,
+`docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960`,
 then the server shall return it in parts, each one page of its own
 and no longer than the page size, each ending at the last boundary of
 a paragraph, numbered clause, sub-clause or table row that keeps the
@@ -617,10 +689,10 @@ Also serves `docs/intent.md#read-one-part-or-the-whole-law-v0.1.0-sha256-71a0d04
 Relies on `docs/spec.md#data-service-properties-v0.1.0-sha256-af44f6f324436e87ae1702e341d0330474ac46321e012ed75020e22a5a920efd`.
 
 **EARS**: When the data service's replies for a result set, as defined in
-`docs/spec.md#pages-and-cursors-v2.0.0-sha256-b7f0ec9a064d28600db61c39bad97ae5ceae981034c32f736d1b2d53636306a8`,
+`docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960`,
 hold the same text and a whole law
 is read page by page in it, as defined in
-`docs/spec.md#pages-and-cursors-v2.0.0-sha256-b7f0ec9a064d28600db61c39bad97ae5ceae981034c32f736d1b2d53636306a8`,
+`docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960`,
 to its end, the server shall return, among the items, as defined in
 `docs/spec.md#items-v1.0.0-sha256-db06f89487a9fdd4c5df573ea9d2e459fde72b07b3ed0b9c25d5eedaced454f7`,
 of its pages, every text node of the law's full text in those replies,
@@ -651,7 +723,7 @@ Serves `docs/intent.md#no-reply-cut-off-v0.1.0-sha256-34a3533abf5dfe3e5bdb42d679
 and shall return every result set longer than the page size of its
 call in pages linked by cursors, each page as §pages-within-page-size
 requires, as defined in
-`docs/spec.md#pages-and-cursors-v2.0.0-sha256-b7f0ec9a064d28600db61c39bad97ae5ceae981034c32f736d1b2d53636306a8`.
+`docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960`.
 
 **GWT**:
 - Given every tool of the server and, for each, an input whose full
@@ -680,12 +752,12 @@ them, and shall not present partial text as a complete reply.
 Serves `docs/intent.md#continue-in-a-later-conversation-v1.0.0-sha256-86edffe38ad374b50b61a1e34b9cd6def852bba1896251206c4b606d173ea718`.
 
 **EARS**: When the assistant opens a cursor, as defined in
-`docs/spec.md#pages-and-cursors-v2.0.0-sha256-b7f0ec9a064d28600db61c39bad97ae5ceae981034c32f736d1b2d53636306a8`,
+`docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960`,
 that the server returned earlier, even after the server has restarted
 and in a new conversation, the server shall return items, as defined in
 `docs/spec.md#items-v1.0.0-sha256-db06f89487a9fdd4c5df573ea9d2e459fde72b07b3ed0b9c25d5eedaced454f7`, starting at the position the cursor
-holds, with the law text the data service gives from that position on,
-in a page of that call's page size.
+holds, with what the data service gives from that position on, in a
+page of that call's page size.
 
 **GWT**:
 - Given a cursor in the middle of 民法 returned by the server
@@ -703,7 +775,7 @@ Serves `docs/intent.md#version-and-force-stated-v0.1.0-sha256-32a1b270b8fc4a4d35
 
 **EARS**: The server shall state, in every reply that carries law text,
 as defined in
-`docs/spec.md#pages-and-cursors-v2.0.0-sha256-b7f0ec9a064d28600db61c39bad97ae5ceae981034c32f736d1b2d53636306a8`,
+`docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960`,
 and for each law whose text it carries, the law title and law number, as
 named in
 `docs/spec.md#law-structure-terms-v0.1.0-sha256-8446931ff69e5e736ec1a30665a088add971263ba0c456e1d5970e6bf0a8f8f2`,
@@ -746,7 +818,7 @@ Serves `docs/intent.md#one-way-to-continue-v0.1.1-sha256-35927ce16a24f347fea10b7
 **EARS**: The server shall give every tool that returns items, as defined
 in `docs/spec.md#items-v1.0.0-sha256-db06f89487a9fdd4c5df573ea9d2e459fde72b07b3ed0b9c25d5eedaced454f7`, the same page size input and
 the same cursor input under the same names, as defined in
-`docs/spec.md#pages-and-cursors-v2.0.0-sha256-b7f0ec9a064d28600db61c39bad97ae5ceae981034c32f736d1b2d53636306a8`,
+`docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960`,
 return the cursor
 under the same field name, and describe them in the same words in every
 tool description.
@@ -766,7 +838,7 @@ Serves `docs/intent.md#works-behind-gateways-v0.1.0-sha256-628b27355f25c95a74eac
 through IBM ContextForge or Docker MCP Gateway, each at a release
 recorded in this repository before testing begins, the server shall
 return, for every call of the recorded call sequence, as defined in
-`docs/spec.md#pages-and-cursors-v2.0.0-sha256-b7f0ec9a064d28600db61c39bad97ae5ceae981034c32f736d1b2d53636306a8`,
+`docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960`,
 the same result as over a direct connection.
 
 **GWT**:
@@ -801,7 +873,7 @@ the data service, facts the data service records about it, the day of
 reading and force statements, as defined in
 `docs/spec.md#version-and-force-terms-v1.0.0-sha256-96d18faaf835589ca104310e63b2cfedbe4aa953d378efa23f521693b0adb93b`,
 cursors and reading notices, as defined in
-`docs/spec.md#pages-and-cursors-v2.0.0-sha256-b7f0ec9a064d28600db61c39bad97ae5ceae981034c32f736d1b2d53636306a8`,
+`docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960`,
 the source line and the statement that the text was divided and
 reformatted, shall offer no input whose stated purpose is a description
 of a reader's situation, and shall state in its instructions that it
@@ -810,7 +882,7 @@ hands over law text and does not judge how a law applies.
 **GWT**:
 - Given the tool list, the instructions, the
   replies to the recorded call sequence, as defined in
-  `docs/spec.md#pages-and-cursors-v2.0.0-sha256-b7f0ec9a064d28600db61c39bad97ae5ceae981034c32f736d1b2d53636306a8`,
+  `docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960`,
   and a keyword search whose
   words describe a reader's situation
 - When a reviewer reads them against this requirement
@@ -824,17 +896,21 @@ hands over law text and does not judge how a law applies.
 Serves the intent's constraint on public material and attribution, and
 answers its open question on attribution by attributing in every case.
 
-**EARS**: The server shall state, in every reply that carries law text,
-as defined in
-`docs/spec.md#pages-and-cursors-v2.0.0-sha256-b7f0ec9a064d28600db61c39bad97ae5ceae981034c32f736d1b2d53636306a8`,
-the source line 出典：e-Gov法令検索（https://laws.e-gov.go.jp/） and that
-dogear-lex-mcp divided and reformatted the text.
+**EARS**: The server shall state the source line
+出典：e-Gov法令検索（https://laws.e-gov.go.jp/） in every reply that
+returns items, as defined in
+`docs/spec.md#items-v1.0.0-sha256-db06f89487a9fdd4c5df573ea9d2e459fde72b07b3ed0b9c25d5eedaced454f7`,
+and, in every reply that carries law text, as defined in
+`docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960`,
+that dogear-lex-mcp divided and reformatted the text.
 
 **GWT**:
-- Given replies of every kind that carry law text
+- Given replies of every kind that return items, among them a search for
+  laws and a list of versions
 - When each reply is read
-- Then each holds that source line and the statement that the text was
-  divided and reformatted by dogear-lex-mcp
+- Then each holds that source line, and each that carries law text also
+  holds the statement that the text was divided and reformatted by
+  dogear-lex-mcp
 
 ### §gentle-on-the-data-service
 
