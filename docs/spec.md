@@ -50,7 +50,7 @@ the captures of those script files.
   https://web.archive.org/web/20261221142841id_/https://laws.e-gov.go.jp/file/%E6%B3%95%E4%BB%A4API%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B32%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B.pdf
   (sha256 `2348c5bc6f7e1859cd9f87f6e1e766e03b42aedd6bcbe61714f69de92e7778ea`).
 - Data service responses read on 2026-12-17, for the observations in
-  "Areas of concern":
+  "Data-service properties":
   https://web.archive.org/web/20261221142540id_/https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089?elm=MainProvision-Article_622_2&response_format=json&json_format=light (sha256 `ffb0a18d29ca501011b4e2230348d8931a711d3a3cacfe134bcb670c754c9eab`),
   https://web.archive.org/web/20261221142721id_/https://laws.e-gov.go.jp/api/2/law_data/403AC0000000090?elm=MainProvision-Chapter_3&response_format=json&json_format=light (sha256 `e2bac8c6c76e76b91890b8e63b311154e9e614e49f3a7c1314ce710ce1c9d401`),
   https://web.archive.org/web/20261221142609id_/https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089?elm=MainProvision-Chapter_2&response_format=json&json_format=light (sha256 `018ddcd89f7251eff9d7c9a8c047d68a9e343142fc9d4b74c0766fe519c6a7fc`)
@@ -60,6 +60,25 @@ the captures of those script files.
   https://web.archive.org/web/20261221142817id_/https://laws.e-gov.go.jp/api/2/law_revisions/363AC0000000108?response_format=json
   (retrieved 2026-12-18, sha256 `f0102644490b0b3a415b218ebc9b2c7aec6a33905c7837a23b9a0600514f43d4`), which lists revisions newest first, including
   revisions that share an enforcement date.
+- Data service responses read on 2026-12-22, for the observations in
+  "Data-service properties": the keyword search for 敷金 in acts,
+  https://web.archive.org/web/20261222091926id_/https://laws.e-gov.go.jp/api/2/keyword?keyword=%E6%95%B7%E9%87%91&law_type=Act&limit=5&response_format=json
+  (sha256 `da9e936535ab7ea7a7a92ce5d6dbf91c8a801909b709fe9c5db81c4fa969de7a`),
+  the same with `sentence_text_size=100000`,
+  https://web.archive.org/web/20261222092032id_/https://laws.e-gov.go.jp/api/2/keyword?keyword=%E6%95%B7%E9%87%91&law_type=Act&limit=5&sentence_text_size=100000&response_format=json
+  (sha256 `1ed10d7483eed4783c9c6324a3972463e45c8ad03b557d7f3b540172cf49a2cb`),
+  with `limit=10` and `sentence_text_size=100000`,
+  https://web.archive.org/web/20261222092204id_/https://laws.e-gov.go.jp/api/2/keyword?keyword=%E6%95%B7%E9%87%91&law_type=Act&limit=10&sentence_text_size=100000&response_format=json
+  (sha256 `8bf8cecf11b6256992fd8590007ed3ec68a15775a582b74876c139c8edfd80bf`),
+  with `limit=5`, `offset=5` and `sentence_text_size=100000`,
+  https://web.archive.org/web/20261222092242id_/https://laws.e-gov.go.jp/api/2/keyword?keyword=%E6%95%B7%E9%87%91&law_type=Act&limit=5&offset=5&sentence_text_size=100000&response_format=json
+  (sha256 `8b9231e36101d90a5fd147b8312a80fa62945aa5dc30db248563bb66a50a0090`)
+  and with `limit=1000` and `sentence_text_size=100000`,
+  https://web.archive.org/web/20261222092318id_/https://laws.e-gov.go.jp/api/2/keyword?keyword=%E6%95%B7%E9%87%91&law_type=Act&limit=1000&sentence_text_size=100000&response_format=json
+  (sha256 `b5ac0c80a5aa948302f722e25710709e07300b2dad6cfa2ce0841db8950b6eee`),
+  and the revision history of 借地借家法,
+  https://web.archive.org/web/20261222092427id_/https://laws.e-gov.go.jp/api/2/law_revisions/403AC0000000090?response_format=json
+  (sha256 `66f95989cedf397c1d7fb694a39a12a47e59686c51e1b35c333f6e7a7ebba075`).
 - Copyright Act (著作権法), Article 13, item 1, which states that laws
   are not subject to copyright (「憲法その他の法令」):
   https://web.archive.org/web/20261221142748id_/https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048?elm=MainProvision-Article_13&response_format=json&json_format=light
@@ -364,6 +383,54 @@ the cost of the cheapest call sequence recorded in this repository that
 reaches every listed part with that server's own tools. A server that
 cannot reach a part at all has, for that question, a cost higher than
 any finite cost.
+
+<a name="data-service-properties-v0.1.0-sha256-af44f6f324436e87ae1702e341d0330474ac46321e012ed75020e22a5a920efd"></a>
+## Data-service properties
+
+What the data service does, as read from its documents and responses.
+The server relies on these and cannot change them. Each may change, so
+each is dated, and a requirement that relies on one says so.
+
+- Point-in-time data starts on 1 April 2017. The earliest version of
+  借地借家法, in force on that day, is recorded with its own enforcement
+  date, 2013-01-01, and the next with 2017-06-02 (read on 2026-12-22).
+- The OpenAPI document, version 2.1.139, captured 2026-05-11, warns that a large full text
+  may cause an error and, if one occurs, advises calling the API other
+  than through its Swagger UI page, such as by its URL directly.
+- `elm` fetches one part alone: `MainProvision-Article_622_2` returns
+  民法 第六百二十二条の二, and `MainProvision-Chapter_3` returns
+  借地借家法 第三章. In a law divided into parts (編), a chapter needs
+  its full path, because `MainProvision-Chapter_2` returns only the
+  first matching chapter, 第一編 第二章 of 民法, while
+  `Part_3-Chapter_2-Section_7` returns 第三編 第二章 第七節 (read on
+  2026-12-17).
+- A keyword search result carries `total_count`, `sentence_count`,
+  `next_offset` and `items`, and no snapshot identifier. The last page
+  carries no `next_offset`: `limit=1000` returns all 38 passages without
+  it (read on 2026-12-22). Its
+  documentation, version 2.1.139, captured 2026-05-11, does not say whether the pages of a
+  search come from one snapshot, so results that shift between two
+  calls may make a continued search miss or repeat a passage.
+- In a keyword search, `limit` caps the sum of matched passages in a
+  response (default 100, at most 1000), `sentences_limit` caps the
+  passages in the `sentences` of each element of `items`, and
+  `sentence_text_size` caps each passage's text, highlight tags included
+  (default 100) (OpenAPI document, version 2.1.139, captured 2026-05-11).
+  Each element of `items` is one law (read on 2026-12-22). With the default size a
+  passage of 民法 for 敷金 ends mid-sentence. With
+  `sentence_text_size=100000` the same passage is the whole sentence,
+  132 code points, of which 13 are its `<span>` highlight tags (read on
+  2026-12-22).
+- In a keyword search, `offset` and `total_count` count matched
+  passages, so the passages of one law may be split across responses:
+  for 敷金 in acts, `limit=10` returns ten passages whose last five
+  equal those of `limit=5` with `offset=5`, the passages of 民法 spanning
+  both responses, and `limit=1000` returns all 38 passages, in 17 laws,
+  with `total_count` 38 (read on 2026-12-22).
+- A matched passage's `position` names only the block that holds it,
+  not the article: the search for 敷金 in acts gives `toc`,
+  `mainprovisiontoc`, `mainprovision`, `caption`, `supplprovision` and
+  `relatedarticlenum` (read on 2026-12-22).
 
 ## Requirements
 
@@ -962,22 +1029,6 @@ follows:
 - The lowest cost found depends on how hard the cheapest call sequence
   of each server is searched for. Recording every sequence in this
   repository lets anyone propose a cheaper one.
-- The data service's point-in-time data starts on 1 April 2017, so a
-  reading for an earlier date may find no version
-  (§no-version-for-the-date). How the data service records the
-  enforcement date of a version in force on 1 April 2017 is not yet
-  checked.
-- The data service's OpenAPI document warns, in the context of its
-  Swagger UI page, that a large full text may fail. Long laws such as
-  民法 may need to be read part by part.
-- `elm=MainProvision-Article_622_2` returns 民法 第六百二十二条の二,
-  and `elm=MainProvision-Chapter_3` returns 借地借家法 第三章, so a
-  branch-numbered article and a chapter are each fetched alone (read
-  from the data service on 2026-12-17).
-- In a law divided into parts (編), `elm=MainProvision-Chapter_2`
-  returns the first matching chapter, 第一編 第二章 of 民法, so a chapter
-  is addressed by its full path, such as `Part_3-Chapter_2-Section_7`
-  for 第三編 第二章 第七節 (read from the data service on 2026-12-17).
 - IBM ContextForge documents acceptance of MCP revision 2026-07-28 in
   its configuration page. Docker MCP Gateway's documentation names only
   revision 2025-11-25. Kong's AI MCP Proxy lists 2025-06-18 and
