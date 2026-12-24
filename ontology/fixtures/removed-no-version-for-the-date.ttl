@@ -1,0 +1,15 @@
+@prefix dg: <https://github.com/tianjianjiang/dogear-lex-mcp/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ctl: <https://github.com/tianjianjiang/dogear-lex-mcp/removed-requirement-control#> .
+
+ctl:NoVersionForTheDateReply a owl:Class ;
+    rdfs:label "reply to a reading for a date, the day of reading when neither a date nor a version is named, on or before which no version has a confirmed enforcement date" ;
+    rdfs:isDefinedBy <https://github.com/tianjianjiang/dogear-lex-mcp/blob/09c9f9ee7056af5d9eb37c96217512e179b47cd1/docs/spec.md#no-version-for-the-date> ;
+    rdfs:subClassOf [ a owl:Class ;
+        owl:complementOf [ a owl:Restriction ;
+            owl:onProperty dg:carries ;
+            owl:someValuesFrom dg:CarriedLawText ] ] .
+
+ctl:versionAndEarlyDate a dg:ReturnedVersionReply , ctl:NoVersionForTheDateReply ;
+    rdfs:label "reply to a reading that names a version and also a date before the earliest recorded version" .
