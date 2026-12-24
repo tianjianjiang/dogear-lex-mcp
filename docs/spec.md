@@ -105,9 +105,13 @@ the captures of those script files.
     and configuration page
     https://raw.githubusercontent.com/IBM/mcp-context-forge/7e8c1a31afd32dc372573d57e5477f9742c8361d/docs/docs/manage/configuration.md
     (retrieved 2026-12-17, sha256 `d880f5fecc54b532e8b04b2911278770acbb0f44dd8cd1b8ab011661a2399121`).
-  - Docker MCP Gateway README
-    https://raw.githubusercontent.com/docker/mcp-gateway/a6ee3db2486cc7a3b2ed4c5bf3abd17568ef0c0b/README.md
-    (sha256 `f4da99dc742a72d221850989bd0bb112fc5f763f22f83a5ccd0120d1987899b6`).
+  - IBM ContextForge v1.1.4 test that it puts its own name in
+    `io.modelcontextprotocol/serverInfo`
+    https://raw.githubusercontent.com/IBM/mcp-context-forge/336b7f350acc61550cbad85779355df455d55fa8/tests/live_gateway/mcp/test_server_info_stamp.py
+    (retrieved 2026-12-24, sha256 `bb503c88a95cae0fb31e5e5bd183c8db6ca333e7bbf7a29aa34ce408cba9d8a3`).
+  - agentgateway page on MCP revisions
+    https://raw.githubusercontent.com/agentgateway/website/dcb2fb840fb37a2e554bdd1cdacdf164a30d12ed/assets/agw-docs/pages/agentgateway/mcp/spec-compatibility.md
+    (retrieved 2026-12-24, sha256 `0c669ce80af161676a6560ae970946dcb7dffe60fa3f7b5bb2321785382e906b`).
   - Kong AI MCP Proxy https://web.archive.org/web/20261221142413id_/https://developer.konghq.com/plugins/ai-mcp-proxy/
     (sha256 `9629bbafcdcb9d72553e7a5b274e302d0e786caf7f711a11a14b708e79f275af`)
     and Azure API Management
@@ -849,17 +853,18 @@ tool description.
 - Then the page size and cursor inputs, the cursor field and
   their descriptions are identical across those tools
 
-<a name="works-behind-gateways-v0.1.0-sha256-ccd69e3fe27ad9f1fb821632d425c553beb65a2d680ac72cd95b928d7d4d178a"></a>
+<a name="works-behind-gateways-v1.0.0-sha256-80608cc9a26a881b2d5907d254b0c449019a99167c9db1cf4867c0d3a1271ad9"></a>
 ### §works-behind-gateways
 
 Serves `docs/intent.md#works-behind-gateways-v0.1.0-sha256-628b27355f25c95a74eac613c5f270199e7eb355ca7f825e5e43ff3cbdc90dd6`.
 
 **EARS**: When the same build and configuration of the server is reached
-through IBM ContextForge or Docker MCP Gateway, each at a release
+through IBM ContextForge or agentgateway, each at a release
 recorded in this repository before testing begins, the server shall
 return, for every call of the recorded call sequence, as defined in
 `docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960`,
-the same result as over a direct connection.
+the same result as over a direct connection, compared as the scenario
+below says.
 
 **GWT**:
 - Given one build and configuration of the server, and the recorded
@@ -867,7 +872,8 @@ the same result as over a direct connection.
 - When the sequence is run directly and through each of the two gateways
 - Then every result through a gateway equals the direct result, tool
   names compared after any renaming the gateway documents and applies on
-  its own side
+  its own side, and leaving out `io.modelcontextprotocol/serverInfo` in
+  the result's `_meta`, where a gateway may name itself
 
 <a name="protocol-revisions-v0.1.0-sha256-ac3bab7d422fdf3d57fc852a0a43553a81665de3de6bc0191e86ff13e961466e"></a>
 ### §protocol-revisions
@@ -1023,8 +1029,8 @@ follows:
   of each server is searched for. Recording every sequence in this
   repository lets anyone propose a cheaper one.
 - IBM ContextForge documents acceptance of MCP revision 2026-07-28 in
-  its configuration page. Docker MCP Gateway's documentation names only
-  revision 2025-11-25. Kong's AI MCP Proxy lists 2025-06-18 and
+  its configuration page, and agentgateway documents that it supports that
+  revision by default beside older ones. Kong's AI MCP Proxy lists 2025-06-18 and
   2025-11-25 for upstream servers, and Azure API Management requires
   2025-06-18 or later. This is why `docs/spec.md#protocol-revisions-v0.1.0-sha256-ac3bab7d422fdf3d57fc852a0a43553a81665de3de6bc0191e86ff13e961466e` keeps 2025-11-25.
 - Whether a personal server over a public government API counts as an
