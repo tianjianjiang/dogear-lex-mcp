@@ -1,0 +1,5 @@
+@prefix dg: <https://github.com/tianjianjiang/dogear-lex-mcp/ontology#> .
+@prefix ctl: <https://github.com/tianjianjiang/dogear-lex-mcp/locator-control#> .
+
+ctl:indicativeOnly a dg:IndicativeStatement ;
+    dg:locator "docs/intent.md#out-of-scope-v0.1.0-sha256-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee" .

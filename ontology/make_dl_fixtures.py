@@ -31,9 +31,15 @@ def never_related(cls, prop, target):
             f"owl:maxQualifiedCardinality \"0\"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> ; owl:onClass {target} ] .\n")
 
 
+def member_of_both(cls, other):
+    return f"ctl:x a {cls} , {other} .\n"
+
+
 def controls_for(kind, subjects, obj):
     if kind == "subclass-of":
         return [(f"subclass-{local(s)}-{local(obj)}", outside(s, obj)) for s in subjects]
+    if kind == "disjoint-with":
+        return [(f"disjoint-{local(s)}-{local(obj)}", member_of_both(s, obj)) for s in subjects]
     prop, target = obj.split()
     if kind == "never-relates":
         return [(f"never-{local(s)}-{local(prop)}-{local(target)}", related(s, prop, target)) for s in subjects]

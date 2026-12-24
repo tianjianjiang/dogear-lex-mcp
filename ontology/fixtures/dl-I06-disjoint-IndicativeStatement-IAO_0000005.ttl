@@ -1,0 +1,6 @@
+@prefix dg: <https://github.com/tianjianjiang/dogear-lex-mcp/ontology#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix ctl: <https://github.com/tianjianjiang/dogear-lex-mcp/dl-control#> .
+
+ctl:x a dg:IndicativeStatement , obo:IAO_0000005 .

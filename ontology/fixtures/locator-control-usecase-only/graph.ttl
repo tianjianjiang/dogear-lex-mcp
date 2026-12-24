@@ -1,0 +1,5 @@
+@prefix dg: <https://github.com/tianjianjiang/dogear-lex-mcp/ontology#> .
+@prefix ctl: <https://github.com/tianjianjiang/dogear-lex-mcp/locator-control#> .
+
+ctl:caseOnly a dg:UseCase ;
+    dg:locator "docs/intent.md#success-criteria-v0.1.0-sha256-1111111111111111111111111111111111111111111111111111111111111111" .

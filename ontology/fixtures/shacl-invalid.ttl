@@ -12,3 +12,25 @@ ctl:wrongDocument a dg:SuccessCriterion ;
 
 ctl:wrongDatatype a dg:SuccessCriterion ;
     dg:locator "docs/intent.md#one-v0.1.0-sha256-0000000000000000000000000000000000000000000000000000000000000000"^^xsd:anyURI .
+
+ctl:indicativeNoLocator a dg:IndicativeStatement .
+
+ctl:indicativeTwoLocators a dg:IndicativeStatement ;
+    dg:locator "docs/intent.md#one-v0.1.0-sha256-0000000000000000000000000000000000000000000000000000000000000000" , "docs/intent.md#two-v0.1.0-sha256-0000000000000000000000000000000000000000000000000000000000000000" .
+
+ctl:indicativeWrongDocument a dg:IndicativeStatement ;
+    dg:locator "docs/spec.md#one-v0.1.0-sha256-0000000000000000000000000000000000000000000000000000000000000000" .
+
+ctl:indicativeWrongDatatype a dg:IndicativeStatement ;
+    dg:locator "docs/intent.md#one-v0.1.0-sha256-0000000000000000000000000000000000000000000000000000000000000000"^^xsd:anyURI .
+
+ctl:useCaseNoLocator a dg:UseCase .
+
+ctl:useCaseTwoLocators a dg:UseCase ;
+    dg:locator "docs/intent.md#one-v0.1.0-sha256-0000000000000000000000000000000000000000000000000000000000000000" , "docs/intent.md#two-v0.1.0-sha256-0000000000000000000000000000000000000000000000000000000000000000" .
+
+ctl:useCaseWrongDocument a dg:UseCase ;
+    dg:locator "docs/spec.md#one-v0.1.0-sha256-0000000000000000000000000000000000000000000000000000000000000000" .
+
+ctl:useCaseWrongDatatype a dg:UseCase ;
+    dg:locator "docs/intent.md#one-v0.1.0-sha256-0000000000000000000000000000000000000000000000000000000000000000"^^xsd:anyURI .

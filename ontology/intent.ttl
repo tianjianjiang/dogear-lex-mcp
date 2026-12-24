@@ -13,6 +13,18 @@ dg:SuccessCriterion a owl:Class ;
     rdfs:label "success criterion" ;
     rdfs:subClassOf obo:IAO_0000005 .
 
+obo:IAO_0000104 a owl:Class ;
+    rdfs:label "plan specification" .
+
+dg:UseCase a owl:Class ;
+    rdfs:label "use case: what the assistant gives and does, acting for a reader, to reach a goal, and what it gets back" ;
+    rdfs:subClassOf obo:IAO_0000104 ;
+    owl:disjointWith dg:IndicativeStatement , dg:SuccessCriterion .
+
+dg:IndicativeStatement a owl:Class ;
+    rdfs:label "indicative statement: a statement of how the environment of the server is, regardless of the actions of the server" ;
+    owl:disjointWith obo:IAO_0000005 .
+
 dg:DogearServer a owl:Class ;
     rdfs:label "the dogear-lex-mcp server" ;
     rdfs:subClassOf [ a owl:Class ;
@@ -90,3 +102,21 @@ dg:criterion10 a dg:SuccessCriterion ;
 
 dg:criterion11 a dg:SuccessCriterion ;
     dg:locator "docs/intent.md#works-behind-gateways-v0.1.0-sha256-628b27355f25c95a74eac613c5f270199e7eb355ca7f825e5e43ff3cbdc90dd6" .
+
+dg:indicative01 a dg:IndicativeStatement ;
+    dg:locator "docs/intent.md#external-services-the-server-relies-on-v0.1.0-sha256-8ef45580ebd0f1566f6f3ef0a12285efb61e3f2bbf4842f967a8405f55f65631" .
+
+dg:useCase01 a dg:UseCase ;
+    dg:locator "docs/intent.md#find-a-law-v0.1.0-sha256-6723f194b0bdddabde6fe745afd0447fb05047e00fe2a7b7dde4604259532b3b" .
+
+dg:useCase02 a dg:UseCase ;
+    dg:locator "docs/intent.md#find-where-laws-mention-something-v0.1.0-sha256-ff81e7c91f9d03e842889dca144e29878bf4952eae21f8e85647493cf8c5b2e9" .
+
+dg:useCase03 a dg:UseCase ;
+    dg:locator "docs/intent.md#see-the-versions-of-a-law-v0.1.0-sha256-bd19c37e228a89afd921f704a3b3a4d2a35dcc8aab75e7ba080d6431c9ddec3d" .
+
+dg:useCase04 a dg:UseCase ;
+    dg:locator "docs/intent.md#look-at-the-table-of-contents-v0.1.0-sha256-8802d846bb996176b05e0ef14798d095d482ee27123875fea3ac8944ed90d6d4" .
+
+dg:useCase05 a dg:UseCase ;
+    dg:locator "docs/intent.md#read-one-part-or-the-whole-law-v0.1.0-sha256-71a0d04bc25e89ab9fb9839bd4c70b70e33a982402c3c850bda2adca196829d6" .

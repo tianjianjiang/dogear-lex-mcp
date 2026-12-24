@@ -13,6 +13,7 @@ CTL = "https://github.com/tianjianjiang/dogear-lex-mcp/shacl-control#"
 SH = rdflib.Namespace("http://www.w3.org/ns/shacl#")
 INTENT = "docs/intent.md"
 CRITERIA_HEADING = "## Success criteria"
+DECLARED_CLASSES = (DG.IndicativeStatement, DG.UseCase)
 ANCHOR_ID = r"[a-z0-9]+(?:-[a-z0-9]+)*-v[0-9]+\.[0-9]+\.[0-9]+-sha256-[0-9a-f]{64}"
 ANCHOR_LINE = re.compile(rf'^<a name="({ANCHOR_ID})"></a>$')
 REFERENCE = re.compile(rf"^{re.escape(INTENT)}#({ANCHOR_ID})$")
@@ -144,13 +145,26 @@ def criterion_locators(graph):
                   for locator in graph.objects(criterion, DG.locator))
 
 
+def locators_of_no_kind(graph):
+    kinds = (DG.SuccessCriterion,) + DECLARED_CLASSES
+    return sorted(str(individual) for individual in set(graph.subjects(DG.locator, None))
+                  if not any((individual, rdflib.RDF.type, kind) in graph for kind in kinds))
+
+
+def declared_locators(graph):
+    return sorted((cls.split("#")[-1], str(locator)) for cls in DECLARED_CLASSES
+                  for individual in graph.subjects(rdflib.RDF.type, cls)
+                  for locator in graph.objects(individual, DG.locator))
+
+
 def locator_problems(document, graph_paths, table_folder):
     anchors, unanchored = anchor_sections(document.read_text(encoding="utf-8").splitlines())
     criteria = {anchor for anchor, section in anchors.items() if section == CRITERIA_HEADING}
     problems = [f"heading in {INTENT} without an anchor: {heading}" for heading in unanchored]
     if not criteria:
         problems.append(f"no success criteria found under {CRITERIA_HEADING!r} in {INTENT}")
-    stated = criterion_locators(merged_graph(graph_paths))
+    graph = merged_graph(graph_paths)
+    stated = criterion_locators(graph)
     cited = []
     for locator in stated:
         match = REFERENCE.match(locator)
@@ -165,6 +179,19 @@ def locator_problems(document, graph_paths, table_folder):
             cited.append(match.group(1))
     problems += [f"criterion heading in {INTENT} without an individual: {a}" for a in sorted(criteria - set(cited))]
     problems += [f"criterion with more than one individual: {a}" for a in sorted(set(cited)) if cited.count(a) > 1]
+    declared = declared_locators(graph)
+    for name, locator in declared:
+        match = REFERENCE.match(locator)
+        if not match:
+            problems.append(f"{name} individual locator {locator!r} is a malformed anchor reference, "
+                            f"expected {INTENT}#«anchor id»")
+        elif match.group(1) not in anchors:
+            problems.append(f"{name} individual cites a missing anchor: {locator}")
+    declared_names = {name for name, _ in declared}
+    problems += [f"no {cls.split('#')[-1]} locators found" for cls in DECLARED_CLASSES
+                 if cls.split("#")[-1] not in declared_names]
+    problems += [f"individual with a locator but none of the declared kinds: {individual}"
+                 for individual in locators_of_no_kind(graph)]
     checked = 0
     for table in ("decision-axioms.tsv", "out-of-graph-checks.tsv"):
         for source, parts in table_rows(table_folder / table):
@@ -180,7 +207,8 @@ def locator_problems(document, graph_paths, table_folder):
                     problems.append(f"{table} {source}: row cites a missing anchor: {part}")
     if not checked:
         problems.append("no table locators found")
-    print(f"Locators: {len(criteria)} criteria, {len(stated)} individuals, {checked} table locators; "
+    print(f"Locators: {len(criteria)} criteria, {len(stated)} individuals, "
+          f"{len(declared)} other declared locators, {checked} table locators; "
           f"{len(problems)} problems")
     return problems
 

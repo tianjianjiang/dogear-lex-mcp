@@ -1,3 +1,7 @@
+IndicativeStatement individual cites a missing anchor: docs/intent.md#gone-v0.1.0-sha256-9999999999999999999999999999999999999999999999999999999999999999
+IndicativeStatement individual locator 'docs/intent.md#line=1,2' is a malformed anchor reference, expected docs/intent.md#«anchor id»
+UseCase individual cites a missing anchor: docs/intent.md#gone-case-v0.1.0-sha256-9999999999999999999999999999999999999999999999999999999999999999
+UseCase individual locator 'docs/intent.md#line=3,4' is a malformed anchor reference, expected docs/intent.md#«anchor id»
 criterion heading in docs/intent.md without an individual: second-v0.1.0-sha256-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
 criterion with more than one individual: first-v0.1.0-sha256-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 decision-axioms.tsv X01: 'docs/intent.md#L5' is a malformed anchor reference, expected a URL or docs/intent.md#«anchor id»
@@ -8,3 +12,4 @@ individual cites a missing anchor: docs/intent.md#first-v0.1.0-sha256-dddddddddd
 individual locator 'docs/intent.md#line=4,5' is a malformed anchor reference, expected docs/intent.md#«anchor id»
 individual without a criterion in docs/intent.md: docs/intent.md#something-v0.1.0-sha256-cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
 out-of-graph-checks.tsv X02: row cites a missing anchor: docs/intent.md#second-v0.1.0-sha256-dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+individual with a locator but none of the declared kinds: https://github.com/tianjianjiang/dogear-lex-mcp/locator-control#caseKindTypo

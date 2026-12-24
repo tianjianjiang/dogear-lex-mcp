@@ -11,3 +11,23 @@ dg:SuccessCriterionShape a sh:NodeShape ;
         sh:datatype xsd:string ;
         sh:pattern "^docs/intent\\.md#[a-z0-9]+(-[a-z0-9]+)*-v[0-9]+\\.[0-9]+\\.[0-9]+-sha256-[0-9a-f]{64}$" ;
     ] .
+
+dg:IndicativeStatementShape a sh:NodeShape ;
+    sh:targetClass dg:IndicativeStatement ;
+    sh:property [
+        sh:path dg:locator ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^docs/intent\\.md#[a-z0-9]+(-[a-z0-9]+)*-v[0-9]+\\.[0-9]+\\.[0-9]+-sha256-[0-9a-f]{64}$" ;
+    ] .
+
+dg:UseCaseShape a sh:NodeShape ;
+    sh:targetClass dg:UseCase ;
+    sh:property [
+        sh:path dg:locator ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^docs/intent\\.md#[a-z0-9]+(-[a-z0-9]+)*-v[0-9]+\\.[0-9]+\\.[0-9]+-sha256-[0-9a-f]{64}$" ;
+    ] .

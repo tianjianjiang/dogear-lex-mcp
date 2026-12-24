@@ -15,3 +15,18 @@ ctl:missingAnchor a dg:SuccessCriterion ;
 
 ctl:lineLocator a dg:SuccessCriterion ;
     dg:locator "docs/intent.md#line=4,5" .
+
+ctl:indicativeMissing a dg:IndicativeStatement ;
+    dg:locator "docs/intent.md#gone-v0.1.0-sha256-9999999999999999999999999999999999999999999999999999999999999999" .
+
+ctl:indicativeLine a dg:IndicativeStatement ;
+    dg:locator "docs/intent.md#line=1,2" .
+
+ctl:caseMissing a dg:UseCase ;
+    dg:locator "docs/intent.md#gone-case-v0.1.0-sha256-9999999999999999999999999999999999999999999999999999999999999999" .
+
+ctl:caseLine a dg:UseCase ;
+    dg:locator "docs/intent.md#line=3,4" .
+
+ctl:caseKindTypo a dg:Usecase ;
+    dg:locator "docs/intent.md#typo-case-v0.1.0-sha256-9999999999999999999999999999999999999999999999999999999999999999" .
