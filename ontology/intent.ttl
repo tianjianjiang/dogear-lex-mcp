@@ -65,28 +65,28 @@ dg:criterion02 a dg:SuccessCriterion ;
     dg:locator "docs/intent.md#small-footprint-before-reading-v0.1.0-sha256-4c1031d67013fc1234076df0ab5f37c3797763b20ef0a5d533ac20a529af380e" .
 
 dg:criterion03 a dg:SuccessCriterion ;
-    dg:locator "docs/intent.md#contents-first-then-one-part-v0.1.0-sha256-0c1c512e1b3891606f2afa6cdf26e4de81c0035b6f01c2b950aa47fb8066b95f" .
+    dg:locator "docs/intent.md#contents-first-then-one-part-v1.0.0-sha256-0c46c03f57f91a3e30487bdbdfa7e3a6b525e521297a585acc2d61308739de40" .
 
 dg:criterion04 a dg:SuccessCriterion ;
     dg:locator "docs/intent.md#less-text-to-reach-the-answer-v0.1.0-sha256-1a3ae3a29229ce6b14f3095b9709f888f6d766ff71d9ffc62ee711336646a0ac" .
 
 dg:criterion05 a dg:SuccessCriterion ;
-    dg:locator "docs/intent.md#every-item-once-in-order-v0.1.1-sha256-82ac78dd93351796640ef2e6572f49c3572fc0cb4d8ae58a0fc19ea6f9b7e829" .
+    dg:locator "docs/intent.md#every-item-once-in-order-v1.0.0-sha256-01d3da6e398662179aa95f86b04c2b520775d88761ec8deef019a6b8a490e391" .
 
 dg:criterion06 a dg:SuccessCriterion ;
-    dg:locator "docs/intent.md#whole-law-with-nothing-left-out-v0.1.1-sha256-7de97d27fc868f01d9fe0b0f0e1a061b3d220b3aeeadc01625474451f57eea4e" .
+    dg:locator "docs/intent.md#whole-law-with-nothing-left-out-v1.0.0-sha256-c0c7bb6c253012e8366b0dfcfd960b2c44aa5e26c46be177de44e95355c5407e" .
 
 dg:criterion07 a dg:SuccessCriterion ;
     dg:locator "docs/intent.md#no-reply-cut-off-v0.1.0-sha256-34a3533abf5dfe3e5bdb42d67925dc47ed21b8dd6191f67ff26a22f1f03f5f33" .
 
 dg:criterion08 a dg:SuccessCriterion ;
-    dg:locator "docs/intent.md#return-to-the-same-place-later-v0.1.0-sha256-c6f3a9096eb2154c5691dcab2735de0e1b5dfe88a417ba2c3cc1b674875b28ef" .
+    dg:locator "docs/intent.md#return-to-the-same-place-later-v1.0.0-sha256-2e8585a0f0732c78bd3467cf2067feb2d0659cd18d48d257b96aaeeb3d587a48" .
 
 dg:criterion09 a dg:SuccessCriterion ;
     dg:locator "docs/intent.md#version-and-force-stated-v0.1.0-sha256-32a1b270b8fc4a4d353880a5eaa06cfad193beed3eef4207ef68bc8e9618bcfb" .
 
 dg:criterion10 a dg:SuccessCriterion ;
-    dg:locator "docs/intent.md#one-way-to-continue-v0.1.0-sha256-80d0c33c77f627150dc1c661b9a0c95f907318e2b72192574591704c431519c2" .
+    dg:locator "docs/intent.md#one-way-to-continue-v0.1.0-sha256-35927ce16a24f347fea10b7b137ae360a4139777ad8bba32f1e6c6369985550f" .
 
 dg:criterion11 a dg:SuccessCriterion ;
     dg:locator "docs/intent.md#works-behind-gateways-v0.1.0-sha256-628b27355f25c95a74eac613c5f270199e7eb355ca7f825e5e43ff3cbdc90dd6" .

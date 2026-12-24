@@ -378,7 +378,7 @@ fixed overhead of every server in
 
 ### §table-of-contents-alone
 
-Serves `docs/intent.md#contents-first-then-one-part-v0.1.0-sha256-0c1c512e1b3891606f2afa6cdf26e4de81c0035b6f01c2b950aa47fb8066b95f`.
+Serves `docs/intent.md#contents-first-then-one-part-v1.0.0-sha256-0c46c03f57f91a3e30487bdbdfa7e3a6b525e521297a585acc2d61308739de40`.
 
 **EARS**: When the assistant asks for the table of contents of a law
 that has one, the server shall return the entries of that table of
@@ -397,7 +397,7 @@ or appendix, as named in
 
 ### §outline-without-table-of-contents
 
-Serves `docs/intent.md#contents-first-then-one-part-v0.1.0-sha256-0c1c512e1b3891606f2afa6cdf26e4de81c0035b6f01c2b950aa47fb8066b95f`.
+Serves `docs/intent.md#contents-first-then-one-part-v1.0.0-sha256-0c46c03f57f91a3e30487bdbdfa7e3a6b525e521297a585acc2d61308739de40`.
 
 **EARS**: Where a law has no table of contents of its own, the server
 shall return, when asked for one, an outline listing the law's division
@@ -415,7 +415,7 @@ without their text.
 
 ### §one-part-alone
 
-Serves `docs/intent.md#contents-first-then-one-part-v0.1.0-sha256-0c1c512e1b3891606f2afa6cdf26e4de81c0035b6f01c2b950aa47fb8066b95f`.
+Serves `docs/intent.md#contents-first-then-one-part-v1.0.0-sha256-0c46c03f57f91a3e30487bdbdfa7e3a6b525e521297a585acc2d61308739de40`.
 
 **EARS**: When the assistant asks for one division, one article
 (including an article with a branch number), one supplementary provision
@@ -455,7 +455,7 @@ shall be lower than the lowest cost found for every server of the set.
 
 ### §pages-within-page-size
 
-Serves `docs/intent.md#every-item-once-in-order-v0.1.1-sha256-82ac78dd93351796640ef2e6572f49c3572fc0cb4d8ae58a0fc19ea6f9b7e829`.
+Serves `docs/intent.md#every-item-once-in-order-v1.0.0-sha256-01d3da6e398662179aa95f86b04c2b520775d88761ec8deef019a6b8a490e391`.
 
 **EARS**: When a tool that returns items, as defined in
 `docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373`, is called with a
@@ -476,7 +476,7 @@ in
 
 ### §page-size-below-minimum
 
-Serves `docs/intent.md#every-item-once-in-order-v0.1.1-sha256-82ac78dd93351796640ef2e6572f49c3572fc0cb4d8ae58a0fc19ea6f9b7e829`.
+Serves `docs/intent.md#every-item-once-in-order-v1.0.0-sha256-01d3da6e398662179aa95f86b04c2b520775d88761ec8deef019a6b8a490e391`.
 
 **EARS**: If a tool that returns items, as defined in
 `docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373`, is called with a page size
@@ -494,7 +494,7 @@ accepted page size and return no items.
 
 ### §default-page-size
 
-Serves `docs/intent.md#every-item-once-in-order-v0.1.1-sha256-82ac78dd93351796640ef2e6572f49c3572fc0cb4d8ae58a0fc19ea6f9b7e829`.
+Serves `docs/intent.md#every-item-once-in-order-v1.0.0-sha256-01d3da6e398662179aa95f86b04c2b520775d88761ec8deef019a6b8a490e391`.
 
 **EARS**: When a tool that returns items, as defined in
 `docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373`, is called without a page size,
@@ -513,7 +513,7 @@ and every such tool's description shall state it in the same words.
 
 ### §continue-where-the-last-page-ended
 
-Serves `docs/intent.md#every-item-once-in-order-v0.1.1-sha256-82ac78dd93351796640ef2e6572f49c3572fc0cb4d8ae58a0fc19ea6f9b7e829`.
+Serves `docs/intent.md#every-item-once-in-order-v1.0.0-sha256-01d3da6e398662179aa95f86b04c2b520775d88761ec8deef019a6b8a490e391`.
 
 **EARS**: When a tool that returns items is called with the cursor
 its previous page returned, and the data that cursor was made
@@ -532,7 +532,7 @@ page shall carry no cursor, all as defined in
 
 ### §marked-parts-of-a-long-item
 
-Serves `docs/intent.md#every-item-once-in-order-v0.1.1-sha256-82ac78dd93351796640ef2e6572f49c3572fc0cb4d8ae58a0fc19ea6f9b7e829`.
+Serves `docs/intent.md#every-item-once-in-order-v1.0.0-sha256-01d3da6e398662179aa95f86b04c2b520775d88761ec8deef019a6b8a490e391`.
 
 **EARS**: If a single item, as defined in
 `docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373`, is long, as defined in
@@ -571,7 +571,7 @@ is too small for it, it starts the next page, alone if need be.
 
 ### §changed-data-said
 
-Serves `docs/intent.md#every-item-once-in-order-v0.1.1-sha256-82ac78dd93351796640ef2e6572f49c3572fc0cb4d8ae58a0fc19ea6f9b7e829`.
+Serves `docs/intent.md#every-item-once-in-order-v1.0.0-sha256-01d3da6e398662179aa95f86b04c2b520775d88761ec8deef019a6b8a490e391`.
 
 **EARS**: If the data a cursor was made from, as defined in
 `docs/spec.md#pages-and-references-v0.1.1-sha256-1550fd8eeb8faab9fcfac52bc23490ca0273ead8096662bace3b785d339328bf`,
@@ -589,7 +589,7 @@ return no items, as defined in
 
 ### §whole-law-nothing-left-out
 
-Serves `docs/intent.md#whole-law-with-nothing-left-out-v0.1.1-sha256-7de97d27fc868f01d9fe0b0f0e1a061b3d220b3aeeadc01625474451f57eea4e`.
+Serves `docs/intent.md#whole-law-with-nothing-left-out-v1.0.0-sha256-c0c7bb6c253012e8366b0dfcfd960b2c44aa5e26c46be177de44e95355c5407e`.
 
 **EARS**: When a whole law is read page by page to its end while the
 data it draws on, as defined in
@@ -647,7 +647,7 @@ shall not present partial text as a complete reply.
 
 ### §place-reference-for-every-item
 
-Serves `docs/intent.md#return-to-the-same-place-later-v0.1.0-sha256-c6f3a9096eb2154c5691dcab2735de0e1b5dfe88a417ba2c3cc1b674875b28ef`.
+Serves `docs/intent.md#return-to-the-same-place-later-v1.0.0-sha256-2e8585a0f0732c78bd3467cf2067feb2d0659cd18d48d257b96aaeeb3d587a48`.
 
 **EARS**: The server shall return a place reference with every item of
 every reply, as defined in
@@ -661,7 +661,7 @@ every reply, as defined in
 
 ### §return-to-a-place
 
-Serves `docs/intent.md#return-to-the-same-place-later-v0.1.0-sha256-c6f3a9096eb2154c5691dcab2735de0e1b5dfe88a417ba2c3cc1b674875b28ef`.
+Serves `docs/intent.md#return-to-the-same-place-later-v1.0.0-sha256-2e8585a0f0732c78bd3467cf2067feb2d0659cd18d48d257b96aaeeb3d587a48`.
 
 **EARS**: When the assistant opens a place reference or a cursor
 that the server returned earlier, even after the server has restarted
@@ -684,7 +684,7 @@ that call's page size.
 
 ### §changed-place-said
 
-Serves `docs/intent.md#return-to-the-same-place-later-v0.1.0-sha256-c6f3a9096eb2154c5691dcab2735de0e1b5dfe88a417ba2c3cc1b674875b28ef`.
+Serves `docs/intent.md#return-to-the-same-place-later-v1.0.0-sha256-2e8585a0f0732c78bd3467cf2067feb2d0659cd18d48d257b96aaeeb3d587a48`.
 
 **EARS**: When the assistant opens a place reference, as defined in
 `docs/spec.md#pages-and-references-v0.1.1-sha256-1550fd8eeb8faab9fcfac52bc23490ca0273ead8096662bace3b785d339328bf`,
@@ -774,7 +774,7 @@ recorded version, and return no law text.
 
 ### §one-way-to-continue
 
-Serves `docs/intent.md#one-way-to-continue-v0.1.0-sha256-80d0c33c77f627150dc1c661b9a0c95f907318e2b72192574591704c431519c2`.
+Serves `docs/intent.md#one-way-to-continue-v0.1.0-sha256-35927ce16a24f347fea10b7b137ae360a4139777ad8bba32f1e6c6369985550f`.
 
 **EARS**: The server shall give every tool that returns items, as defined
 in `docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373`, the same page size input and

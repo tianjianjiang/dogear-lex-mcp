@@ -21,14 +21,10 @@ later.
   the Model Context Protocol (MCP). Each such server usually takes a
   share of the assistant's limited working memory before any law is
   read.
-- Of ten public servers reviewed in December 2026, eight cannot hand
-  over a long law in pages, and none lets every large reply be read in
-  pages. Most either send the whole law, cut it off at a fixed length,
-  or replace it with a summary.
-- The two servers that do read in pages still leave gaps: one cannot
-  page through search results, and one may silently drop the articles
-  that did not fit when a page is cut short and cannot continue some of
-  its other long replies.
+- Ten public servers were reviewed in December 2026
+  (`docs/spec.md#comparison-set-v0.2.0-sha256-ca8d6abca55d51b5d9d7f825d81f8b09b8c5ccbd3a98664d0f7030b296aa2056`),
+  and none yet lets every long reply, whether search results or a law,
+  be read in pages.
 - The result for the reader: wasted effort, replies built on a partial
   text, and no way to tell what was left out.
 
@@ -43,7 +39,8 @@ way a careful person reads a long book:
   article needed.
 - Read any long reply, whether search results or a law, one page at a
   time with a page size the assistant chooses, and continue exactly where
-  the last page ended, with nothing skipped and no article cut in half. The
+  the last page ended, with nothing skipped of what the Japanese
+  government's law data service gives for it and no article cut in half. The
   one exception is a single item, such as one article, longer than the
   page size: it arrives in parts that are marked as such and continue
   the same way, never silently shortened.
@@ -64,8 +61,23 @@ way a careful person reads a long book:
 - Foreigners and other non-specialists in Japan who ask an AI assistant
   about laws that affect their daily life, such as immigration and house
   leasing.
+- AI assistants that read Japanese law on behalf of such readers. They
+  are the ones that call the server, so every use case is written from
+  their side.
 - Developers who build assistants and agents on top of Japanese law.
 - Operators who place such servers behind a shared gateway.
+
+<a name="external-services-the-server-relies-on-v0.1.0-sha256-8ef45580ebd0f1566f6f3ef0a12285efb61e3f2bbf4842f967a8405f55f65631"></a>
+## External services the server relies on
+
+- The data service decides what is selected and what it
+  holds: which laws and which passages match what the reader asks for,
+  which versions of a law are recorded, and the text of each version.
+  The data service may change any of these at any time, and the server
+  cannot choose them. It can only ask the data service for what the
+  reader chose and pass on what comes back. A reading in pages during
+  such a change may miss or repeat items, as reading the data service
+  directly would.
 
 ## Success criteria
 
@@ -87,13 +99,13 @@ Before any law is read, the server takes up less of the assistant's
 working memory than any server in the comparison set
 (`docs/intent.md#comparison-set-fixed-first-v0.1.0-sha256-a2acb5b7af8a0070296bf2aaac8e1aa6dade0fcce7acce5fca6be1bc2f6157c0`).
 
-<a name="contents-first-then-one-part-v0.1.0-sha256-0c1c512e1b3891606f2afa6cdf26e4de81c0035b6f01c2b950aa47fb8066b95f"></a>
+<a name="contents-first-then-one-part-v1.0.0-sha256-0c46c03f57f91a3e30487bdbdfa7e3a6b525e521297a585acc2d61308739de40"></a>
 ### Contents first, then one part
 
 For every law in the comparison set
 (`docs/intent.md#comparison-set-fixed-first-v0.1.0-sha256-a2acb5b7af8a0070296bf2aaac8e1aa6dade0fcce7acce5fca6be1bc2f6157c0`), the assistant
-can see its table of contents alone, without the text of the law, then
-open any one part listed there, or any single article, without
+can see its table of contents alone, when the data service gives one,
+without the text of the law, then open any one part listed there, or any single article, without
 receiving the rest of the law.
 
 <a name="less-text-to-reach-the-answer-v0.1.0-sha256-1a3ae3a29229ce6b14f3095b9709f888f6d766ff71d9ffc62ee711336646a0ac"></a>
@@ -104,7 +116,7 @@ For each question in the comparison set
 part or parts of the law that state it costs the assistant less text
 than with any server in the set.
 
-<a name="every-item-once-in-order-v0.1.1-sha256-82ac78dd93351796640ef2e6572f49c3572fc0cb4d8ae58a0fc19ea6f9b7e829"></a>
+<a name="every-item-once-in-order-v1.0.0-sha256-01d3da6e398662179aa95f86b04c2b520775d88761ec8deef019a6b8a490e391"></a>
 ### Every item once, in order
 
 An item is one search result, one entry of a table of contents, or one
@@ -112,34 +124,32 @@ self-contained part of a law's text, such as an article. An item split
 into marked parts still counts once. Every reply that returns items,
 whether search results, a table of contents or a law, can be read one
 page at a time with a page size the assistant chooses and continued,
-returning every item exactly once, in order, as long as the law data it
-draws on, including which version of each law is read and which laws a
-search covers, does not change while it is being read. When it does,
-the next page says so instead of silently continuing with changed
-text. No item is split across pages unless it alone is longer than the
-page size, and then its parts are marked and continue.
+returning every item that the data service gives for that reply
+(`docs/intent.md#external-services-the-server-relies-on-v0.1.0-sha256-8ef45580ebd0f1566f6f3ef0a12285efb61e3f2bbf4842f967a8405f55f65631`)
+exactly once, in order. No item is split across pages
+unless it alone is longer than the page size, and then its parts are
+marked and continue.
 
-<a name="whole-law-with-nothing-left-out-v0.1.1-sha256-7de97d27fc868f01d9fe0b0f0e1a061b3d220b3aeeadc01625474451f57eea4e"></a>
+<a name="whole-law-with-nothing-left-out-v1.0.0-sha256-c0c7bb6c253012e8366b0dfcfd960b2c44aa5e26c46be177de44e95355c5407e"></a>
 ### Whole law with nothing left out
 
-As long as the law data it draws on, including which version of each
-law is read, does not change while it is being read, reading a whole
-law page by page returns all of its text with nothing left out,
-tables, forms and figures included.
+Reading a whole law page by page returns all of the text that the
+data service gives for it
+(`docs/intent.md#external-services-the-server-relies-on-v0.1.0-sha256-8ef45580ebd0f1566f6f3ef0a12285efb61e3f2bbf4842f967a8405f55f65631`),
+with nothing left out, tables, forms and figures included.
 
 <a name="no-reply-cut-off-v0.1.0-sha256-34a3533abf5dfe3e5bdb42d67925dc47ed21b8dd6191f67ff26a22f1f03f5f33"></a>
 ### No reply cut off
 
 No reply of any kind is cut off without a way to read the rest.
 
-<a name="return-to-the-same-place-later-v0.1.0-sha256-c6f3a9096eb2154c5691dcab2735de0e1b5dfe88a417ba2c3cc1b674875b28ef"></a>
+<a name="return-to-the-same-place-later-v1.0.0-sha256-2e8585a0f0732c78bd3467cf2067feb2d0659cd18d48d257b96aaeeb3d587a48"></a>
 ### Return to the same place later
 
 A place reached in one conversation can be opened again directly in a
-later conversation, and gives the same text as long as the law data it
-draws on, including which version of each law is read and which laws a
-search covers, has not changed. When it has changed, the reply says so
-instead of silently returning different text.
+later conversation, and reads on from there in what the data service
+gives for it
+(`docs/intent.md#external-services-the-server-relies-on-v0.1.0-sha256-8ef45580ebd0f1566f6f3ef0a12285efb61e3f2bbf4842f967a8405f55f65631`).
 
 <a name="version-and-force-stated-v0.1.0-sha256-32a1b270b8fc4a4d353880a5eaa06cfad193beed3eef4207ef68bc8e9618bcfb"></a>
 ### Version and force stated
@@ -148,11 +158,11 @@ Every reply that carries law text says, for each law whose text it
 carries, which version of that law it is and whether that version is
 in force on the day of reading.
 
-<a name="one-way-to-continue-v0.1.0-sha256-80d0c33c77f627150dc1c661b9a0c95f907318e2b72192574591704c431519c2"></a>
+<a name="one-way-to-continue-v0.1.0-sha256-35927ce16a24f347fea10b7b137ae360a4139777ad8bba32f1e6c6369985550f"></a>
 ### One way to continue
 
 Every kind of reply that returns items
-(`docs/intent.md#every-item-once-in-order-v0.1.1-sha256-82ac78dd93351796640ef2e6572f49c3572fc0cb4d8ae58a0fc19ea6f9b7e829`) is continued in
+(`docs/intent.md#every-item-once-in-order-v1.0.0-sha256-01d3da6e398662179aa95f86b04c2b520775d88761ec8deef019a6b8a490e391`) is continued in
 the same way: an assistant that has continued one kind can continue any
 other kind without instructions specific to that kind.
 
@@ -166,8 +176,7 @@ of them, behaves exactly as it does over a direct connection.
 ## Constraints
 
 - Public material only: in the first release, law text comes only from
-  the official Japanese government law data service, under its published
-  terms. It is the government's own law database, its terms allow free
+  the data service, under its published terms. It is the government's own law database, its terms allow free
   reuse, and anyone can check what the server returns against it. Where
   it differs from the Official Gazette, the Gazette prevails, as the
   service itself states. Every other source, test case and example comes
@@ -182,7 +191,7 @@ of them, behaves exactly as it does over a direct connection.
 ## Scope of the first release
 
 - The first release covers Japanese law, in its original Japanese, from
-  the Japanese government's public law data service.
+  the data service.
 - Laws of other countries and translation of laws into other languages
   are left for later releases, so that the first release can show the
   reading habits above work on one country's official data before more
