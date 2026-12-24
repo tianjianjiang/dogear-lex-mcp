@@ -22,10 +22,10 @@ later.
   share of the assistant's limited working memory before any law is
   read.
 - Of ten public servers reviewed in December 2026, eight cannot hand
-  over a long law in pieces, and none lets every large reply be read in
-  pieces. Most either send the whole law, cut it off at a fixed length,
+  over a long law in pages, and none lets every large reply be read in
+  pages. Most either send the whole law, cut it off at a fixed length,
   or replace it with a summary.
-- The two servers that do read in pieces still leave gaps: one cannot
+- The two servers that do read in pages still leave gaps: one cannot
   page through search results, and one may silently drop the articles
   that did not fit when a page is cut short and cannot continue some of
   its other long replies.
@@ -41,17 +41,17 @@ way a careful person reads a long book:
   read.
 - Look at the table of contents first, then open only the chapter or
   article needed.
-- Read any long reply, whether search results or the text of a law, in
-  pieces of a size the assistant chooses, and continue exactly where the
-  last piece ended, with nothing skipped and no article cut in half. The
+- Read any long reply, whether search results or a law, one page at a
+  time with a page size the assistant chooses, and continue exactly where
+  the last page ended, with nothing skipped and no article cut in half. The
   one exception is a single item, such as one article, longer than the
-  chosen size: it arrives in parts that are marked as such and continue
+  page size: it arrives in parts that are marked as such and continue
   the same way, never silently shortened.
 - Continue the same way for every kind of long reply, so the assistant
   learns one habit for all of them.
 - Return later, even in another conversation, to the same article or the
   same place in a long reply, without starting over.
-- Say with every piece of law text which version of the law it is and
+- Say with every page of law text which version of the law it is and
   whether that version is in force on the day of reading. The server
   does not say which version governs a reader's own case: an older
   version can still apply in some cases, and judging that is legal
@@ -104,27 +104,27 @@ For each question in the comparison set
 part or parts of the law that state it costs the assistant less text
 than with any server in the set.
 
-<a name="every-item-once-in-order-v0.1.0-sha256-d8db155c299b8e7c39e8ec2ada37bd5fc9f83999457b6965b780f5de7d8393d7"></a>
+<a name="every-item-once-in-order-v0.1.1-sha256-82ac78dd93351796640ef2e6572f49c3572fc0cb4d8ae58a0fc19ea6f9b7e829"></a>
 ### Every item once, in order
 
 An item is one search result, one entry of a table of contents, or one
 self-contained part of a law's text, such as an article. An item split
 into marked parts still counts once. Every reply that returns items,
-whether search results, a table of contents or the text of a law, can
-be read in pieces of a size the assistant chooses and continued,
+whether search results, a table of contents or a law, can be read one
+page at a time with a page size the assistant chooses and continued,
 returning every item exactly once, in order, as long as the law data it
 draws on, including which version of each law is read and which laws a
 search covers, does not change while it is being read. When it does,
-the next piece says so instead of silently continuing with changed
-text. No item is split across pieces unless it alone is longer than the
-chosen size, and then its parts are marked and continue.
+the next page says so instead of silently continuing with changed
+text. No item is split across pages unless it alone is longer than the
+page size, and then its parts are marked and continue.
 
-<a name="whole-law-with-nothing-left-out-v0.1.0-sha256-28e0d6f1f43599960f9c2d5c5522d9193a7d0aee671e59e0c8357887d44dab61"></a>
+<a name="whole-law-with-nothing-left-out-v0.1.1-sha256-7de97d27fc868f01d9fe0b0f0e1a061b3d220b3aeeadc01625474451f57eea4e"></a>
 ### Whole law with nothing left out
 
 As long as the law data it draws on, including which version of each
 law is read, does not change while it is being read, reading a whole
-law piece by piece returns all of its text with nothing left out,
+law page by page returns all of its text with nothing left out,
 tables, forms and figures included.
 
 <a name="no-reply-cut-off-v0.1.0-sha256-34a3533abf5dfe3e5bdb42d67925dc47ed21b8dd6191f67ff26a22f1f03f5f33"></a>
@@ -148,11 +148,11 @@ Every reply that carries law text says, for each law whose text it
 carries, which version of that law it is and whether that version is
 in force on the day of reading.
 
-<a name="one-way-to-continue-v0.1.0-sha256-4b92f01a639c252640c402c136c2da73e0616316dfd8aedb882a7a82b8707dee"></a>
+<a name="one-way-to-continue-v0.1.0-sha256-80d0c33c77f627150dc1c661b9a0c95f907318e2b72192574591704c431519c2"></a>
 ### One way to continue
 
 Every kind of reply that returns items
-(`docs/intent.md#every-item-once-in-order-v0.1.0-sha256-d8db155c299b8e7c39e8ec2ada37bd5fc9f83999457b6965b780f5de7d8393d7`) is continued in
+(`docs/intent.md#every-item-once-in-order-v0.1.1-sha256-82ac78dd93351796640ef2e6572f49c3572fc0cb4d8ae58a0fc19ea6f9b7e829`) is continued in
 the same way: an assistant that has continued one kind can continue any
 other kind without instructions specific to that kind.
 
