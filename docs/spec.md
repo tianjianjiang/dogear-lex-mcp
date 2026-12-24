@@ -647,7 +647,7 @@ shall not present partial text as a complete reply.
 
 ### §place-reference-for-every-item
 
-Serves `docs/intent.md#return-to-the-same-place-later-v1.0.0-sha256-2e8585a0f0732c78bd3467cf2067feb2d0659cd18d48d257b96aaeeb3d587a48`.
+Serves `docs/intent.md#continue-in-a-later-conversation-v1.0.0-sha256-86edffe38ad374b50b61a1e34b9cd6def852bba1896251206c4b606d173ea718`.
 
 **EARS**: The server shall return a place reference with every item of
 every reply, as defined in
@@ -661,7 +661,7 @@ every reply, as defined in
 
 ### §return-to-a-place
 
-Serves `docs/intent.md#return-to-the-same-place-later-v1.0.0-sha256-2e8585a0f0732c78bd3467cf2067feb2d0659cd18d48d257b96aaeeb3d587a48`.
+Serves `docs/intent.md#continue-in-a-later-conversation-v1.0.0-sha256-86edffe38ad374b50b61a1e34b9cd6def852bba1896251206c4b606d173ea718`.
 
 **EARS**: When the assistant opens a place reference or a cursor
 that the server returned earlier, even after the server has restarted
@@ -684,7 +684,7 @@ that call's page size.
 
 ### §changed-place-said
 
-Serves `docs/intent.md#return-to-the-same-place-later-v1.0.0-sha256-2e8585a0f0732c78bd3467cf2067feb2d0659cd18d48d257b96aaeeb3d587a48`.
+Serves `docs/intent.md#continue-in-a-later-conversation-v1.0.0-sha256-86edffe38ad374b50b61a1e34b9cd6def852bba1896251206c4b606d173ea718`.
 
 **EARS**: When the assistant opens a place reference, as defined in
 `docs/spec.md#pages-and-references-v0.1.1-sha256-1550fd8eeb8faab9fcfac52bc23490ca0273ead8096662bace3b785d339328bf`,
@@ -774,7 +774,7 @@ recorded version, and return no law text.
 
 ### §one-way-to-continue
 
-Serves `docs/intent.md#one-way-to-continue-v0.1.0-sha256-35927ce16a24f347fea10b7b137ae360a4139777ad8bba32f1e6c6369985550f`.
+Serves `docs/intent.md#one-way-to-continue-v0.1.1-sha256-35927ce16a24f347fea10b7b137ae360a4139777ad8bba32f1e6c6369985550f`.
 
 **EARS**: The server shall give every tool that returns items, as defined
 in `docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373`, the same page size input and
