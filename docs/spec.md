@@ -455,7 +455,7 @@ shall be lower than the lowest cost found for every server of the set.
 
 ### §pages-within-page-size
 
-Serves `docs/intent.md#every-item-once-in-order-v0.1.0-sha256-d8db155c299b8e7c39e8ec2ada37bd5fc9f83999457b6965b780f5de7d8393d7`.
+Serves `docs/intent.md#every-item-once-in-order-v0.1.1-sha256-82ac78dd93351796640ef2e6572f49c3572fc0cb4d8ae58a0fc19ea6f9b7e829`.
 
 **EARS**: When a tool that returns items, as defined in
 `docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373`, is called with a
@@ -476,7 +476,7 @@ in
 
 ### §page-size-below-minimum
 
-Serves `docs/intent.md#every-item-once-in-order-v0.1.0-sha256-d8db155c299b8e7c39e8ec2ada37bd5fc9f83999457b6965b780f5de7d8393d7`.
+Serves `docs/intent.md#every-item-once-in-order-v0.1.1-sha256-82ac78dd93351796640ef2e6572f49c3572fc0cb4d8ae58a0fc19ea6f9b7e829`.
 
 **EARS**: If a tool that returns items, as defined in
 `docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373`, is called with a page size
@@ -494,7 +494,7 @@ accepted page size and return no items.
 
 ### §default-page-size
 
-Serves `docs/intent.md#every-item-once-in-order-v0.1.0-sha256-d8db155c299b8e7c39e8ec2ada37bd5fc9f83999457b6965b780f5de7d8393d7`.
+Serves `docs/intent.md#every-item-once-in-order-v0.1.1-sha256-82ac78dd93351796640ef2e6572f49c3572fc0cb4d8ae58a0fc19ea6f9b7e829`.
 
 **EARS**: When a tool that returns items, as defined in
 `docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373`, is called without a page size,
@@ -513,7 +513,7 @@ and every such tool's description shall state it in the same words.
 
 ### §continue-where-the-last-page-ended
 
-Serves `docs/intent.md#every-item-once-in-order-v0.1.0-sha256-d8db155c299b8e7c39e8ec2ada37bd5fc9f83999457b6965b780f5de7d8393d7`.
+Serves `docs/intent.md#every-item-once-in-order-v0.1.1-sha256-82ac78dd93351796640ef2e6572f49c3572fc0cb4d8ae58a0fc19ea6f9b7e829`.
 
 **EARS**: When a tool that returns items is called with the cursor
 its previous page returned, and the data that cursor was made
@@ -532,7 +532,7 @@ page shall carry no cursor, all as defined in
 
 ### §marked-parts-of-a-long-item
 
-Serves `docs/intent.md#every-item-once-in-order-v0.1.0-sha256-d8db155c299b8e7c39e8ec2ada37bd5fc9f83999457b6965b780f5de7d8393d7`.
+Serves `docs/intent.md#every-item-once-in-order-v0.1.1-sha256-82ac78dd93351796640ef2e6572f49c3572fc0cb4d8ae58a0fc19ea6f9b7e829`.
 
 **EARS**: If a single item, as defined in
 `docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373`, is long, as defined in
@@ -571,7 +571,7 @@ is too small for it, it starts the next page, alone if need be.
 
 ### §changed-data-said
 
-Serves `docs/intent.md#every-item-once-in-order-v0.1.0-sha256-d8db155c299b8e7c39e8ec2ada37bd5fc9f83999457b6965b780f5de7d8393d7`.
+Serves `docs/intent.md#every-item-once-in-order-v0.1.1-sha256-82ac78dd93351796640ef2e6572f49c3572fc0cb4d8ae58a0fc19ea6f9b7e829`.
 
 **EARS**: If the data a cursor was made from, as defined in
 `docs/spec.md#pages-and-references-v0.1.1-sha256-1550fd8eeb8faab9fcfac52bc23490ca0273ead8096662bace3b785d339328bf`,
@@ -589,7 +589,7 @@ return no items, as defined in
 
 ### §whole-law-nothing-left-out
 
-Serves `docs/intent.md#whole-law-with-nothing-left-out-v0.1.0-sha256-28e0d6f1f43599960f9c2d5c5522d9193a7d0aee671e59e0c8357887d44dab61`.
+Serves `docs/intent.md#whole-law-with-nothing-left-out-v0.1.1-sha256-7de97d27fc868f01d9fe0b0f0e1a061b3d220b3aeeadc01625474451f57eea4e`.
 
 **EARS**: When a whole law is read page by page to its end while the
 data it draws on, as defined in
@@ -774,7 +774,7 @@ recorded version, and return no law text.
 
 ### §one-way-to-continue
 
-Serves `docs/intent.md#one-way-to-continue-v0.1.0-sha256-4b92f01a639c252640c402c136c2da73e0616316dfd8aedb882a7a82b8707dee`.
+Serves `docs/intent.md#one-way-to-continue-v0.1.0-sha256-80d0c33c77f627150dc1c661b9a0c95f907318e2b72192574591704c431519c2`.
 
 **EARS**: The server shall give every tool that returns items, as defined
 in `docs/spec.md#items-v0.1.0-sha256-b216f967988e73241712fb5eb6654d3e56e08d0743f2e360aa5942ee75d10373`, the same page size input and

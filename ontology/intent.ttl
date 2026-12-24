@@ -71,10 +71,10 @@ dg:criterion04 a dg:SuccessCriterion ;
     dg:locator "docs/intent.md#less-text-to-reach-the-answer-v0.1.0-sha256-1a3ae3a29229ce6b14f3095b9709f888f6d766ff71d9ffc62ee711336646a0ac" .
 
 dg:criterion05 a dg:SuccessCriterion ;
-    dg:locator "docs/intent.md#every-item-once-in-order-v0.1.0-sha256-d8db155c299b8e7c39e8ec2ada37bd5fc9f83999457b6965b780f5de7d8393d7" .
+    dg:locator "docs/intent.md#every-item-once-in-order-v0.1.1-sha256-82ac78dd93351796640ef2e6572f49c3572fc0cb4d8ae58a0fc19ea6f9b7e829" .
 
 dg:criterion06 a dg:SuccessCriterion ;
-    dg:locator "docs/intent.md#whole-law-with-nothing-left-out-v0.1.0-sha256-28e0d6f1f43599960f9c2d5c5522d9193a7d0aee671e59e0c8357887d44dab61" .
+    dg:locator "docs/intent.md#whole-law-with-nothing-left-out-v0.1.1-sha256-7de97d27fc868f01d9fe0b0f0e1a061b3d220b3aeeadc01625474451f57eea4e" .
 
 dg:criterion07 a dg:SuccessCriterion ;
     dg:locator "docs/intent.md#no-reply-cut-off-v0.1.0-sha256-34a3533abf5dfe3e5bdb42d67925dc47ed21b8dd6191f67ff26a22f1f03f5f33" .
@@ -86,7 +86,7 @@ dg:criterion09 a dg:SuccessCriterion ;
     dg:locator "docs/intent.md#version-and-force-stated-v0.1.0-sha256-32a1b270b8fc4a4d353880a5eaa06cfad193beed3eef4207ef68bc8e9618bcfb" .
 
 dg:criterion10 a dg:SuccessCriterion ;
-    dg:locator "docs/intent.md#one-way-to-continue-v0.1.0-sha256-4b92f01a639c252640c402c136c2da73e0616316dfd8aedb882a7a82b8707dee" .
+    dg:locator "docs/intent.md#one-way-to-continue-v0.1.0-sha256-80d0c33c77f627150dc1c661b9a0c95f907318e2b72192574591704c431519c2" .
 
 dg:criterion11 a dg:SuccessCriterion ;
     dg:locator "docs/intent.md#works-behind-gateways-v0.1.0-sha256-628b27355f25c95a74eac613c5f270199e7eb355ca7f825e5e43ff3cbdc90dd6" .
