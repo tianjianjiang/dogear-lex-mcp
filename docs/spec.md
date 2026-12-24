@@ -402,6 +402,7 @@ each is dated, and a requirement that relies on one says so.
 
 ## Requirements
 
+<a name="small-footprint-v0.1.0-sha256-672a3864d936461d554d48971fea72bba5f8d3f6501f5d8fc1eb606390c627fc"></a>
 ### §small-footprint
 
 Serves `docs/intent.md#small-footprint-before-reading-v0.1.0-sha256-4c1031d67013fc1234076df0ab5f37c3797763b20ef0a5d533ac20a529af380e`.
@@ -416,6 +417,7 @@ fixed overhead of every server in
 - When the fixed overhead of each server and of this server is measured
 - Then this server's fixed overhead is smaller than each of the others
 
+<a name="search-for-laws-v0.1.0-sha256-478926b6e4307d4786fc3a0dff5169a5e2863d6047feb90811b61797d1dc3bfd"></a>
 ### §search-for-laws
 
 Serves `docs/intent.md#find-a-law-v0.1.0-sha256-6723f194b0bdddabde6fe745afd0447fb05047e00fe2a7b7dde4604259532b3b`.
@@ -438,6 +440,7 @@ none missing or repeated.
 - Then the laws returned are the laws the data service gives for that
   search, in its order, with none missing or repeated
 
+<a name="keyword-search-v0.1.0-sha256-d151797b609a5a5518bbf23f9292c5052b6740594736e98397f3a5a7b07dd61a"></a>
 ### §keyword-search
 
 Serves `docs/intent.md#find-where-laws-mention-something-v0.1.0-sha256-ff81e7c91f9d03e842889dca144e29878bf4952eae21f8e85647493cf8c5b2e9`.
@@ -466,6 +469,7 @@ that law, as defined in
   gives for that search, in its order, with none missing or repeated,
   each with the block the data service names for it
 
+<a name="list-versions-v0.1.0-sha256-ee87cf44ebf774a1c59df6c5eded817f1c8d69d8f41eea0bb4cfc7b87bcd51b1"></a>
 ### §list-versions
 
 Serves `docs/intent.md#see-the-versions-of-a-law-v0.1.0-sha256-bd19c37e228a89afd921f704a3b3a4d2a35dcc8aab75e7ba080d6431c9ddec3d`.
@@ -488,6 +492,7 @@ statement, as defined in
   its order, with none missing or repeated, each with its enforcement
   date and its force statement
 
+<a name="table-of-contents-alone-v0.1.0-sha256-ee286de23842a42bb810e35ee74a7b84727fb24149f1b73dbc0225bd8b3f71be"></a>
 ### §table-of-contents-alone
 
 Serves `docs/intent.md#contents-first-then-one-part-v1.0.0-sha256-0c46c03f57f91a3e30487bdbdfa7e3a6b525e521297a585acc2d61308739de40`.
@@ -516,6 +521,7 @@ or, when the data service gives none, say so and return no law text.
 - Then the reply says that the data service gives none and holds no law
   text
 
+<a name="one-part-alone-v0.1.0-sha256-0446c8a0b046cf37ab1c4538c0aec29e18751573d9849c12cfe5e0b68f7986d1"></a>
 ### §one-part-alone
 
 Serves `docs/intent.md#contents-first-then-one-part-v1.0.0-sha256-0c46c03f57f91a3e30487bdbdfa7e3a6b525e521297a585acc2d61308739de40`.
@@ -542,6 +548,7 @@ what the data service gives for it, and nothing else.
 - Then the pages of each result set, read to their end, hold every item
   of the data service's reply for that part, in order, and nothing else
 
+<a name="less-text-to-answer-v0.1.0-sha256-5f1f3943e5f6f39a096d3bf69be661d1bd1e58a68a2b3ef09e8efe5e46d6ba8e"></a>
 ### §less-text-to-answer
 
 Serves `docs/intent.md#less-text-to-reach-the-answer-v0.1.0-sha256-1a3ae3a29229ce6b14f3095b9709f888f6d766ff71d9ffc62ee711336646a0ac`.
@@ -560,6 +567,7 @@ shall be lower than the lowest cost found for every server of the set.
   every question, a server that cannot reach a part counting as higher
   than any finite cost
 
+<a name="pages-within-page-size-v0.1.0-sha256-69c34a68d8100608518e5443d1a42b37de1746ec2f41ad3979441df4c7725d5a"></a>
 ### §pages-within-page-size
 
 Serves `docs/intent.md#every-item-once-in-order-v1.0.0-sha256-01d3da6e398662179aa95f86b04c2b520775d88761ec8deef019a6b8a490e391`.
@@ -581,6 +589,7 @@ in
   only a single item that is not long or only a single part of an
   item, whose length exceeds the page size by no more than its overhead
 
+<a name="page-size-below-minimum-v0.1.0-sha256-fedf51f2d46ea6a10fec9780bfaecdc09c372db04e6fe00b302a9cddc4d53fa0"></a>
 ### §page-size-below-minimum
 
 Serves `docs/intent.md#every-item-once-in-order-v1.0.0-sha256-01d3da6e398662179aa95f86b04c2b520775d88761ec8deef019a6b8a490e391`.
@@ -599,6 +608,7 @@ accepted page size and return no items.
 - Then each reply is an error that states the smallest accepted page size
   and holds no items
 
+<a name="default-page-size-v0.1.0-sha256-77bfa1a63db78b85bd767ae964cc7c992c732e9673b21830792de633421341f8"></a>
 ### §default-page-size
 
 Serves `docs/intent.md#every-item-once-in-order-v1.0.0-sha256-01d3da6e398662179aa95f86b04c2b520775d88761ec8deef019a6b8a490e391`.
@@ -618,6 +628,7 @@ and every such tool's description shall state it in the same words.
   item, whose length exceeds the default page size by no more than its
   overhead, and every description states the same default page size
 
+<a name="continue-where-the-last-page-ended-v0.1.0-sha256-aab3ca3eae74f068a0bbcf4dab6c7b830757a627b478e64bd45fd1c6e940537b"></a>
 ### §continue-where-the-last-page-ended
 
 Serves `docs/intent.md#every-item-once-in-order-v1.0.0-sha256-01d3da6e398662179aa95f86b04c2b520775d88761ec8deef019a6b8a490e391`.
@@ -641,6 +652,7 @@ cursor, all as defined in
   same items, the joined list equals those items, with none missing,
   repeated or out of order. Only the last page of each lacks a cursor
 
+<a name="marked-parts-of-a-long-item-v0.1.0-sha256-8db8a8022e3eb8fdf7200b0cc5d66db984e543ac1fef74e6a0e0bf81e2ff8f2f"></a>
 ### §marked-parts-of-a-long-item
 
 Serves `docs/intent.md#every-item-once-in-order-v1.0.0-sha256-01d3da6e398662179aa95f86b04c2b520775d88761ec8deef019a6b8a490e391`.
@@ -682,6 +694,7 @@ is too small for it, it starts the next page, alone if need be.
 - When it is read to its end
 - Then no article is split into parts
 
+<a name="whole-law-nothing-left-out-v0.1.0-sha256-d714e9034ad6e658ec92bfc1d8318939b2dd054b596d543cd57c7cf99ea6b005"></a>
 ### §whole-law-nothing-left-out
 
 Serves `docs/intent.md#whole-law-with-nothing-left-out-v1.0.0-sha256-c0c7bb6c253012e8366b0dfcfd960b2c44aa5e26c46be177de44e95355c5407e`.
@@ -715,13 +728,14 @@ obtain the file.
   or table, appears with its title, file reference and how to obtain
   the file
 
+<a name="no-reply-cut-off-v0.1.0-sha256-65ee402136bbbe241fcf6634af685d29a3bbaea72f98ffbc9e3a0eb2e76554e7"></a>
 ### §no-reply-cut-off
 
 Serves `docs/intent.md#no-reply-cut-off-v0.1.0-sha256-34a3533abf5dfe3e5bdb42d67925dc47ed21b8dd6191f67ff26a22f1f03f5f33`.
 
 **EARS**: The server shall not shorten, summarize or truncate any reply,
 and shall return every result set longer than the page size of its
-call in pages linked by cursors, each page as §pages-within-page-size
+call in pages linked by cursors, each page as `docs/spec.md#pages-within-page-size-v0.1.0-sha256-69c34a68d8100608518e5443d1a42b37de1746ec2f41ad3979441df4c7725d5a`
 requires, as defined in
 `docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960`.
 
@@ -732,6 +746,7 @@ requires, as defined in
 - Then its first reply either holds the complete result set or carries a
   cursor, and reading on returns the complete result set
 
+<a name="failure-said-v0.1.0-sha256-5f12d917afee511aef8d104af0fb66dee293cebd3da041bd20b56c4a8d9aa6af"></a>
 ### §failure-said
 
 Serves `docs/intent.md#no-reply-cut-off-v0.1.0-sha256-34a3533abf5dfe3e5bdb42d67925dc47ed21b8dd6191f67ff26a22f1f03f5f33`.
@@ -747,6 +762,7 @@ them, and shall not present partial text as a complete reply.
 - Then the reply is marked as an error, carries the data service's error
   code and message, and holds no law text presented as complete
 
+<a name="continue-in-a-later-conversation-v0.1.0-sha256-30e617cc9c3f6416b0c30984e40d3e6b49eeeed973985a6fd78285daeb4bd5c0"></a>
 ### §continue-in-a-later-conversation
 
 Serves `docs/intent.md#continue-in-a-later-conversation-v1.0.0-sha256-86edffe38ad374b50b61a1e34b9cd6def852bba1896251206c4b606d173ea718`.
@@ -767,8 +783,9 @@ page of that call's page size.
 - Then each reply starts at the position the cursor holds, its law text
   equals the law text the data service gives from that position, and
   each page keeps to its own call's page size as
-  §pages-within-page-size requires
+  `docs/spec.md#pages-within-page-size-v0.1.0-sha256-69c34a68d8100608518e5443d1a42b37de1746ec2f41ad3979441df4c7725d5a` requires
 
+<a name="version-and-force-in-every-reply-v0.1.0-sha256-21572393a2198fd25d4ca17fb54e74c13b688c8c98fc357c0cb1b407de368104"></a>
 ### §version-and-force-in-every-reply
 
 Serves `docs/intent.md#version-and-force-stated-v0.1.0-sha256-32a1b270b8fc4a4d353880a5eaa06cfad193beed3eef4207ef68bc8e9618bcfb`.
@@ -790,6 +807,7 @@ statement, as defined in
 - Then each names, for each law whose text it carries, that law's title,
   number, version, enforcement date, day of reading and force statement
 
+<a name="default-version-v0.1.0-sha256-00aa92bf4885478ae00cca15dc99e60b5f661a872158eb52d9cea52be11bb770"></a>
 ### §default-version
 
 Answers the intent's open question on which version is read by default.
@@ -811,6 +829,7 @@ force statement, as defined in
 - Then each reply carries the version the data service returns for the
   same request, with the force statement the data service gives for it
 
+<a name="one-way-to-continue-v0.1.0-sha256-397681972826e0f90d5fe20ada5a997878dce895873e9a3e9d6413d324256797"></a>
 ### §one-way-to-continue
 
 Serves `docs/intent.md#one-way-to-continue-v0.1.1-sha256-35927ce16a24f347fea10b7b137ae360a4139777ad8bba32f1e6c6369985550f`.
@@ -830,6 +849,7 @@ tool description.
 - Then the page size and cursor inputs, the cursor field and
   their descriptions are identical across those tools
 
+<a name="works-behind-gateways-v0.1.0-sha256-ccd69e3fe27ad9f1fb821632d425c553beb65a2d680ac72cd95b928d7d4d178a"></a>
 ### §works-behind-gateways
 
 Serves `docs/intent.md#works-behind-gateways-v0.1.0-sha256-628b27355f25c95a74eac613c5f270199e7eb355ca7f825e5e43ff3cbdc90dd6`.
@@ -849,6 +869,7 @@ the same result as over a direct connection.
   names compared after any renaming the gateway documents and applies on
   its own side
 
+<a name="protocol-revisions-v0.1.0-sha256-ac3bab7d422fdf3d57fc852a0a43553a81665de3de6bc0191e86ff13e961466e"></a>
 ### §protocol-revisions
 
 Serves `docs/intent.md#works-behind-gateways-v0.1.0-sha256-628b27355f25c95a74eac613c5f270199e7eb355ca7f825e5e43ff3cbdc90dd6`.
@@ -863,6 +884,7 @@ HTTP and over standard input and output.
 - When the client lists the tools and reads one article
 - Then each succeeds with the same article text
 
+<a name="no-legal-advice-v0.1.0-sha256-0ab3258400d8096b617e64d54d41bcb8963dce34289b35df58ce4ff6a8d814b6"></a>
 ### §no-legal-advice
 
 Serves `docs/intent.md#no-legal-advice-v0.1.0-sha256-187efa75f96bdbcefa00168d83ed91dcb1e694c064ca84d5c8d5395fab2894a7`.
@@ -891,6 +913,7 @@ hands over law text and does not judge how a law applies.
   server composed about how a law applies, and the instructions state
   that the server hands over law text and does not judge how it applies
 
+<a name="source-attribution-v0.1.0-sha256-6e7a13ba383d8d579be3ec730f2c4d0c05e19e8b1e39b91961677d328fbefc21"></a>
 ### §source-attribution
 
 Serves the intent's constraint on public material and attribution, and
@@ -912,6 +935,7 @@ that dogear-lex-mcp divided and reformatted the text.
   holds the statement that the text was divided and reformatted by
   dogear-lex-mcp
 
+<a name="gentle-on-the-data-service-v0.1.0-sha256-b2b7b1e6ee58731e3fac4c2ac626302722a516d92fe2802489d6a785c2bfc118"></a>
 ### §gentle-on-the-data-service
 
 Answers the intent's open question on how heavily the data service may be
@@ -928,6 +952,7 @@ project's README states.
 - Then no one-second window holds more requests than the configured
   number
 
+<a name="read-only-tools-v0.1.0-sha256-5c2dac3767844808cb8a51d8f5426c221ddcfd5c22795011c91ab51798f220ea"></a>
 ### §read-only-tools
 
 Answers, as far as the published criteria reach, the intent's open
@@ -978,13 +1003,13 @@ column after the axioms of `ontology/decision-axioms.tsv`. They run as
 follows:
 
 - Row I02, whether a reply gives legal advice:
-  §no-legal-advice.
+  `docs/spec.md#no-legal-advice-v0.1.0-sha256-0ab3258400d8096b617e64d54d41bcb8963dce34289b35df58ce4ff6a8d814b6`.
 - The two rows I03-I04, that each reply states version and force for
   each law whose text it carries, and that the statement comes from the
   reply carrying the text and is about that same law:
-  §version-and-force-in-every-reply.
-- Row I05, no reply cut off: §no-reply-cut-off and
-  §marked-parts-of-a-long-item.
+  `docs/spec.md#version-and-force-in-every-reply-v0.1.0-sha256-21572393a2198fd25d4ca17fb54e74c13b688c8c98fc357c0cb1b407de368104`.
+- Row I05, no reply cut off: `docs/spec.md#no-reply-cut-off-v0.1.0-sha256-65ee402136bbbe241fcf6634af685d29a3bbaea72f98ffbc9e3a0eb2e76554e7` and
+  `docs/spec.md#marked-parts-of-a-long-item-v0.1.0-sha256-8db8a8022e3eb8fdf7200b0cc5d66db984e543ac1fef74e6a0e0bf81e2ff8f2f`.
 
 ## Areas of concern
 
@@ -1001,7 +1026,7 @@ follows:
   its configuration page. Docker MCP Gateway's documentation names only
   revision 2025-11-25. Kong's AI MCP Proxy lists 2025-06-18 and
   2025-11-25 for upstream servers, and Azure API Management requires
-  2025-06-18 or later. This is why §protocol-revisions keeps 2025-11-25.
+  2025-06-18 or later. This is why `docs/spec.md#protocol-revisions-v0.1.0-sha256-ac3bab7d422fdf3d57fc852a0a43553a81665de3de6bc0191e86ff13e961466e` keeps 2025-11-25.
 - Whether a personal server over a public government API counts as an
   API it may "legitimately proxy" under the connector directory's review
   criteria is not settled by the sources.
