@@ -1,0 +1,12 @@
+@prefix dg: <https://github.com/tianjianjiang/dogear-lex-mcp/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ctl: <https://github.com/tianjianjiang/dogear-lex-mcp/removed-requirement-control#> .
+
+ctl:OutlineReply a owl:Class ;
+    rdfs:label "reply that gives an outline of a law for which the data service gives no table of contents" ;
+    rdfs:isDefinedBy <https://github.com/tianjianjiang/dogear-lex-mcp/blob/09c9f9ee7056af5d9eb37c96217512e179b47cd1/docs/spec.md#outline-without-table-of-contents> ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty dg:carries ; owl:someValuesFrom dg:CarriedLawText ] .
+
+ctl:outlineInsteadOfContents a dg:MissingContentsReply , ctl:OutlineReply ;
+    rdfs:label "reply to a request for the table of contents of a law for which the data service gives none" .

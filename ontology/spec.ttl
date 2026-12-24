@@ -1,0 +1,78 @@
+@prefix dg: <https://github.com/tianjianjiang/dogear-lex-mcp/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+dg:ReturnedItems a owl:Class ;
+    rdfs:label "items, or parts of items, returned in one reply" .
+
+dg:CarriedLawText rdfs:subClassOf dg:ReturnedItems .
+
+dg:ProvisionText a owl:Class ;
+    rdfs:label "carried text of one law that includes text of an article, a preamble, a supplementary provision or an appendix" ;
+    rdfs:subClassOf dg:CarriedLawText .
+
+dg:Cursor a owl:Class ;
+    rdfs:label "cursor" .
+
+dg:ReturnedVersionReply a owl:Class ;
+    rdfs:label "reply to a reading of the text of a law, with an accepted page size, for which the data service returns a version with text at the position read" ;
+    rdfs:subClassOf dg:Reply ,
+        [ a owl:Restriction ; owl:onProperty dg:carries ; owl:someValuesFrom dg:CarriedLawText ] .
+
+dg:TableOfContentsReply a owl:Class ;
+    rdfs:label "reply to a request for the table of contents of a law, with an accepted page size, when the data service gives one with entries at the position read" ;
+    rdfs:subClassOf dg:Reply ,
+        [ a owl:Restriction ; owl:onProperty dg:carries ; owl:someValuesFrom dg:CarriedLawText ] ,
+        [ a owl:Class ;
+        owl:complementOf [ a owl:Restriction ;
+            owl:onProperty dg:carries ;
+            owl:someValuesFrom dg:ProvisionText ] ] .
+
+dg:MissingContentsReply a owl:Class ;
+    rdfs:label "reply to a request for the table of contents of a law, when the data service gives none" ;
+    rdfs:subClassOf dg:Reply ,
+        [ a owl:Class ;
+        owl:complementOf [ a owl:Restriction ;
+            owl:onProperty dg:carries ;
+            owl:someValuesFrom dg:CarriedLawText ] ] .
+
+dg:RejectedPageSizeReply a owl:Class ;
+    rdfs:label "reply to a call with a page size that is not accepted" ;
+    rdfs:subClassOf dg:Reply ,
+        [ a owl:Class ;
+        owl:complementOf [ a owl:Restriction ;
+            owl:onProperty dg:carries ;
+            owl:someValuesFrom dg:ReturnedItems ] ] .
+
+dg:OpenedCursorReply a owl:Class ;
+    rdfs:label "reply to a call, with an accepted page size, that opens a cursor the server returned earlier, when the data service gives items from its position on" ;
+    rdfs:subClassOf dg:Reply ,
+        [ a owl:Restriction ; owl:onProperty dg:carries ; owl:someValuesFrom dg:ReturnedItems ] .
+
+dg:ItemsRemainingPage a owl:Class ;
+    rdfs:label "page after which items of its result set remain" ;
+    rdfs:subClassOf dg:Reply ,
+        [ a owl:Restriction ; owl:onProperty dg:offers ; owl:someValuesFrom dg:Cursor ] .
+
+dg:LastPage a owl:Class ;
+    rdfs:label "last page of a result set" ;
+    rdfs:subClassOf dg:Reply ,
+        [ a owl:Class ;
+        owl:complementOf [ a owl:Restriction ;
+            owl:onProperty dg:offers ;
+            owl:someValuesFrom dg:Cursor ] ] .
+
+dg:carries a owl:ObjectProperty ;
+    rdfs:label "carries" .
+
+dg:scenarioFirstPageOfLaw a dg:ReturnedVersionReply , dg:ItemsRemainingPage ;
+    rdfs:label "the first page of a long law read with no version named" .
+
+dg:scenarioLastPageOfLaw a dg:ReturnedVersionReply , dg:OpenedCursorReply , dg:LastPage ;
+    rdfs:label "the last page of a long law, read by opening a cursor in a later conversation" .
+
+dg:scenarioFirstPageOfContents a dg:TableOfContentsReply , dg:ItemsRemainingPage ;
+    rdfs:label "the first page of a long table of contents" .
+
+dg:scenarioLastPageOfContents a dg:TableOfContentsReply , dg:OpenedCursorReply , dg:LastPage ;
+    rdfs:label "the last page of a long table of contents, read by opening a cursor" .

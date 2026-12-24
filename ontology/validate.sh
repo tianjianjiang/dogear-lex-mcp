@@ -73,29 +73,29 @@ anchor_control() {
 }
 
 py_cmd=(uv run --quiet --no-project --with rdflib==7.6.0 --with pyshacl==0.40.1 --with owlready2==0.51 python -I check.py)
-graph=(intent.ttl)
+graph=(intent.ttl spec.ttl)
 
 echo "== Anchors: verify-anchors.sh ($verify_anchors_source) on this checkout, and its negative control"
 expect "Every anchor and document reference in the tracked Markdown matches" 0 " 0 problems" sh "$verify_anchors" ..
 expect "verify-anchors.sh reports the problems planted in fixtures/anchor-control" 0 "every expected problem reported" anchor_control
 
-echo "== Closed world: SHACL on the intent graph, and every success criterion of docs/intent.md has exactly one individual, every docs/intent.md reference in the graph and the tables names an anchor of docs/intent.md"
-expect "SHACL on the intent graph" 0 "conforms True" "${py_cmd[@]}" shacl "${graph[@]}"
+echo "== Closed world: SHACL on the success criteria, indicative statements and use cases, and every success criterion of docs/intent.md has exactly one individual, every docs/intent.md reference in the graph and the tables names an anchor of docs/intent.md, every docs/spec.md reference in the tables names an anchor of docs/spec.md"
+expect "SHACL on the success criteria, indicative statements and use cases" 0 "conforms True" "${py_cmd[@]}" shacl "${graph[@]}"
 expect "SHACL flags every bad node in fixtures/shacl-invalid.ttl for the node, shape, path and constraint listed in expected-violations.tsv" 0 "every bad node flagged" "${py_cmd[@]}" shacl-negative fixtures/shacl-invalid.ttl
-expect "Locators match docs/intent.md" 0 "; 0 problems" "${py_cmd[@]}" locators "${graph[@]}"
+expect "Locators match docs/intent.md and docs/spec.md" 0 "; 0 problems" "${py_cmd[@]}" locators "${graph[@]}"
 expect "Locator check reports every problem planted in fixtures/locator-control" 0 "every expected problem reported" "${py_cmd[@]}" locators-negative fixtures/locator-control
 expect "Locator check reports the empty inputs planted in fixtures/locator-control-empty" 0 "every expected problem reported" "${py_cmd[@]}" locators-negative fixtures/locator-control-empty
 expect "Locator check reports the use case kind missing beside an indicative statement in fixtures/locator-control-indicative-only" 0 "every expected problem reported" "${py_cmd[@]}" locators-negative fixtures/locator-control-indicative-only
 expect "Locator check reports the indicative statement kind missing beside a use case in fixtures/locator-control-usecase-only" 0 "every expected problem reported" "${py_cmd[@]}" locators-negative fixtures/locator-control-usecase-only
 
 echo "== Open world: HermiT OWL 2 DL consistency with no unsatisfiable class, and one negative control per subject of each row of decision-axioms.tsv"
-expect "HermiT on the intent graph: consistent, no unsatisfiable class" 0 "HermiT: consistent; unsatisfiable classes: \[\]" "${py_cmd[@]}" hermit "${graph[@]}"
+expect "HermiT on the intent and spec graphs: consistent, no unsatisfiable class" 0 "HermiT: consistent; unsatisfiable classes: \[\]" "${py_cmd[@]}" hermit "${graph[@]}"
 expect "HermiT reports the unsatisfiable class planted in fixtures/unsatisfiable-control.ttl" 1 "unsatisfiable-control#Empty'" "${py_cmd[@]}" hermit "${graph[@]}" fixtures/unsatisfiable-control.ttl
 expect "DL controls are exactly the ones generated from decision-axioms.tsv" 0 "0 problems" python3 -I make_dl_fixtures.py check
 dl_controls=0
 while IFS=$'\t' read -r fixture outcome source locator; do
   dl_controls=$((dl_controls + 1))
-  expect "HermiT control $source $(basename "$fixture" .ttl) alone: consistent, so the inconsistency below needs the intent graph" 0 "HermiT: consistent; unsatisfiable classes: \[\]" "${py_cmd[@]}" hermit "$fixture"
+  expect "HermiT control $source $(basename "$fixture" .ttl) alone: consistent, so the inconsistency below does not come from the control alone" 0 "HermiT: consistent; unsatisfiable classes: \[\]" "${py_cmd[@]}" hermit "$fixture"
   expect "HermiT control $source ($locator) $(basename "$fixture" .ttl): $outcome" 2 "HermiT: INCONSISTENT" "${py_cmd[@]}" hermit "${graph[@]}" "$fixture"
 done < <(python3 -I make_dl_fixtures.py list)
 if [ "$dl_controls" -eq 0 ]; then
@@ -103,7 +103,14 @@ if [ "$dl_controls" -eq 0 ]; then
   failures=$((failures + 1))
 fi
 
-echo "== Checks the graph cannot hold (listed, not run; out-of-graph-checks.tsv)"
+echo "== Requirements removed from docs/spec.md: what each said a reply carries or does not carry, put back for a reply that a present requirement also covers"
+for fixture in fixtures/removed-*.ttl; do
+  name=$(basename "$fixture" .ttl)
+  expect "HermiT $name without the spec graph: consistent, so the inconsistency below needs the spec graph" 0 "HermiT: consistent; unsatisfiable classes: \[\]" "${py_cmd[@]}" hermit intent.ttl "$fixture"
+  expect "HermiT $name with the spec graph: inconsistent" 2 "HermiT: INCONSISTENT" "${py_cmd[@]}" hermit "${graph[@]}" "$fixture"
+done
+
+echo "== Checks the graph cannot hold for the rows from docs/intent.md (listed, not run; out-of-graph-checks.tsv)"
 tail -n +2 out-of-graph-checks.tsv | while IFS=$'\t' read -r source locator check _ where; do
   echo "  NOT RUN $source ($locator): $check -- $where"
 done

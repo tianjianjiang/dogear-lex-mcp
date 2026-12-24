@@ -12,11 +12,13 @@ DG = rdflib.Namespace("https://github.com/tianjianjiang/dogear-lex-mcp/ontology#
 CTL = "https://github.com/tianjianjiang/dogear-lex-mcp/shacl-control#"
 SH = rdflib.Namespace("http://www.w3.org/ns/shacl#")
 INTENT = "docs/intent.md"
+SPEC = "docs/spec.md"
 CRITERIA_HEADING = "## Success criteria"
 DECLARED_CLASSES = (DG.IndicativeStatement, DG.UseCase)
 ANCHOR_ID = r"[a-z0-9]+(?:-[a-z0-9]+)*-v[0-9]+\.[0-9]+\.[0-9]+-sha256-[0-9a-f]{64}"
 ANCHOR_LINE = re.compile(rf'^<a name="({ANCHOR_ID})"></a>$')
 REFERENCE = re.compile(rf"^{re.escape(INTENT)}#({ANCHOR_ID})$")
+TABLE_REFERENCE = re.compile(rf"^({re.escape(INTENT)}|{re.escape(SPEC)})#({ANCHOR_ID})$")
 
 
 TABLE_HEADERS = {
@@ -192,6 +194,8 @@ def locator_problems(document, graph_paths, table_folder):
                  if cls.split("#")[-1] not in declared_names]
     problems += [f"individual with a locator but none of the declared kinds: {individual}"
                  for individual in locators_of_no_kind(graph)]
+    spec_anchors, _ = anchor_sections((REPOSITORY / SPEC).read_text(encoding="utf-8").splitlines())
+    table_anchors = {INTENT: anchors, SPEC: spec_anchors}
     checked = 0
     for table in ("decision-axioms.tsv", "out-of-graph-checks.tsv"):
         for source, parts in table_rows(table_folder / table):
@@ -199,11 +203,11 @@ def locator_problems(document, graph_paths, table_folder):
                 checked += 1
                 if part.startswith(("http://", "https://")):
                     continue
-                match = REFERENCE.match(part)
+                match = TABLE_REFERENCE.match(part)
                 if not match:
                     problems.append(f"{table} {source}: {part!r} is a malformed anchor reference, "
-                                    f"expected a URL or {INTENT}#«anchor id»")
-                elif match.group(1) not in anchors:
+                                    f"expected a URL, {INTENT}#«anchor id» or {SPEC}#«anchor id»")
+                elif match.group(2) not in table_anchors[match.group(1)]:
                     problems.append(f"{table} {source}: row cites a missing anchor: {part}")
     if not checked:
         problems.append("no table locators found")

@@ -1,0 +1,15 @@
+@prefix dg: <https://github.com/tianjianjiang/dogear-lex-mcp/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ctl: <https://github.com/tianjianjiang/dogear-lex-mcp/removed-requirement-control#> .
+
+ctl:ChangedDataReply a owl:Class ;
+    rdfs:label "reply to a call that opens a cursor whose data has changed" ;
+    rdfs:isDefinedBy <https://github.com/tianjianjiang/dogear-lex-mcp/blob/09c9f9ee7056af5d9eb37c96217512e179b47cd1/docs/spec.md#changed-data-said> ;
+    rdfs:subClassOf [ a owl:Class ;
+        owl:complementOf [ a owl:Restriction ;
+            owl:onProperty dg:carries ;
+            owl:someValuesFrom dg:ReturnedItems ] ] .
+
+ctl:cursorAfterChange a dg:OpenedCursorReply , ctl:ChangedDataReply ;
+    rdfs:label "reply to a cursor opened after the data service changed what it gives, while it still gives items from the position of the cursor on" .
