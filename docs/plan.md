@@ -13,8 +13,8 @@ of contents.
 
 ## Design decisions
 
-These replace or complete the "Design" section of `docs/spec.md`. No
-requirement changes.
+These replace or complete the "Design" section of `docs/spec.md`. They
+change no requirement.
 
 - One tool, `law`, instead of five. §small-footprint asks for a smaller
   fixed overhead than every server of
@@ -97,8 +97,9 @@ requirement changes.
 
 ## Files that change
 
-All are new. `docs/spec.md` changes only where task 1 corrects a listed
-part, and this plan where the work departs from it.
+All are new. `docs/spec.md` changes only in task 1, which corrects a
+listed part or fixes the gateways and how results through them are
+compared, and this plan where the work departs from it.
 
 - `pyproject.toml`, `uv.lock`: package, pinned dependencies, the command
   `dogear-lex-mcp`
@@ -123,9 +124,9 @@ Each task is one pull request, or more when it grows large. A
 requirement is listed in the task after which its whole Given-When-Then
 scenario can run, and earlier tasks may already build part of it.
 
-- [ ] **Task 1: fix what is compared.** Each part listed for a question
+- [x] **Task 1: fix what is compared.** Each part listed for a question
   is checked against the data service, and the releases of IBM
-  ContextForge and Docker MCP Gateway are chosen.
+  ContextForge and agentgateway are chosen.
   Done when: every listed part is found in the version in force on the
   day of the check, and that day and both releases are recorded in
   `comparison/`, which holds the records of the comparison set. A part
@@ -228,7 +229,7 @@ The checks that exist must pass, and no task waits for new ones.
 - §one-way-to-continue:
   `docs/spec.md#one-way-to-continue-v0.1.0-sha256-397681972826e0f90d5fe20ada5a997878dce895873e9a3e9d6413d324256797`
 - §works-behind-gateways:
-  `docs/spec.md#works-behind-gateways-v0.1.0-sha256-ccd69e3fe27ad9f1fb821632d425c553beb65a2d680ac72cd95b928d7d4d178a`
+  `docs/spec.md#works-behind-gateways-v1.0.0-sha256-80608cc9a26a881b2d5907d254b0c449019a99167c9db1cf4867c0d3a1271ad9`
 - §protocol-revisions:
   `docs/spec.md#protocol-revisions-v0.1.0-sha256-ac3bab7d422fdf3d57fc852a0a43553a81665de3de6bc0191e86ff13e961466e`
 - §no-legal-advice:
