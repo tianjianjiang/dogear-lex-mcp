@@ -1,0 +1,7 @@
+@prefix dg: <https://github.com/tianjianjiang/dogear-lex-mcp/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix ctl: <https://github.com/tianjianjiang/dogear-lex-mcp/undeclared-control#> .
+
+dg:LastPage a owl:Class .
+
+ctl:x a dg:LastPage , [ a owl:Restriction ; owl:onProperty dg:offers ; owl:someValuesFrom dg:Cursor ] .

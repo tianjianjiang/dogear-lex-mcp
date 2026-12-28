@@ -35,6 +35,13 @@ def member_of_both(cls, other):
     return f"ctl:x a {cls} , {other} .\n"
 
 
+def declarations(subjects, obj):
+    *properties, target = obj.split()
+    classes = sorted({*subjects, target})
+    return "".join([f"{c} a owl:Class .\n" for c in classes] +
+                   [f"{p} a owl:ObjectProperty .\n" for p in properties]) + "\n"
+
+
 def controls_for(kind, subjects, obj):
     if kind == "subclass-of":
         return [(f"subclass-{local(s)}-{local(obj)}", outside(s, obj)) for s in subjects]
@@ -64,7 +71,7 @@ def controls():
             path = FIXTURES / f"dl-{source}-{name}.ttl"
             if path.name in found:
                 sys.exit(f"{TABLE.name}:{number}: duplicate control {path.name}")
-            found[path.name] = (path, PREFIXES + body, source, locator)
+            found[path.name] = (path, PREFIXES + declarations(subjects.split(), obj) + body, source, locator)
     return found
 
 

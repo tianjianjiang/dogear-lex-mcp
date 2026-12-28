@@ -3,6 +3,10 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix ctl: <https://github.com/tianjianjiang/dogear-lex-mcp/removed-requirement-control#> .
 
+dg:CarriedLawText a owl:Class .
+dg:MissingContentsReply a owl:Class .
+dg:carries a owl:ObjectProperty .
+
 ctl:OutlineReply a owl:Class ;
     rdfs:label "reply that gives an outline of a law for which the data service gives no table of contents" ;
     rdfs:isDefinedBy <https://github.com/tianjianjiang/dogear-lex-mcp/blob/09c9f9ee7056af5d9eb37c96217512e179b47cd1/docs/spec.md#outline-without-table-of-contents> ;

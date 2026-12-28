@@ -3,4 +3,7 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix ctl: <https://github.com/tianjianjiang/dogear-lex-mcp/dl-control#> .
 
+dg:SuccessCriterion a owl:Class .
+dg:UseCase a owl:Class .
+
 ctl:x a dg:UseCase , dg:SuccessCriterion .

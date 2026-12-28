@@ -2,6 +2,10 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
+dg:Reply a owl:Class .
+dg:CarriedLawText a owl:Class .
+dg:offers a owl:ObjectProperty .
+
 dg:ReturnedItems a owl:Class ;
     rdfs:label "items, or parts of items, returned in one reply" .
 

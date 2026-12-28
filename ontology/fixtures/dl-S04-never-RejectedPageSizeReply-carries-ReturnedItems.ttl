@@ -3,5 +3,9 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix ctl: <https://github.com/tianjianjiang/dogear-lex-mcp/dl-control#> .
 
+dg:RejectedPageSizeReply a owl:Class .
+dg:ReturnedItems a owl:Class .
+dg:carries a owl:ObjectProperty .
+
 ctl:x a dg:RejectedPageSizeReply ; dg:carries ctl:y .
 ctl:y a dg:ReturnedItems .

@@ -3,5 +3,9 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix ctl: <https://github.com/tianjianjiang/dogear-lex-mcp/dl-control#> .
 
+dg:CarriedLawText a owl:Class .
+dg:MissingContentsReply a owl:Class .
+dg:carries a owl:ObjectProperty .
+
 ctl:x a dg:MissingContentsReply ; dg:carries ctl:y .
 ctl:y a dg:CarriedLawText .

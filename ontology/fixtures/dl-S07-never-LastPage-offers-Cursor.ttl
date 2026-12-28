@@ -3,5 +3,9 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix ctl: <https://github.com/tianjianjiang/dogear-lex-mcp/dl-control#> .
 
+dg:Cursor a owl:Class .
+dg:LastPage a owl:Class .
+dg:offers a owl:ObjectProperty .
+
 ctl:x a dg:LastPage ; dg:offers ctl:y .
 ctl:y a dg:Cursor .
