@@ -3,3 +3,4 @@ X01	docs/intent.md#L5	subclass-of	dg:A	dg:B
 X04	docs/intent.md#fenced-v0.1.0-sha256-ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff	subclass-of	dg:A	dg:B
 X05	docs/spec.md#L5	subclass-of	dg:A	dg:B
 X06	docs/spec.md#second-v0.1.0-sha256-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb	subclass-of	dg:A	dg:B
+X07	docs/intent.md#first-v0.1.0-sha256-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa	subclass-of	dg:A	dg:B

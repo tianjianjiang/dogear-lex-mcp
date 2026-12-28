@@ -1,3 +1,6 @@
 no success criteria found under '## Success criteria' in docs/intent.md
 no table locators found
 no IndicativeStatement locators found
+no UnmodelledStatement locators found
+section of docs/intent.md with no rule and not listed as an UnmodelledStatement: out-of-scope-v0.1.0-sha256-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+section of docs/intent.md with no rule and not listed as an UnmodelledStatement: success-criteria-v0.1.0-sha256-1111111111111111111111111111111111111111111111111111111111111111

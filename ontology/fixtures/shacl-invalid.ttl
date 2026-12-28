@@ -34,3 +34,30 @@ ctl:useCaseWrongDocument a dg:UseCase ;
 
 ctl:useCaseWrongDatatype a dg:UseCase ;
     dg:locator "docs/intent.md#one-v0.1.0-sha256-0000000000000000000000000000000000000000000000000000000000000000"^^xsd:anyURI .
+
+ctl:unmodelledNoLocator a dg:UnmodelledStatement ;
+    dg:reason "control" ;
+    dg:coveredBy "control" .
+
+ctl:unmodelledTwoLocators a dg:UnmodelledStatement ;
+    dg:locator "docs/intent.md#one-v0.1.0-sha256-0000000000000000000000000000000000000000000000000000000000000000" , "docs/intent.md#two-v0.1.0-sha256-0000000000000000000000000000000000000000000000000000000000000000" ;
+    dg:reason "control" ;
+    dg:coveredBy "control" .
+
+ctl:unmodelledWrongDocument a dg:UnmodelledStatement ;
+    dg:locator "docs/spec.md#one-v0.1.0-sha256-0000000000000000000000000000000000000000000000000000000000000000" ;
+    dg:reason "control" ;
+    dg:coveredBy "control" .
+
+ctl:unmodelledWrongDatatype a dg:UnmodelledStatement ;
+    dg:locator "docs/intent.md#one-v0.1.0-sha256-0000000000000000000000000000000000000000000000000000000000000000"^^xsd:anyURI ;
+    dg:reason "control" ;
+    dg:coveredBy "control" .
+
+ctl:unmodelledNoReason a dg:UnmodelledStatement ;
+    dg:locator "docs/intent.md#one-v0.1.0-sha256-0000000000000000000000000000000000000000000000000000000000000000" ;
+    dg:coveredBy "control" .
+
+ctl:unmodelledNoCheck a dg:UnmodelledStatement ;
+    dg:locator "docs/intent.md#one-v0.1.0-sha256-0000000000000000000000000000000000000000000000000000000000000000" ;
+    dg:reason "control" .

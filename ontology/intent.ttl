@@ -67,8 +67,17 @@ dg:states a owl:ObjectProperty ;
 dg:offers a owl:ObjectProperty ;
     rdfs:label "offers" .
 
+dg:UnmodelledStatement a owl:Class ;
+    rdfs:label "statement of docs/intent.md, or the part of one, that cannot be written as a rule" .
+
 dg:locator a owl:DatatypeProperty ;
     rdfs:label "locator" .
+
+dg:reason a owl:DatatypeProperty ;
+    rdfs:label "why it cannot be written as a rule" .
+
+dg:coveredBy a owl:DatatypeProperty ;
+    rdfs:label "the check that covers it instead" .
 
 dg:criterion01 a dg:SuccessCriterion ;
     dg:locator "docs/intent.md#comparison-set-fixed-first-v0.1.0-sha256-a2acb5b7af8a0070296bf2aaac8e1aa6dade0fcce7acce5fca6be1bc2f6157c0" .
@@ -120,3 +129,48 @@ dg:useCase04 a dg:UseCase ;
 
 dg:useCase05 a dg:UseCase ;
     dg:locator "docs/intent.md#read-one-part-or-the-whole-law-v0.1.0-sha256-71a0d04bc25e89ab9fb9839bd4c70b70e33a982402c3c850bda2adca196829d6" .
+
+dg:unmodelled01 a dg:UnmodelledStatement ;
+    dg:locator "docs/intent.md#comparison-set-fixed-first-v0.1.0-sha256-a2acb5b7af8a0070296bf2aaac8e1aa6dade0fcce7acce5fca6be1bc2f6157c0" ;
+    dg:reason "Whether the set holds the right servers, laws and questions, and was chosen before testing, is found by reading the set and its history" ;
+    dg:coveredBy "review of every change to the comparison set of docs/spec.md, and comparison/check_parts.py, plan task 1" .
+
+dg:unmodelled02 a dg:UnmodelledStatement ;
+    dg:locator "docs/intent.md#small-footprint-before-reading-v0.1.0-sha256-4c1031d67013fc1234076df0ab5f37c3797763b20ef0a5d533ac20a529af380e" ;
+    dg:reason "Whether the server takes up less of the assistant's working memory than every server in the comparison set is found by counting" ;
+    dg:coveredBy "test of docs/spec.md §small-footprint, plan task 3" .
+
+dg:unmodelled03 a dg:UnmodelledStatement ;
+    dg:locator "docs/intent.md#contents-first-then-one-part-v1.0.0-sha256-0c46c03f57f91a3e30487bdbdfa7e3a6b525e521297a585acc2d61308739de40" ;
+    dg:reason "Whether a reply holds only the table of contents, or only the part asked for, is found by reading the reply" ;
+    dg:coveredBy "tests of docs/spec.md §one-part-alone and §table-of-contents-alone, plan tasks 4 and 5" .
+
+dg:unmodelled04 a dg:UnmodelledStatement ;
+    dg:locator "docs/intent.md#less-text-to-reach-the-answer-v0.1.0-sha256-1a3ae3a29229ce6b14f3095b9709f888f6d766ff71d9ffc62ee711336646a0ac" ;
+    dg:reason "Whether reaching the answer to a question costs less text than with every server in the comparison set is found by counting" ;
+    dg:coveredBy "test of docs/spec.md §less-text-to-answer, plan task 9" .
+
+dg:unmodelled05 a dg:UnmodelledStatement ;
+    dg:locator "docs/intent.md#every-item-once-in-order-v1.0.0-sha256-01d3da6e398662179aa95f86b04c2b520775d88761ec8deef019a6b8a490e391" ;
+    dg:reason "Whether every item is returned, and split only when it is longer than a page, is found by reading to the end. The order of the items, and whether one repeats, are decided by the data service" ;
+    dg:coveredBy "tests of docs/spec.md §marked-parts-of-a-long-item, §pages-within-page-size, §page-size-below-minimum, §default-page-size and §continue-where-the-last-page-ended, plan tasks 4 to 6" .
+
+dg:unmodelled06 a dg:UnmodelledStatement ;
+    dg:locator "docs/intent.md#whole-law-with-nothing-left-out-v1.0.0-sha256-c0c7bb6c253012e8366b0dfcfd960b2c44aa5e26c46be177de44e95355c5407e" ;
+    dg:reason "Whether nothing is left out is found by comparing the pages with the text the data service gives" ;
+    dg:coveredBy "test of docs/spec.md §whole-law-nothing-left-out, plan task 4" .
+
+dg:unmodelled07 a dg:UnmodelledStatement ;
+    dg:locator "docs/intent.md#continue-in-a-later-conversation-v1.0.0-sha256-86edffe38ad374b50b61a1e34b9cd6def852bba1896251206c4b606d173ea718" ;
+    dg:reason "Whether a reading continues where its last page ended is found by restarting the server and opening the cursor" ;
+    dg:coveredBy "test of docs/spec.md §continue-in-a-later-conversation, plan task 4" .
+
+dg:unmodelled08 a dg:UnmodelledStatement ;
+    dg:locator "docs/intent.md#one-way-to-continue-v0.1.1-sha256-35927ce16a24f347fea10b7b137ae360a4139777ad8bba32f1e6c6369985550f" ;
+    dg:reason "Whether every kind of reply continues in the same way is found by comparing the tool descriptions and passing a cursor of each kind with no other input" ;
+    dg:coveredBy "test of docs/spec.md §one-way-to-continue, plan task 6" .
+
+dg:unmodelled09 a dg:UnmodelledStatement ;
+    dg:locator "docs/intent.md#works-behind-gateways-v1.0.0-sha256-592b879d15a687d658aafe9e7559e0ba061f2ad2106db8dcd4553143c0490217" ;
+    dg:reason "Whether the server treats a gateway like any other client is found by testing it with real clients. How a gateway works is outside the server's control" ;
+    dg:coveredBy "test of docs/spec.md §protocol-revisions, plan task 2" .
