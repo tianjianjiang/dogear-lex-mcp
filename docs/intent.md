@@ -235,12 +235,12 @@ Every kind of reply that returns items
 the same way: an assistant that has continued one kind can continue any
 other kind without instructions specific to that kind.
 
-<a name="works-behind-gateways-v0.1.0-sha256-628b27355f25c95a74eac613c5f270199e7eb355ca7f825e5e43ff3cbdc90dd6"></a>
+<a name="works-behind-gateways-v1.0.0-sha256-592b879d15a687d658aafe9e7559e0ba061f2ad2106db8dcd4553143c0490217"></a>
 ### Works behind gateways
 
-The server works unchanged behind at least two gateways, named and
-kept with the project before testing begins, and, reached through each
-of them, behaves exactly as it does over a direct connection.
+The server follows the Model Context Protocol and serves a gateway like
+any other client, without special handling. How a gateway works is
+outside the server's control.
 
 ## Constraints
 

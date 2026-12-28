@@ -853,10 +853,10 @@ tool description.
 - Then the page size and cursor inputs, the cursor field and
   their descriptions are identical across those tools
 
-<a name="works-behind-gateways-v1.0.0-sha256-80608cc9a26a881b2d5907d254b0c449019a99167c9db1cf4867c0d3a1271ad9"></a>
+<a name="works-behind-gateways-v1.0.1-sha256-618b83fac27128a8a084d5ac1d71b74c6192ed481a04910349b32f755b1e7b5a"></a>
 ### §works-behind-gateways
 
-Serves `docs/intent.md#works-behind-gateways-v0.1.0-sha256-628b27355f25c95a74eac613c5f270199e7eb355ca7f825e5e43ff3cbdc90dd6`.
+Serves `docs/intent.md#works-behind-gateways-v1.0.0-sha256-592b879d15a687d658aafe9e7559e0ba061f2ad2106db8dcd4553143c0490217`.
 
 **EARS**: When the same build and configuration of the server is reached
 through IBM ContextForge or agentgateway, each at a release
@@ -875,10 +875,10 @@ below says.
   its own side, and leaving out `io.modelcontextprotocol/serverInfo` in
   the result's `_meta`, where a gateway may name itself
 
-<a name="protocol-revisions-v0.1.0-sha256-ac3bab7d422fdf3d57fc852a0a43553a81665de3de6bc0191e86ff13e961466e"></a>
+<a name="protocol-revisions-v0.1.1-sha256-bec25b2bf46f15f66dd15cf77b1c83165a184b2d664fbc769e79aba2ccc555f5"></a>
 ### §protocol-revisions
 
-Serves `docs/intent.md#works-behind-gateways-v0.1.0-sha256-628b27355f25c95a74eac613c5f270199e7eb355ca7f825e5e43ff3cbdc90dd6`.
+Serves `docs/intent.md#works-behind-gateways-v1.0.0-sha256-592b879d15a687d658aafe9e7559e0ba061f2ad2106db8dcd4553143c0490217`.
 
 **EARS**: The server shall serve MCP revision 2026-07-28, which has no
 protocol-level sessions and no `initialize` handshake, and MCP revision
@@ -1032,7 +1032,7 @@ follows:
   its configuration page, and agentgateway documents that it supports that
   revision by default beside older ones. Kong's AI MCP Proxy lists 2025-06-18 and
   2025-11-25 for upstream servers, and Azure API Management requires
-  2025-06-18 or later. This is why `docs/spec.md#protocol-revisions-v0.1.0-sha256-ac3bab7d422fdf3d57fc852a0a43553a81665de3de6bc0191e86ff13e961466e` keeps 2025-11-25.
+  2025-06-18 or later. This is why `docs/spec.md#protocol-revisions-v0.1.1-sha256-bec25b2bf46f15f66dd15cf77b1c83165a184b2d664fbc769e79aba2ccc555f5` keeps 2025-11-25.
 - Whether a personal server over a public government API counts as an
   API it may "legitimately proxy" under the connector directory's review
   criteria is not settled by the sources.

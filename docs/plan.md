@@ -229,9 +229,9 @@ The checks that exist must pass, and no task waits for new ones.
 - §one-way-to-continue:
   `docs/spec.md#one-way-to-continue-v0.1.0-sha256-397681972826e0f90d5fe20ada5a997878dce895873e9a3e9d6413d324256797`
 - §works-behind-gateways:
-  `docs/spec.md#works-behind-gateways-v1.0.0-sha256-80608cc9a26a881b2d5907d254b0c449019a99167c9db1cf4867c0d3a1271ad9`
+  `docs/spec.md#works-behind-gateways-v1.0.1-sha256-618b83fac27128a8a084d5ac1d71b74c6192ed481a04910349b32f755b1e7b5a`
 - §protocol-revisions:
-  `docs/spec.md#protocol-revisions-v0.1.0-sha256-ac3bab7d422fdf3d57fc852a0a43553a81665de3de6bc0191e86ff13e961466e`
+  `docs/spec.md#protocol-revisions-v0.1.1-sha256-bec25b2bf46f15f66dd15cf77b1c83165a184b2d664fbc769e79aba2ccc555f5`
 - §no-legal-advice:
   `docs/spec.md#no-legal-advice-v0.1.0-sha256-0ab3258400d8096b617e64d54d41bcb8963dce34289b35df58ce4ff6a8d814b6`
 - §source-attribution:
