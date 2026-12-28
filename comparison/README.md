@@ -1,6 +1,7 @@
 # Comparison records
 
-Records that `docs/spec.md` asks to be kept before testing begins.
+Records that `docs/spec.md` and `docs/plan.md` ask to be kept before
+testing begins.
 
 ## Listed parts
 
