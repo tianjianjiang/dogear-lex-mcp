@@ -3,4 +3,8 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix ctl: <https://github.com/tianjianjiang/dogear-lex-mcp/dl-control#> .
 
+dg:Cursor a owl:Class .
+dg:ItemsRemainingPage a owl:Class .
+dg:offers a owl:ObjectProperty .
+
 ctl:x a dg:ItemsRemainingPage , [ a owl:Restriction ; owl:onProperty dg:offers ; owl:maxQualifiedCardinality "0"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> ; owl:onClass dg:Cursor ] .

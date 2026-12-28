@@ -3,5 +3,9 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix ctl: <https://github.com/tianjianjiang/dogear-lex-mcp/dl-control#> .
 
+dg:DogearServer a owl:Class .
+dg:LegalAdvice a owl:Class .
+dg:produces a owl:ObjectProperty .
+
 ctl:x a dg:DogearServer ; dg:produces ctl:y .
 ctl:y a dg:LegalAdvice .

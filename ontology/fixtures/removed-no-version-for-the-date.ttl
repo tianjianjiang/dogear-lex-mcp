@@ -3,6 +3,10 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix ctl: <https://github.com/tianjianjiang/dogear-lex-mcp/removed-requirement-control#> .
 
+dg:CarriedLawText a owl:Class .
+dg:ReturnedVersionReply a owl:Class .
+dg:carries a owl:ObjectProperty .
+
 ctl:NoVersionForTheDateReply a owl:Class ;
     rdfs:label "reply to a reading for a date, the day of reading when neither a date nor a version is named, on or before which no version has a confirmed enforcement date" ;
     rdfs:isDefinedBy <https://github.com/tianjianjiang/dogear-lex-mcp/blob/09c9f9ee7056af5d9eb37c96217512e179b47cd1/docs/spec.md#no-version-for-the-date> ;

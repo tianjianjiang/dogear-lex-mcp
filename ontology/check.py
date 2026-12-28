@@ -9,6 +9,7 @@ import rdflib
 HERE = Path(__file__).resolve().parent
 REPOSITORY = HERE.parent
 DG = rdflib.Namespace("https://github.com/tianjianjiang/dogear-lex-mcp/ontology#")
+OBO = rdflib.Namespace("http://purl.obolibrary.org/obo/")
 CTL = "https://github.com/tianjianjiang/dogear-lex-mcp/shacl-control#"
 SH = rdflib.Namespace("http://www.w3.org/ns/shacl#")
 INTENT = "docs/intent.md"
@@ -40,6 +41,19 @@ def merged_graph(paths):
     for path in paths:
         graph.parse(HERE / path, format="turtle")
     return graph
+
+
+def undeclared_terms(path):
+    graph = merged_graph([path])
+    used = {term for triple in graph for term in triple
+            if isinstance(term, rdflib.URIRef) and (term in DG or term in OBO)}
+    return sorted(used - set(graph.subjects(rdflib.RDF.type)))
+
+
+def run_declarations(paths):
+    undeclared = [f"{path}: {term}" for path in paths for term in undeclared_terms(path)]
+    print(f"Declarations: {len(paths)} files; undeclared terms: {undeclared}")
+    return 1 if undeclared else 0
 
 
 @contextlib.contextmanager
@@ -239,6 +253,6 @@ def run_locators_negative(paths):
 
 
 if __name__ == "__main__":
-    runners = {"hermit": run_hermit, "shacl": run_shacl, "shacl-negative": run_shacl_negative,
-               "locators": run_locators, "locators-negative": run_locators_negative}
+    runners = {"declarations": run_declarations, "hermit": run_hermit, "shacl": run_shacl,
+               "shacl-negative": run_shacl_negative, "locators": run_locators, "locators-negative": run_locators_negative}
     sys.exit(runners[sys.argv[1]](sys.argv[2:]))

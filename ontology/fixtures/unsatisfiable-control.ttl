@@ -3,5 +3,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix ctl: <https://github.com/tianjianjiang/dogear-lex-mcp/unsatisfiable-control#> .
 
+dg:DogearServer a owl:Class .
+
 ctl:Empty a owl:Class ;
     rdfs:subClassOf dg:DogearServer , [ a owl:Class ; owl:complementOf dg:DogearServer ] .

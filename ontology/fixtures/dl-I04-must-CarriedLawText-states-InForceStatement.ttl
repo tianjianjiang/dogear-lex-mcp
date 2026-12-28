@@ -3,4 +3,8 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix ctl: <https://github.com/tianjianjiang/dogear-lex-mcp/dl-control#> .
 
+dg:CarriedLawText a owl:Class .
+dg:InForceStatement a owl:Class .
+dg:states a owl:ObjectProperty .
+
 ctl:x a dg:CarriedLawText , [ a owl:Restriction ; owl:onProperty dg:states ; owl:maxQualifiedCardinality "0"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> ; owl:onClass dg:InForceStatement ] .
