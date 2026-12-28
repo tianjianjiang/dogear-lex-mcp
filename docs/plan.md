@@ -97,9 +97,8 @@ change no requirement.
 
 ## Files that change
 
-All are new. `docs/spec.md` changes only in task 1, which corrects a
-listed part or fixes the gateways and how results through them are
-compared, and this plan where the work departs from it.
+All are new. A requirement in `docs/spec.md` changes in a pull request of
+its own, and this plan changes where the work departs from it.
 
 - `pyproject.toml`, `uv.lock`: package, pinned dependencies, the command
   `dogear-lex-mcp`
@@ -113,7 +112,7 @@ compared, and this plan where the work departs from it.
 - `tests/`: one test file per module, with recorded data-service replies
   under `tests/replies/`
 - `comparison/`: the scripts, call sequences, gateway releases, dates and
-  results that the requirements ask to be recorded
+  results that the requirements and the tasks below ask to be recorded
 - `README.md`, `.github/workflows/`, `docs/site/`: use of the server and
   its default request rate, continuous checks, documentation site and
   demonstration
@@ -170,10 +169,13 @@ scenario can run, and earlier tasks may already build part of it.
   is misused in the same way, meaning the same input with the same error,
   in two or more questions. Otherwise the single tool goes back to the
   project owner. Needs tasks 1, 3 and 6.
-- [ ] **Task 8: gateways.** A recorded call sequence that covers every
-  row of the table of inputs and passes a page size is run directly and
-  through both gateways.
-  Done when: §works-behind-gateways passes. Needs tasks 1 and 6.
+- [ ] **Task 8: trial behind gateways.** A recorded call sequence that
+  covers every row of the table of inputs and passes a page size is run
+  directly, through IBM ContextForge and through agentgateway, at the
+  releases listed in `comparison/README.md`. How a gateway works is outside
+  the server's control.
+  Done when: the reply or error of every call in all three runs is
+  recorded in `comparison/`. Needs tasks 1 and 6.
 - [ ] **Task 9: cost of the questions.** The cheapest call sequence of
   each server is recorded for each question and compared.
   Done when: §less-text-to-answer passes. Otherwise the project owner
@@ -228,8 +230,6 @@ The checks that exist must pass, and no task waits for new ones.
   `docs/spec.md#default-version-v0.1.0-sha256-00aa92bf4885478ae00cca15dc99e60b5f661a872158eb52d9cea52be11bb770`
 - §one-way-to-continue:
   `docs/spec.md#one-way-to-continue-v0.1.0-sha256-397681972826e0f90d5fe20ada5a997878dce895873e9a3e9d6413d324256797`
-- §works-behind-gateways:
-  `docs/spec.md#works-behind-gateways-v1.0.1-sha256-618b83fac27128a8a084d5ac1d71b74c6192ed481a04910349b32f755b1e7b5a`
 - §protocol-revisions:
   `docs/spec.md#protocol-revisions-v0.1.1-sha256-bec25b2bf46f15f66dd15cf77b1c83165a184b2d664fbc769e79aba2ccc555f5`
 - §no-legal-advice:
