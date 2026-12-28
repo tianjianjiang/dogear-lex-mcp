@@ -105,10 +105,6 @@ the captures of those script files.
     and configuration page
     https://raw.githubusercontent.com/IBM/mcp-context-forge/7e8c1a31afd32dc372573d57e5477f9742c8361d/docs/docs/manage/configuration.md
     (retrieved 2026-12-17, sha256 `d880f5fecc54b532e8b04b2911278770acbb0f44dd8cd1b8ab011661a2399121`).
-  - IBM ContextForge v1.1.4 test that it puts its own name in
-    `io.modelcontextprotocol/serverInfo`
-    https://raw.githubusercontent.com/IBM/mcp-context-forge/336b7f350acc61550cbad85779355df455d55fa8/tests/live_gateway/mcp/test_server_info_stamp.py
-    (retrieved 2026-12-24, sha256 `bb503c88a95cae0fb31e5e5bd183c8db6ca333e7bbf7a29aa34ce408cba9d8a3`).
   - agentgateway page on MCP revisions
     https://raw.githubusercontent.com/agentgateway/website/dcb2fb840fb37a2e554bdd1cdacdf164a30d12ed/assets/agw-docs/pages/agentgateway/mcp/spec-compatibility.md
     (retrieved 2026-12-24, sha256 `0c669ce80af161676a6560ae970946dcb7dffe60fa3f7b5bb2321785382e906b`).
@@ -852,28 +848,6 @@ tool description.
   that return items are compared
 - Then the page size and cursor inputs, the cursor field and
   their descriptions are identical across those tools
-
-<a name="works-behind-gateways-v1.0.1-sha256-618b83fac27128a8a084d5ac1d71b74c6192ed481a04910349b32f755b1e7b5a"></a>
-### §works-behind-gateways
-
-Serves `docs/intent.md#works-behind-gateways-v1.0.0-sha256-592b879d15a687d658aafe9e7559e0ba061f2ad2106db8dcd4553143c0490217`.
-
-**EARS**: When the same build and configuration of the server is reached
-through IBM ContextForge or agentgateway, each at a release
-recorded in this repository before testing begins, the server shall
-return, for every call of the recorded call sequence, as defined in
-`docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960`,
-the same result as over a direct connection, compared as the scenario
-below says.
-
-**GWT**:
-- Given one build and configuration of the server, and the recorded
-  call sequence
-- When the sequence is run directly and through each of the two gateways
-- Then every result through a gateway equals the direct result, tool
-  names compared after any renaming the gateway documents and applies on
-  its own side, and leaving out `io.modelcontextprotocol/serverInfo` in
-  the result's `_meta`, where a gateway may name itself
 
 <a name="protocol-revisions-v0.1.1-sha256-bec25b2bf46f15f66dd15cf77b1c83165a184b2d664fbc769e79aba2ccc555f5"></a>
 ### §protocol-revisions
