@@ -229,7 +229,7 @@ The checks that exist must pass, and no task waits for new ones.
 - §default-version:
   `docs/spec.md#default-version-v0.1.0-sha256-00aa92bf4885478ae00cca15dc99e60b5f661a872158eb52d9cea52be11bb770`
 - §one-way-to-continue:
-  `docs/spec.md#one-way-to-continue-v0.1.0-sha256-397681972826e0f90d5fe20ada5a997878dce895873e9a3e9d6413d324256797`
+  `docs/spec.md#one-way-to-continue-v0.2.0-sha256-acc11a650da4a64b2cfdd68b789053e379daacadff2eb8030625ff3dc3d1d6a2`
 - §protocol-revisions:
   `docs/spec.md#protocol-revisions-v0.1.1-sha256-bec25b2bf46f15f66dd15cf77b1c83165a184b2d664fbc769e79aba2ccc555f5`
 - §no-legal-advice:

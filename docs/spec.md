@@ -829,7 +829,7 @@ force statement, as defined in
 - Then each reply carries the version the data service returns for the
   same request, with the force statement the data service gives for it
 
-<a name="one-way-to-continue-v0.1.0-sha256-397681972826e0f90d5fe20ada5a997878dce895873e9a3e9d6413d324256797"></a>
+<a name="one-way-to-continue-v0.2.0-sha256-acc11a650da4a64b2cfdd68b789053e379daacadff2eb8030625ff3dc3d1d6a2"></a>
 ### §one-way-to-continue
 
 Serves `docs/intent.md#one-way-to-continue-v0.1.1-sha256-35927ce16a24f347fea10b7b137ae360a4139777ad8bba32f1e6c6369985550f`.
@@ -840,7 +840,8 @@ the same cursor input under the same names, as defined in
 `docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960`,
 return the cursor
 under the same field name, and describe them in the same words in every
-tool description.
+tool description. A cursor shall be the only input any of these tools
+needs to continue.
 
 **GWT**:
 - Given the tool list of the server
@@ -848,6 +849,9 @@ tool description.
   that return items are compared
 - Then the page size and cursor inputs, the cursor field and
   their descriptions are identical across those tools
+- Given a cursor returned by each kind of reply that returns items
+- When it is passed with no other input
+- Then the next page is returned
 
 <a name="protocol-revisions-v0.1.1-sha256-bec25b2bf46f15f66dd15cf77b1c83165a184b2d664fbc769e79aba2ccc555f5"></a>
 ### §protocol-revisions
