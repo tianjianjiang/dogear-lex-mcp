@@ -71,7 +71,7 @@ def controls():
             path = FIXTURES / f"dl-{source}-{name}.ttl"
             if path.name in found:
                 sys.exit(f"{TABLE.name}:{number}: duplicate control {path.name}")
-            found[path.name] = (path, PREFIXES + declarations(subjects.split(), obj) + body, source, locator)
+            found[path.name] = (path, PREFIXES + declarations(subjects.split(), obj) + body, source, locator, kind)
     return found
 
 
@@ -104,8 +104,8 @@ def check():
 
 
 def listing():
-    for path, _, source, locator in controls().values():
-        print(f"fixtures/{path.name}\t{INCONSISTENT}\t{source}\t{locator}")
+    for path, _, source, locator, kind in controls().values():
+        print(f"fixtures/{path.name}\t{INCONSISTENT}\t{source}\t{locator}\t{kind}")
     return 0
 
 

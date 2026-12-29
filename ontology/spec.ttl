@@ -2,21 +2,39 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
+dg:DogearServer a owl:Class .
+dg:LegalAdvice a owl:Class .
 dg:Reply a owl:Class .
+dg:CutOffReply a owl:Class .
 dg:CarriedLawText a owl:Class .
+dg:VersionStatement a owl:Class .
+dg:InForceStatement a owl:Class .
+dg:Continuation a owl:Class .
+dg:produces a owl:ObjectProperty .
+dg:states a owl:ObjectProperty .
 dg:offers a owl:ObjectProperty .
 
 dg:ReturnedItems a owl:Class ;
     rdfs:label "items, or parts of items, returned in one reply" .
 
-dg:CarriedLawText rdfs:subClassOf dg:ReturnedItems .
+dg:CarriedLawText rdfs:subClassOf dg:ReturnedItems ,
+        [ a owl:Restriction ; owl:onProperty dg:states ; owl:someValuesFrom dg:VersionStatement ] ,
+        [ a owl:Restriction ; owl:onProperty dg:states ; owl:someValuesFrom dg:InForceStatement ] .
+
+dg:DogearServer rdfs:subClassOf [ a owl:Class ;
+        owl:complementOf [ a owl:Restriction ;
+            owl:onProperty dg:produces ;
+            owl:someValuesFrom dg:LegalAdvice ] ] .
+
+dg:CutOffReply rdfs:subClassOf dg:ItemsRemainingPage .
 
 dg:ProvisionText a owl:Class ;
     rdfs:label "carried text of one law that includes text of an article, a preamble, a supplementary provision or an appendix" ;
     rdfs:subClassOf dg:CarriedLawText .
 
 dg:Cursor a owl:Class ;
-    rdfs:label "cursor" .
+    rdfs:label "cursor" ;
+    rdfs:subClassOf dg:Continuation .
 
 dg:ReturnedVersionReply a owl:Class ;
     rdfs:label "reply to a reading of the text of a law, with an accepted page size, for which the data service returns a version with text at the position read" ;

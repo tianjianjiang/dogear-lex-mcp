@@ -88,14 +88,15 @@ expect "Locator check reports the empty inputs planted in fixtures/locator-contr
 expect "Locator check reports the use case kind missing beside an indicative statement in fixtures/locator-control-indicative-only" 0 "every expected problem reported" "${py_cmd[@]}" locators-negative fixtures/locator-control-indicative-only
 expect "Locator check reports the indicative statement kind missing beside a use case in fixtures/locator-control-usecase-only" 0 "every expected problem reported" "${py_cmd[@]}" locators-negative fixtures/locator-control-usecase-only
 
-echo "== Open world: HermiT OWL 2 DL consistency with no unsatisfiable class, and one negative control per subject of each row of decision-axioms.tsv, run with the graph of its own document"
+echo "== Open world: HermiT OWL 2 DL consistency with no unsatisfiable class, and one negative control per subject of each row of decision-axioms.tsv, run with the graph of its own document. Each never-relates and must-relate rule of the intent must also follow from the spec graph alone"
 expect "Every file the reasoner reads declares the terms it uses, because the reasoner ignores some statements with an undeclared term and does not say so" 0 "undeclared terms: \[\]" "${py_cmd[@]}" declarations "${graph[@]}" fixtures/dl-*.ttl fixtures/removed-*.ttl fixtures/unsatisfiable-control.ttl
 expect "The declaration check reports the undeclared class and property planted in fixtures/undeclared-control.ttl" 1 "ontology#Cursor'.*ontology#offers'\]" "${py_cmd[@]}" declarations fixtures/undeclared-control.ttl
 expect "HermiT on the intent and spec graphs: consistent, no unsatisfiable class" 0 "HermiT: consistent; unsatisfiable classes: \[\]" "${py_cmd[@]}" hermit "${graph[@]}"
 expect "HermiT reports the unsatisfiable class planted in fixtures/unsatisfiable-control.ttl" 1 "unsatisfiable-control#Empty'" "${py_cmd[@]}" hermit "${graph[@]}" fixtures/unsatisfiable-control.ttl
 expect "DL controls are exactly the ones generated from decision-axioms.tsv" 0 "0 problems" python3 -I make_dl_fixtures.py check
 dl_controls=0
-while IFS=$'\t' read -r fixture outcome source locator; do
+refinements=0
+while IFS=$'\t' read -r fixture outcome source locator kind; do
   dl_controls=$((dl_controls + 1))
   case "$source" in
     I*) own_graph=intent.ttl ;;
@@ -103,9 +104,19 @@ while IFS=$'\t' read -r fixture outcome source locator; do
   esac
   expect "HermiT control $source $(basename "$fixture" .ttl) alone: consistent, so the inconsistency below does not come from the control alone" 0 "HermiT: consistent; unsatisfiable classes: \[\]" "${py_cmd[@]}" hermit "$fixture"
   expect "HermiT control $source ($locator) $(basename "$fixture" .ttl) with $own_graph alone: $outcome" 2 "HermiT: INCONSISTENT" "${py_cmd[@]}" hermit "$own_graph" "$fixture"
+  case "$own_graph $kind" in
+    "intent.ttl never-relates" | "intent.ttl must-relate")
+      refinements=$((refinements + 1))
+      expect "The spec graph alone also rules out what $source ($locator) rules out, so spec.ttl is no weaker than intent.ttl on this rule" 2 "HermiT: INCONSISTENT" "${py_cmd[@]}" hermit spec.ttl "$fixture"
+      ;;
+  esac
 done < <(python3 -I make_dl_fixtures.py list)
 if [ "$dl_controls" -eq 0 ]; then
   echo "UNEXPECTED: no DL controls listed"
+  failures=$((failures + 1))
+fi
+if [ "$refinements" -eq 0 ]; then
+  echo "UNEXPECTED: no intent rule checked against the spec graph alone"
   failures=$((failures + 1))
 fi
 
@@ -121,5 +132,5 @@ tail -n +2 out-of-graph-checks.tsv | while IFS=$'\t' read -r source locator chec
   echo "  NOT RUN $source ($locator): $check -- $where"
 done
 
-echo "checks: $checks (DL controls: $dl_controls); unexpected outcomes: $failures"
+echo "checks: $checks (DL controls: $dl_controls, intent rules checked against the spec alone: $refinements); unexpected outcomes: $failures"
 [ "$failures" -eq 0 ]
