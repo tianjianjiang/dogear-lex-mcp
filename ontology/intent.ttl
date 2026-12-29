@@ -68,16 +68,16 @@ dg:offers a owl:ObjectProperty ;
     rdfs:label "offers" .
 
 dg:UnmodelledStatement a owl:Class ;
-    rdfs:label "statement of docs/intent.md, or the part of one, that cannot be written as a rule" .
+    rdfs:label "statement of docs/intent.md, or the part of one, that a rule alone cannot show to be met" .
 
 dg:locator a owl:DatatypeProperty ;
     rdfs:label "locator" .
 
 dg:reason a owl:DatatypeProperty ;
-    rdfs:label "why it cannot be written as a rule" .
+    rdfs:label "why a rule alone cannot show it to be met" .
 
 dg:coveredBy a owl:DatatypeProperty ;
-    rdfs:label "the check that covers it instead" .
+    rdfs:label "the check that covers it" .
 
 dg:criterion01 a dg:SuccessCriterion ;
     dg:locator "docs/intent.md#comparison-set-fixed-first-v0.1.0-sha256-a2acb5b7af8a0070296bf2aaac8e1aa6dade0fcce7acce5fca6be1bc2f6157c0" .
