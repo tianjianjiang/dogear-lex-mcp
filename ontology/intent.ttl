@@ -67,6 +67,45 @@ dg:states a owl:ObjectProperty ;
 dg:offers a owl:ObjectProperty ;
     rdfs:label "offers" .
 
+dg:ComparisonSet a owl:Class ;
+    rdfs:label "the chosen set of servers, laws and questions that testing uses" ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty dg:isChosenBefore ; owl:someValuesFrom dg:TestingStart ] .
+
+dg:TestingStart a owl:Class ;
+    rdfs:label "the moment testing begins" .
+
+dg:ReviewedServer a owl:Class ;
+    rdfs:label "any one of the ten servers from the December 2026 review" ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty dg:isIncludedIn ; owl:someValuesFrom dg:ComparisonSet ] ,
+        [ a owl:Restriction ; owl:onProperty dg:takesMoreMemoryBeforeReadingThan ; owl:someValuesFrom dg:DogearServer ] .
+
+dg:ComparisonQuestion a owl:Class ;
+    rdfs:label "any one question in the comparison set" ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty dg:isRecordedWith ; owl:someValuesFrom dg:AnsweringPart ] .
+
+dg:AnsweringPart a owl:Class ;
+    rdfs:label "a part of a law that states what a comparison question asks about" .
+
+dg:QuestionServerPair a owl:Class ;
+    rdfs:label "any one question in the comparison set paired with any one of the ten reviewed servers, every such combination being one pair" ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty dg:isAnsweredWithLessTextBy ; owl:someValuesFrom dg:DogearServer ] .
+
+dg:isChosenBefore a owl:ObjectProperty ;
+    rdfs:label "is fully chosen earlier than" .
+
+dg:isIncludedIn a owl:ObjectProperty ;
+    rdfs:label "is a member of" .
+
+dg:isRecordedWith a owl:ObjectProperty ;
+    rdfs:label "has a record that names, as stating what this same question asks about," .
+
+dg:takesMoreMemoryBeforeReadingThan a owl:ObjectProperty ;
+    rdfs:label "before any law is read, takes up strictly more of the assistant's working memory than" .
+
+dg:isAnsweredWithLessTextBy a owl:ObjectProperty ;
+    rdfs:label "has a question whose recorded part or parts all together cost the assistant strictly more text to reach with the reviewed server of the pair than with" .
+
 dg:UnmodelledStatement a owl:Class ;
     rdfs:label "statement of docs/intent.md, or the part of one, that a rule alone cannot show to be met" .
 

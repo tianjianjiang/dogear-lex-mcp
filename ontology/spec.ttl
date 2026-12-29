@@ -13,6 +13,27 @@ dg:Continuation a owl:Class .
 dg:produces a owl:ObjectProperty .
 dg:states a owl:ObjectProperty .
 dg:offers a owl:ObjectProperty .
+dg:ComparisonSet a owl:Class .
+dg:TestingStart a owl:Class .
+dg:ReviewedServer a owl:Class .
+dg:ComparisonQuestion a owl:Class .
+dg:AnsweringPart a owl:Class .
+dg:QuestionServerPair a owl:Class .
+dg:isChosenBefore a owl:ObjectProperty .
+dg:isIncludedIn a owl:ObjectProperty .
+dg:isRecordedWith a owl:ObjectProperty .
+dg:takesMoreMemoryBeforeReadingThan a owl:ObjectProperty .
+dg:isAnsweredWithLessTextBy a owl:ObjectProperty .
+
+dg:ComparisonSet rdfs:subClassOf [ a owl:Restriction ; owl:onProperty dg:isChosenBefore ; owl:someValuesFrom dg:TestingStart ] .
+
+dg:ReviewedServer rdfs:subClassOf [ a owl:Restriction ; owl:onProperty dg:isIncludedIn ; owl:someValuesFrom dg:ComparisonSet ] .
+
+dg:ComparisonQuestion rdfs:subClassOf [ a owl:Restriction ; owl:onProperty dg:isRecordedWith ; owl:someValuesFrom dg:AnsweringPart ] .
+
+dg:ReviewedServer rdfs:subClassOf [ a owl:Restriction ; owl:onProperty dg:takesMoreMemoryBeforeReadingThan ; owl:someValuesFrom dg:DogearServer ] .
+
+dg:QuestionServerPair rdfs:subClassOf [ a owl:Restriction ; owl:onProperty dg:isAnsweredWithLessTextBy ; owl:someValuesFrom dg:DogearServer ] .
 
 dg:ReturnedItems a owl:Class ;
     rdfs:label "items, or parts of items, returned in one reply" .
