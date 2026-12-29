@@ -15,7 +15,7 @@ SH = rdflib.Namespace("http://www.w3.org/ns/shacl#")
 INTENT = "docs/intent.md"
 SPEC = "docs/spec.md"
 CRITERIA_HEADING = "## Success criteria"
-DECLARED_CLASSES = (DG.IndicativeStatement, DG.UseCase)
+DECLARED_CLASSES = (DG.IndicativeStatement, DG.UseCase, DG.UnmodelledStatement)
 ANCHOR_ID = r"[a-z0-9]+(?:-[a-z0-9]+)*-v[0-9]+\.[0-9]+\.[0-9]+-sha256-[0-9a-f]{64}"
 ANCHOR_LINE = re.compile(rf'^<a name="({ANCHOR_ID})"></a>$')
 REFERENCE = re.compile(rf"^{re.escape(INTENT)}#({ANCHOR_ID})$")
@@ -208,6 +208,10 @@ def locator_problems(document, graph_paths, table_folder):
                  if cls.split("#")[-1] not in declared_names]
     problems += [f"individual with a locator but none of the declared kinds: {individual}"
                  for individual in locators_of_no_kind(graph)]
+    covered = {part for _, parts in table_rows(table_folder / "decision-axioms.tsv") for part in parts}
+    covered |= {locator for name, locator in declared if name == "UnmodelledStatement"}
+    problems += [f"section of {INTENT} with no rule and not listed as an UnmodelledStatement: {anchor}"
+                 for anchor in anchors if f"{INTENT}#{anchor}" not in covered]
     spec_anchors, _ = anchor_sections((REPOSITORY / SPEC).read_text(encoding="utf-8").splitlines())
     table_anchors = {INTENT: anchors, SPEC: spec_anchors}
     checked = 0

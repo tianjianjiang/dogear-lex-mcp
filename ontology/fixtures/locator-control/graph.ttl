@@ -30,3 +30,12 @@ ctl:caseLine a dg:UseCase ;
 
 ctl:caseKindTypo a dg:Usecase ;
     dg:locator "docs/intent.md#typo-case-v0.1.0-sha256-9999999999999999999999999999999999999999999999999999999999999999" .
+
+ctl:unmodelledListed a dg:UnmodelledStatement ;
+    dg:locator "docs/intent.md#something-v0.1.0-sha256-cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc" .
+
+ctl:unmodelledMissing a dg:UnmodelledStatement ;
+    dg:locator "docs/intent.md#gone-statement-v0.1.0-sha256-9999999999999999999999999999999999999999999999999999999999999999" .
+
+ctl:unmodelledLine a dg:UnmodelledStatement ;
+    dg:locator "docs/intent.md#line=5,6" .

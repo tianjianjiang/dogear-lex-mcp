@@ -15,3 +15,6 @@ individual locator 'docs/intent.md#line=4,5' is a malformed anchor reference, ex
 individual without a criterion in docs/intent.md: docs/intent.md#something-v0.1.0-sha256-cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
 out-of-graph-checks.tsv X02: row cites a missing anchor: docs/intent.md#second-v0.1.0-sha256-dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
 individual with a locator but none of the declared kinds: https://github.com/tianjianjiang/dogear-lex-mcp/locator-control#caseKindTypo
+UnmodelledStatement individual cites a missing anchor: docs/intent.md#gone-statement-v0.1.0-sha256-9999999999999999999999999999999999999999999999999999999999999999
+UnmodelledStatement individual locator 'docs/intent.md#line=5,6' is a malformed anchor reference, expected docs/intent.md#«anchor id»
+section of docs/intent.md with no rule and not listed as an UnmodelledStatement: second-v0.1.0-sha256-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
