@@ -18,3 +18,8 @@ S07	docs/spec.md#continue-where-the-last-page-ended-v0.1.0-sha256-aab3ca3eae74f0
 S08	docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960	subclass-of	dg:CarriedLawText	dg:ReturnedItems
 S09	docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960	subclass-of	dg:ProvisionText	dg:CarriedLawText
 S10	docs/spec.md#table-of-contents-alone-v0.1.0-sha256-ee286de23842a42bb810e35ee74a7b84727fb24149f1b73dbc0225bd8b3f71be; docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960; docs/spec.md#page-size-below-minimum-v0.1.0-sha256-fedf51f2d46ea6a10fec9780bfaecdc09c372db04e6fe00b302a9cddc4d53fa0	must-relate	dg:TableOfContentsReply	dg:carries dg:CarriedLawText
+S12	docs/spec.md#no-legal-advice-v0.1.0-sha256-0ab3258400d8096b617e64d54d41bcb8963dce34289b35df58ce4ff6a8d814b6	never-relates	dg:DogearServer	dg:produces dg:LegalAdvice
+S13	docs/spec.md#version-and-force-in-every-reply-v0.1.0-sha256-21572393a2198fd25d4ca17fb54e74c13b688c8c98fc357c0cb1b407de368104	must-relate	dg:CarriedLawText	dg:states dg:VersionStatement
+S14	docs/spec.md#version-and-force-in-every-reply-v0.1.0-sha256-21572393a2198fd25d4ca17fb54e74c13b688c8c98fc357c0cb1b407de368104	must-relate	dg:CarriedLawText	dg:states dg:InForceStatement
+S15	docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960	subclass-of	dg:Cursor	dg:Continuation
+S16	docs/spec.md#no-reply-cut-off-v0.1.0-sha256-65ee402136bbbe241fcf6634af685d29a3bbaea72f98ffbc9e3a0eb2e76554e7	subclass-of	dg:CutOffReply	dg:ItemsRemainingPage
