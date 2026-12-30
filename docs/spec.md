@@ -542,26 +542,25 @@ and every such tool's description shall state it in the same words.
   item, whose length exceeds the default page size by no more than its
   overhead, and every description states the same default page size
 
-<a name="continue-where-the-last-page-ended-v1.0.0-sha256-e8f56b37e36fecdb811a53c9806b0d3bc68e9990f9f0ccd2f0b4c60ee4340d41"></a>
+<a name="continue-where-the-last-page-ended-v2.0.0-sha256-321a0db700d495721e2f3bcbff188ae7309afb08d5fc64827424dcebdf37c2b3"></a>
 ### §continue-where-the-last-page-ended
 
 Serves `docs/intent.md#every-item-in-the-order-given-v2.0.0-sha256-4e275e102911770ada22041b79b00045f5c2c18907aa043b11195b5abf8217e0`.
 
 **EARS**: When a tool
 that returns items is called with the cursor its previous page
-returned, the server shall return, in order and without a gap, items
-taken from the data service's reply to the call made for the page it
-returns,
-starting at the cursor's position, and the last page shall carry no
-cursor, all as defined in
+returned, the server shall return, in order and without a gap, items of
+the data service's reply that the page is made from, starting at the
+cursor's position, and the last page shall carry no cursor, all as
+defined in
 `docs/spec.md#items-v2.0.0-sha256-86521a84bbcb4d38356b6b35ef60057d650c3eae9bf8ba4948dba584a01d8250` and
 `docs/spec.md#pages-and-cursors-v3.0.0-sha256-9c1188e7f9e327423dc21a5137ce93578785d29ccb3e314d4f6bd04fe6fcb4ad`.
 
 **GWT**:
 - Given a keyword search, the table of contents of 民法 and the text of
   民法, each read to its end with twice the minimum page size
-- When each page is compared with the data service's reply to the call
-  made for it
+- When each page is compared with the data service's reply it was made
+  from
 - Then the page holds, in order and without a gap, items of that reply,
   or a part of one, starting at the position of the cursor it was opened
   with, or at the first item when it was opened with none. The cursor it
@@ -857,13 +856,12 @@ question on the public connector directory.
 These decisions serve the requirements of this spec and may change in
 `docs/plan.md` as long as every requirement is still met.
 
-- Stateless: a cursor is an opaque string
+- A cursor is an opaque string
   that encodes the tool, the position and what the call asked for. In
   the text or table of contents of a law, that is the law, the part of
   it and the version. In a search, it is the query.
   The server continues a search with the data service's own `offset`,
-  passing on what it gives. The server stores nothing between
-  calls, so a restart loses no place. This follows the MCP 2026-07-28
+  passing on what it gives. The cursor follows the MCP 2026-07-28
   tool guidance that cross-call state is a server-minted handle passed as
   an ordinary tool argument, because MCP pagination covers list
   operations and not tool calls.
