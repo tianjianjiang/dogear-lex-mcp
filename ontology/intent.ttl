@@ -50,10 +50,10 @@ dg:CutOffReply a owl:Class ;
         [ a owl:Restriction ; owl:onProperty dg:offers ; owl:someValuesFrom dg:Continuation ] .
 
 dg:VersionStatement a owl:Class ;
-    rdfs:label "statement, attached to the carried text of one law in a reply, of which version of that law the text is" .
+    rdfs:label "statement, attached to the carried text of one law in a reply, that passes on what the data service gives as the version of that text" .
 
 dg:InForceStatement a owl:Class ;
-    rdfs:label "statement, attached to the carried text of one law in a reply, of whether that version of that law is in force on the day of reading" .
+    rdfs:label "statement, attached to the carried text of one law in a reply, that passes on what the data service gives as the status of that text's version" .
 
 dg:Continuation a owl:Class ;
     rdfs:label "way to read the rest of the reply that offers it" .
@@ -125,16 +125,16 @@ dg:criterion02 a dg:SuccessCriterion ;
     dg:locator "docs/intent.md#small-footprint-before-reading-v0.1.0-sha256-4c1031d67013fc1234076df0ab5f37c3797763b20ef0a5d533ac20a529af380e" .
 
 dg:criterion03 a dg:SuccessCriterion ;
-    dg:locator "docs/intent.md#contents-first-then-one-part-v1.0.0-sha256-0c46c03f57f91a3e30487bdbdfa7e3a6b525e521297a585acc2d61308739de40" .
+    dg:locator "docs/intent.md#contents-first-then-one-part-v2.0.0-sha256-a03205c21660d1395526b0ca648801904533680243998c32f759cd8942aa0684" .
 
 dg:criterion04 a dg:SuccessCriterion ;
     dg:locator "docs/intent.md#less-text-to-reach-the-answer-v0.1.0-sha256-1a3ae3a29229ce6b14f3095b9709f888f6d766ff71d9ffc62ee711336646a0ac" .
 
 dg:criterion05 a dg:SuccessCriterion ;
-    dg:locator "docs/intent.md#every-item-once-in-order-v1.0.0-sha256-01d3da6e398662179aa95f86b04c2b520775d88761ec8deef019a6b8a490e391" .
+    dg:locator "docs/intent.md#every-item-in-the-order-given-v2.0.0-sha256-4e275e102911770ada22041b79b00045f5c2c18907aa043b11195b5abf8217e0" .
 
 dg:criterion06 a dg:SuccessCriterion ;
-    dg:locator "docs/intent.md#whole-law-with-nothing-left-out-v1.0.0-sha256-c0c7bb6c253012e8366b0dfcfd960b2c44aa5e26c46be177de44e95355c5407e" .
+    dg:locator "docs/intent.md#whole-law-with-nothing-left-out-v2.0.0-sha256-41ec11c10f9fbb86cdbdeaf2becbc814788ade9546934a5343bea8f813493760" .
 
 dg:criterion07 a dg:SuccessCriterion ;
     dg:locator "docs/intent.md#no-reply-cut-off-v0.1.0-sha256-34a3533abf5dfe3e5bdb42d67925dc47ed21b8dd6191f67ff26a22f1f03f5f33" .
@@ -143,10 +143,10 @@ dg:criterion08 a dg:SuccessCriterion ;
     dg:locator "docs/intent.md#continue-in-a-later-conversation-v1.0.0-sha256-86edffe38ad374b50b61a1e34b9cd6def852bba1896251206c4b606d173ea718" .
 
 dg:criterion09 a dg:SuccessCriterion ;
-    dg:locator "docs/intent.md#version-and-force-stated-v0.1.0-sha256-32a1b270b8fc4a4d353880a5eaa06cfad193beed3eef4207ef68bc8e9618bcfb" .
+    dg:locator "docs/intent.md#version-and-status-passed-on-v1.0.0-sha256-8a091cd1ba624bc7bb0b7ea574ac9f7261468f7b94376209c19566732e25a636" .
 
 dg:criterion10 a dg:SuccessCriterion ;
-    dg:locator "docs/intent.md#one-way-to-continue-v0.1.1-sha256-35927ce16a24f347fea10b7b137ae360a4139777ad8bba32f1e6c6369985550f" .
+    dg:locator "docs/intent.md#one-way-to-continue-v0.1.2-sha256-0e87abd0e1f7d6745fad2eff9f0e5d6efd343e865772f788e8340c26537fb99d" .
 
 dg:criterion11 a dg:SuccessCriterion ;
     dg:locator "docs/intent.md#works-behind-gateways-v1.0.0-sha256-592b879d15a687d658aafe9e7559e0ba061f2ad2106db8dcd4553143c0490217" .
@@ -158,16 +158,16 @@ dg:useCase01 a dg:UseCase ;
     dg:locator "docs/intent.md#find-a-law-v0.1.0-sha256-6723f194b0bdddabde6fe745afd0447fb05047e00fe2a7b7dde4604259532b3b" .
 
 dg:useCase02 a dg:UseCase ;
-    dg:locator "docs/intent.md#find-where-laws-mention-something-v0.1.0-sha256-ff81e7c91f9d03e842889dca144e29878bf4952eae21f8e85647493cf8c5b2e9" .
+    dg:locator "docs/intent.md#find-where-laws-mention-something-v1.0.0-sha256-e8d2a74cb088c89727fb50327a375cc22270393759fa46bdbc1de44baee0698f" .
 
 dg:useCase03 a dg:UseCase ;
-    dg:locator "docs/intent.md#see-the-versions-of-a-law-v0.1.0-sha256-bd19c37e228a89afd921f704a3b3a4d2a35dcc8aab75e7ba080d6431c9ddec3d" .
+    dg:locator "docs/intent.md#see-the-versions-of-a-law-v1.0.0-sha256-f0bfed4a7832e8e6c0ac3b7d0887800d2f1a0af8641d1c9196249540a5b3bd67" .
 
 dg:useCase04 a dg:UseCase ;
-    dg:locator "docs/intent.md#look-at-the-table-of-contents-v0.1.0-sha256-8802d846bb996176b05e0ef14798d095d482ee27123875fea3ac8944ed90d6d4" .
+    dg:locator "docs/intent.md#look-at-the-table-of-contents-v1.0.0-sha256-d7d0154638d298f1ad686d61b4221fb67283a5c0f2d253de8dfe2fcd4933dcfc" .
 
 dg:useCase05 a dg:UseCase ;
-    dg:locator "docs/intent.md#read-one-part-or-the-whole-law-v0.1.0-sha256-71a0d04bc25e89ab9fb9839bd4c70b70e33a982402c3c850bda2adca196829d6" .
+    dg:locator "docs/intent.md#read-one-part-or-the-whole-law-v1.0.0-sha256-28d4cc66ffed72f894b800da4edce2a9d0060e31f8312693b66c1f0ce8aa80a4" .
 
 dg:unmodelled01 a dg:UnmodelledStatement ;
     dg:locator "docs/intent.md#comparison-set-fixed-first-v0.1.0-sha256-a2acb5b7af8a0070296bf2aaac8e1aa6dade0fcce7acce5fca6be1bc2f6157c0" ;
@@ -180,8 +180,8 @@ dg:unmodelled02 a dg:UnmodelledStatement ;
     dg:coveredBy "test of docs/spec.md §small-footprint, plan task 3" .
 
 dg:unmodelled03 a dg:UnmodelledStatement ;
-    dg:locator "docs/intent.md#contents-first-then-one-part-v1.0.0-sha256-0c46c03f57f91a3e30487bdbdfa7e3a6b525e521297a585acc2d61308739de40" ;
-    dg:reason "Whether a reply holds only the table of contents, or only the part asked for, is found by reading the reply" ;
+    dg:locator "docs/intent.md#contents-first-then-one-part-v2.0.0-sha256-a03205c21660d1395526b0ca648801904533680243998c32f759cd8942aa0684" ;
+    dg:reason "Whether a reply holds what the data service gives for the table of contents or the part asked for is found by comparing the two" ;
     dg:coveredBy "tests of docs/spec.md §one-part-alone and §table-of-contents-alone, plan tasks 4 and 5" .
 
 dg:unmodelled04 a dg:UnmodelledStatement ;
@@ -190,12 +190,12 @@ dg:unmodelled04 a dg:UnmodelledStatement ;
     dg:coveredBy "test of docs/spec.md §less-text-to-answer, plan task 9" .
 
 dg:unmodelled05 a dg:UnmodelledStatement ;
-    dg:locator "docs/intent.md#every-item-once-in-order-v1.0.0-sha256-01d3da6e398662179aa95f86b04c2b520775d88761ec8deef019a6b8a490e391" ;
-    dg:reason "Whether every item is returned, and split only when it is longer than a page, is found by reading to the end. The order of the items, and whether one repeats, are decided by the data service" ;
+    dg:locator "docs/intent.md#every-item-in-the-order-given-v2.0.0-sha256-4e275e102911770ada22041b79b00045f5c2c18907aa043b11195b5abf8217e0" ;
+    dg:reason "Whether the items that the data service gives are returned in the order it gives them, with none added or dropped, and split only when one is longer than a page, is found by comparing the pages with what it gives" ;
     dg:coveredBy "tests of docs/spec.md §marked-parts-of-a-long-item, §pages-within-page-size, §page-size-below-minimum, §default-page-size and §continue-where-the-last-page-ended, plan tasks 4 to 6" .
 
 dg:unmodelled06 a dg:UnmodelledStatement ;
-    dg:locator "docs/intent.md#whole-law-with-nothing-left-out-v1.0.0-sha256-c0c7bb6c253012e8366b0dfcfd960b2c44aa5e26c46be177de44e95355c5407e" ;
+    dg:locator "docs/intent.md#whole-law-with-nothing-left-out-v2.0.0-sha256-41ec11c10f9fbb86cdbdeaf2becbc814788ade9546934a5343bea8f813493760" ;
     dg:reason "Whether nothing is left out is found by comparing the pages with the text the data service gives" ;
     dg:coveredBy "test of docs/spec.md §whole-law-nothing-left-out, plan task 4" .
 
@@ -205,7 +205,7 @@ dg:unmodelled07 a dg:UnmodelledStatement ;
     dg:coveredBy "test of docs/spec.md §continue-in-a-later-conversation, plan task 4" .
 
 dg:unmodelled08 a dg:UnmodelledStatement ;
-    dg:locator "docs/intent.md#one-way-to-continue-v0.1.1-sha256-35927ce16a24f347fea10b7b137ae360a4139777ad8bba32f1e6c6369985550f" ;
+    dg:locator "docs/intent.md#one-way-to-continue-v0.1.2-sha256-0e87abd0e1f7d6745fad2eff9f0e5d6efd343e865772f788e8340c26537fb99d" ;
     dg:reason "Whether every kind of reply continues in the same way is found by comparing the tool descriptions and passing a cursor of each kind with no other input" ;
     dg:coveredBy "test of docs/spec.md §one-way-to-continue, plan task 6" .
 
