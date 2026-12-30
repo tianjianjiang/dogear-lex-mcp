@@ -92,7 +92,7 @@ change no requirement.
   points. Tasks 4, 5 and 6 each measure the largest overhead of a page
   that holds one item, for the kinds of reply they add, and raise the
   minimum if it is less than twice that overhead, as
-  `docs/spec.md#pages-and-cursors-v2.1.0-sha256-0afeda0e61d3e520289df5a8ffe83be0494669445aca4eae11a1875998d8d960`
+  `docs/spec.md#pages-and-cursors-v2.1.1-sha256-3938429aff531c99661a7502cf7b862271e103d22c7da19ac74b9c81a52d7ffa`
   requires.
 
 ## Files that change
@@ -195,47 +195,47 @@ The checks that exist must pass, and no task waits for new ones.
 - §small-footprint:
   `docs/spec.md#small-footprint-v0.1.0-sha256-672a3864d936461d554d48971fea72bba5f8d3f6501f5d8fc1eb606390c627fc`
 - §search-for-laws:
-  `docs/spec.md#search-for-laws-v0.1.0-sha256-478926b6e4307d4786fc3a0dff5169a5e2863d6047feb90811b61797d1dc3bfd`
+  `docs/spec.md#search-for-laws-v0.1.1-sha256-05d410f51e42320247e7a78561ccd632333c3f81c4ea0da63394209ed320d3f0`
 - §keyword-search:
-  `docs/spec.md#keyword-search-v0.1.0-sha256-d151797b609a5a5518bbf23f9292c5052b6740594736e98397f3a5a7b07dd61a`
+  `docs/spec.md#keyword-search-v0.1.1-sha256-2ad826a3f3561eaf99723dbd33e2101bb2332e7cedf03a76b478781f85f0fdd4`
 - §list-versions:
-  `docs/spec.md#list-versions-v0.1.0-sha256-ee87cf44ebf774a1c59df6c5eded817f1c8d69d8f41eea0bb4cfc7b87bcd51b1`
+  `docs/spec.md#list-versions-v0.1.1-sha256-0d7d226ed157a8291510b267cd90f634e213a2db3bd7def185aa4b98a9f71398`
 - §table-of-contents-alone:
-  `docs/spec.md#table-of-contents-alone-v0.1.0-sha256-ee286de23842a42bb810e35ee74a7b84727fb24149f1b73dbc0225bd8b3f71be`
+  `docs/spec.md#table-of-contents-alone-v0.1.1-sha256-1c69ff633e92c21870db827f011beb8174d13579b8453b78318c86ba02400075`
 - §one-part-alone:
-  `docs/spec.md#one-part-alone-v0.1.0-sha256-0446c8a0b046cf37ab1c4538c0aec29e18751573d9849c12cfe5e0b68f7986d1`
+  `docs/spec.md#one-part-alone-v0.1.1-sha256-a42692bead8526069b084e689345553580fa1c9e7701c2f18668e7081a8a040f`
 - §less-text-to-answer:
   `docs/spec.md#less-text-to-answer-v0.1.0-sha256-5f1f3943e5f6f39a096d3bf69be661d1bd1e58a68a2b3ef09e8efe5e46d6ba8e`
 - §pages-within-page-size:
-  `docs/spec.md#pages-within-page-size-v0.1.0-sha256-69c34a68d8100608518e5443d1a42b37de1746ec2f41ad3979441df4c7725d5a`
+  `docs/spec.md#pages-within-page-size-v0.1.1-sha256-0ae55c76855cc9b7419c2500866b52f539d673bd804c65ffccdba241752d66e1`
 - §page-size-below-minimum:
-  `docs/spec.md#page-size-below-minimum-v0.1.0-sha256-fedf51f2d46ea6a10fec9780bfaecdc09c372db04e6fe00b302a9cddc4d53fa0`
+  `docs/spec.md#page-size-below-minimum-v0.1.1-sha256-0aff8acdbe7b57541fcfa963c4b528d296f0b575fc63dd872aa201aecd017384`
 - §default-page-size:
-  `docs/spec.md#default-page-size-v0.1.0-sha256-77bfa1a63db78b85bd767ae964cc7c992c732e9673b21830792de633421341f8`
+  `docs/spec.md#default-page-size-v0.1.1-sha256-eb9239f6805e55fca8d51f20dc87bce5a4bd482f28aa17d86104488eb8dbc2ba`
 - §continue-where-the-last-page-ended:
-  `docs/spec.md#continue-where-the-last-page-ended-v0.1.0-sha256-aab3ca3eae74f068a0bbcf4dab6c7b830757a627b478e64bd45fd1c6e940537b`
+  `docs/spec.md#continue-where-the-last-page-ended-v0.1.1-sha256-7d3d1278a715f7fbbdb89353d15f14290e3525167a9f83ed3b5c87667ec4bbb5`
 - §marked-parts-of-a-long-item:
-  `docs/spec.md#marked-parts-of-a-long-item-v0.1.0-sha256-8db8a8022e3eb8fdf7200b0cc5d66db984e543ac1fef74e6a0e0bf81e2ff8f2f`
+  `docs/spec.md#marked-parts-of-a-long-item-v0.1.1-sha256-4cbf45dba04c1850f4a491efe698a376a9dbede97e2358b15debea4fd9780822`
 - §whole-law-nothing-left-out:
-  `docs/spec.md#whole-law-nothing-left-out-v0.1.0-sha256-d714e9034ad6e658ec92bfc1d8318939b2dd054b596d543cd57c7cf99ea6b005`
+  `docs/spec.md#whole-law-nothing-left-out-v0.1.1-sha256-669306af728fdb574a811fa25ffbdacf44b1d7886a3ed105b7ee82fe870fc961`
 - §no-reply-cut-off:
-  `docs/spec.md#no-reply-cut-off-v0.1.0-sha256-65ee402136bbbe241fcf6634af685d29a3bbaea72f98ffbc9e3a0eb2e76554e7`
+  `docs/spec.md#no-reply-cut-off-v0.1.1-sha256-8ff75d6234232bb4967db5b1b62ac0b1090635916e3d5b8247d2c9ca40d277cf`
 - §failure-said:
   `docs/spec.md#failure-said-v0.1.0-sha256-5f12d917afee511aef8d104af0fb66dee293cebd3da041bd20b56c4a8d9aa6af`
 - §continue-in-a-later-conversation:
-  `docs/spec.md#continue-in-a-later-conversation-v0.1.0-sha256-30e617cc9c3f6416b0c30984e40d3e6b49eeeed973985a6fd78285daeb4bd5c0`
+  `docs/spec.md#continue-in-a-later-conversation-v0.1.1-sha256-3f29e3cfb2b375c281e14e0cee67ef080c42275f74877690f4ed4a07ce08c9e4`
 - §version-and-force-in-every-reply:
-  `docs/spec.md#version-and-force-in-every-reply-v0.1.0-sha256-21572393a2198fd25d4ca17fb54e74c13b688c8c98fc357c0cb1b407de368104`
+  `docs/spec.md#version-and-force-in-every-reply-v0.1.1-sha256-d84dd2d765fa0cbd4af3432c80ff7c13f9faaf489e59837f89a42fbdc4526cf6`
 - §default-version:
   `docs/spec.md#default-version-v0.1.0-sha256-00aa92bf4885478ae00cca15dc99e60b5f661a872158eb52d9cea52be11bb770`
 - §one-way-to-continue:
-  `docs/spec.md#one-way-to-continue-v0.2.0-sha256-acc11a650da4a64b2cfdd68b789053e379daacadff2eb8030625ff3dc3d1d6a2`
+  `docs/spec.md#one-way-to-continue-v0.2.1-sha256-4c273935426dc301eac0db8ceb4498458fdafcdeadaf268579fc760d1be3638e`
 - §protocol-revisions:
   `docs/spec.md#protocol-revisions-v0.1.1-sha256-bec25b2bf46f15f66dd15cf77b1c83165a184b2d664fbc769e79aba2ccc555f5`
 - §no-legal-advice:
-  `docs/spec.md#no-legal-advice-v0.1.0-sha256-0ab3258400d8096b617e64d54d41bcb8963dce34289b35df58ce4ff6a8d814b6`
+  `docs/spec.md#no-legal-advice-v0.1.1-sha256-67cf6a515978983a19b6738d6785b9427d0f134487a85c0cb461cc3054fb717e`
 - §source-attribution:
-  `docs/spec.md#source-attribution-v0.1.0-sha256-6e7a13ba383d8d579be3ec730f2c4d0c05e19e8b1e39b91961677d328fbefc21`
+  `docs/spec.md#source-attribution-v0.1.1-sha256-bf3644cda5aac8300d2ae04e342e917bde2caa9b995c0fcc2007792a5788cea9`
 - §gentle-on-the-data-service:
   `docs/spec.md#gentle-on-the-data-service-v0.1.0-sha256-b2b7b1e6ee58731e3fac4c2ac626302722a516d92fe2802489d6a785c2bfc118`
 - §read-only-tools:
