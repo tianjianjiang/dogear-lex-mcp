@@ -120,7 +120,7 @@ if [ "$refinements" -eq 0 ]; then
   failures=$((failures + 1))
 fi
 
-echo "== Requirements removed from docs/spec.md: what each said a reply carries or does not carry, put back for a reply that a present requirement also covers"
+echo "== Requirements removed from docs/spec.md: what each said a reply does not carry, put back for a reply that a present requirement also covers"
 for fixture in fixtures/removed-*.ttl; do
   name=$(basename "$fixture" .ttl)
   expect "HermiT $name without the spec graph: consistent, so the inconsistency below needs the spec graph" 0 "HermiT: consistent; unsatisfiable classes: \[\]" "${py_cmd[@]}" hermit intent.ttl "$fixture"

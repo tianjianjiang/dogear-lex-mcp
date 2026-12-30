@@ -73,8 +73,8 @@ change no requirement.
   error 500001 for 出入国管理及び難民認定法施行規則, which has none
   (2026-12-24), so that request cannot tell "none" from a failure.
 - Each entry of a table of contents shows the `elm` that opens it, built
-  from the element names and numbers in the law XML. These are facts the
-  data service records about the law, as §no-legal-advice allows. In 民法,
+  from the element names and numbers in the law XML. These are reading
+  notices, which §no-legal-advice allows. In 民法,
   出入国管理及び難民認定法 and 借地借家法, every part, chapter, section,
   subsection and subdivision named this way was found in the law's text
   (checked on 2026-12-24). The entry for the supplementary provision has
@@ -92,7 +92,7 @@ change no requirement.
   points. Tasks 4, 5 and 6 each measure the largest overhead of a page
   that holds one item, for the kinds of reply they add, and raise the
   minimum if it is less than twice that overhead, as
-  `docs/spec.md#pages-and-cursors-v2.1.1-sha256-3938429aff531c99661a7502cf7b862271e103d22c7da19ac74b9c81a52d7ffa`
+  `docs/spec.md#pages-and-cursors-v3.0.0-sha256-9c1188e7f9e327423dc21a5137ce93578785d29ccb3e314d4f6bd04fe6fcb4ad`
   requires.
 
 ## Files that change
@@ -132,7 +132,7 @@ scenario can run, and earlier tasks may already build part of it.
   that is not found is first corrected in `docs/spec.md`.
 - [ ] **Task 2: read one part.** The package, the complete tool
   definition, both transports, the request rate, errors, and the version,
-  force and source statements. A call that a later task builds is
+  status and source statements. A call that a later task builds is
   answered with an error that says so.
   Done when: 民法 第六百二十二条の二 is read by a client of each revision
   on each transport, and the scenarios of §protocol-revisions,
@@ -158,7 +158,7 @@ scenario can run, and earlier tasks may already build part of it.
   Done when: the scenarios of §keyword-search, §list-versions,
   §continue-where-the-last-page-ended, §default-page-size,
   §page-size-below-minimum, §no-reply-cut-off, §one-way-to-continue,
-  §version-and-force-in-every-reply and §source-attribution pass, those
+  §version-and-status-on-every-page and §source-attribution pass, those
   that speak of every tool being run for every row of the table of
   inputs, and the minimum page size meets its definition for every kind
   of reply. Needs task 5.
@@ -195,47 +195,47 @@ The checks that exist must pass, and no task waits for new ones.
 - §small-footprint:
   `docs/spec.md#small-footprint-v0.1.0-sha256-672a3864d936461d554d48971fea72bba5f8d3f6501f5d8fc1eb606390c627fc`
 - §search-for-laws:
-  `docs/spec.md#search-for-laws-v0.1.1-sha256-05d410f51e42320247e7a78561ccd632333c3f81c4ea0da63394209ed320d3f0`
+  `docs/spec.md#search-for-laws-v1.0.0-sha256-d4eacb271a466c14a9de20b8177d3c8a64eb6a1557e57c0c2677e056e82ec642`
 - §keyword-search:
-  `docs/spec.md#keyword-search-v0.1.1-sha256-2ad826a3f3561eaf99723dbd33e2101bb2332e7cedf03a76b478781f85f0fdd4`
+  `docs/spec.md#keyword-search-v1.0.0-sha256-528121a7309a4805bc50294092a796848a30a0f29d71248d102bb3a1ee627e35`
 - §list-versions:
-  `docs/spec.md#list-versions-v0.1.1-sha256-0d7d226ed157a8291510b267cd90f634e213a2db3bd7def185aa4b98a9f71398`
+  `docs/spec.md#list-versions-v1.0.0-sha256-525b48dd19295d2d3aa25f75dfedc26a9ba670dfa22d3bdde76395281f032e3c`
 - §table-of-contents-alone:
-  `docs/spec.md#table-of-contents-alone-v0.1.1-sha256-1c69ff633e92c21870db827f011beb8174d13579b8453b78318c86ba02400075`
+  `docs/spec.md#table-of-contents-alone-v1.0.0-sha256-bc964354e8211c8861785440fcd8ad0c45c5627511ae5f9dbb96805a30967037`
 - §one-part-alone:
-  `docs/spec.md#one-part-alone-v0.1.1-sha256-a42692bead8526069b084e689345553580fa1c9e7701c2f18668e7081a8a040f`
+  `docs/spec.md#one-part-alone-v1.0.0-sha256-47aef35eaadb28ef0af9be338cbd48bfb180638048859e78f799ce645f236149`
 - §less-text-to-answer:
   `docs/spec.md#less-text-to-answer-v0.1.0-sha256-5f1f3943e5f6f39a096d3bf69be661d1bd1e58a68a2b3ef09e8efe5e46d6ba8e`
 - §pages-within-page-size:
-  `docs/spec.md#pages-within-page-size-v0.1.1-sha256-0ae55c76855cc9b7419c2500866b52f539d673bd804c65ffccdba241752d66e1`
+  `docs/spec.md#pages-within-page-size-v0.1.2-sha256-4e334a4749d6a94d359ff333b74ccb371e478c5ab84a995908e67f5d6d055be2`
 - §page-size-below-minimum:
-  `docs/spec.md#page-size-below-minimum-v0.1.1-sha256-0aff8acdbe7b57541fcfa963c4b528d296f0b575fc63dd872aa201aecd017384`
+  `docs/spec.md#page-size-below-minimum-v0.1.2-sha256-7cf3490510b7d66fdfd52011ba0aadc6a5ad1cdb1660f24ddbd21f5c2a37a068`
 - §default-page-size:
-  `docs/spec.md#default-page-size-v0.1.1-sha256-eb9239f6805e55fca8d51f20dc87bce5a4bd482f28aa17d86104488eb8dbc2ba`
+  `docs/spec.md#default-page-size-v0.1.2-sha256-f3f521b65c57ffd89e48827d5ccf3440bf62a32bd47a8ea366da6f7bed1c74b6`
 - §continue-where-the-last-page-ended:
-  `docs/spec.md#continue-where-the-last-page-ended-v0.1.1-sha256-7d3d1278a715f7fbbdb89353d15f14290e3525167a9f83ed3b5c87667ec4bbb5`
+  `docs/spec.md#continue-where-the-last-page-ended-v1.0.0-sha256-e8f56b37e36fecdb811a53c9806b0d3bc68e9990f9f0ccd2f0b4c60ee4340d41`
 - §marked-parts-of-a-long-item:
-  `docs/spec.md#marked-parts-of-a-long-item-v0.1.1-sha256-4cbf45dba04c1850f4a491efe698a376a9dbede97e2358b15debea4fd9780822`
+  `docs/spec.md#marked-parts-of-a-long-item-v1.0.0-sha256-be7697b6acb7f66a1c6ede1566fda5d442e3e94b6034109dc09a5e92ae4f2a8a`
 - §whole-law-nothing-left-out:
-  `docs/spec.md#whole-law-nothing-left-out-v0.1.1-sha256-669306af728fdb574a811fa25ffbdacf44b1d7886a3ed105b7ee82fe870fc961`
+  `docs/spec.md#whole-law-nothing-left-out-v1.0.0-sha256-932de72f0db083db41a2677123592314dcebe3b60024677196cdea70731c9ad6`
 - §no-reply-cut-off:
-  `docs/spec.md#no-reply-cut-off-v0.1.1-sha256-8ff75d6234232bb4967db5b1b62ac0b1090635916e3d5b8247d2c9ca40d277cf`
+  `docs/spec.md#no-reply-cut-off-v0.1.2-sha256-636c8d2e7f9c0043cefa3ea02305de1019c00c8897fc367d84055c90d52e65ed`
 - §failure-said:
   `docs/spec.md#failure-said-v0.1.0-sha256-5f12d917afee511aef8d104af0fb66dee293cebd3da041bd20b56c4a8d9aa6af`
 - §continue-in-a-later-conversation:
-  `docs/spec.md#continue-in-a-later-conversation-v0.1.1-sha256-3f29e3cfb2b375c281e14e0cee67ef080c42275f74877690f4ed4a07ce08c9e4`
-- §version-and-force-in-every-reply:
-  `docs/spec.md#version-and-force-in-every-reply-v0.1.1-sha256-d84dd2d765fa0cbd4af3432c80ff7c13f9faaf489e59837f89a42fbdc4526cf6`
+  `docs/spec.md#continue-in-a-later-conversation-v0.1.2-sha256-ea312473fa0243b47d44a62aea2e545380a870598ba4ede59a861b8da2917bc0`
+- §version-and-status-on-every-page:
+  `docs/spec.md#version-and-status-on-every-page-v1.0.0-sha256-654ccb652891bb2d5d9de44d2c0bfece2ea3ec0a5d6e711616dda6f88f4bff6e`
 - §default-version:
-  `docs/spec.md#default-version-v0.1.0-sha256-00aa92bf4885478ae00cca15dc99e60b5f661a872158eb52d9cea52be11bb770`
+  `docs/spec.md#default-version-v1.0.0-sha256-5a08046d6c51ffe64cd8378fe424d20439d493ccaf176cb2b836349c33c40cce`
 - §one-way-to-continue:
-  `docs/spec.md#one-way-to-continue-v0.2.1-sha256-4c273935426dc301eac0db8ceb4498458fdafcdeadaf268579fc760d1be3638e`
+  `docs/spec.md#one-way-to-continue-v0.2.2-sha256-9aec916e080e9209602b7342b8ef93b35b9edc8bf38684262ad28ca0cdfc9458`
 - §protocol-revisions:
-  `docs/spec.md#protocol-revisions-v0.1.1-sha256-bec25b2bf46f15f66dd15cf77b1c83165a184b2d664fbc769e79aba2ccc555f5`
+  `docs/spec.md#protocol-revisions-v1.0.0-sha256-759848fe26eb34077f589b2817354aee87a33c979e0bde6e62c33d7c8cb090fa`
 - §no-legal-advice:
-  `docs/spec.md#no-legal-advice-v0.1.1-sha256-67cf6a515978983a19b6738d6785b9427d0f134487a85c0cb461cc3054fb717e`
+  `docs/spec.md#no-legal-advice-v1.0.0-sha256-69f47751116a979b5307107a9029ccc856c2c91629103ed19b3f65bedbbbda71`
 - §source-attribution:
-  `docs/spec.md#source-attribution-v0.1.1-sha256-bf3644cda5aac8300d2ae04e342e917bde2caa9b995c0fcc2007792a5788cea9`
+  `docs/spec.md#source-attribution-v0.1.2-sha256-50af6fb2ef33e50de3d220ae3865f8c11ea47d09d13424877d6aa9b8e9916f05`
 - §gentle-on-the-data-service:
   `docs/spec.md#gentle-on-the-data-service-v0.1.0-sha256-b2b7b1e6ee58731e3fac4c2ac626302722a516d92fe2802489d6a785c2bfc118`
 - §read-only-tools:
