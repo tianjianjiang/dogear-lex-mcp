@@ -6,10 +6,9 @@ assistant read Japanese law from the data service, the e-Gov law API
 Version 2. The glossary of `docs/spec.md` defines both.
 
 A name such as §one-part-alone is a requirement of `docs/spec.md`, listed
-with its anchor under "Requirements cited". Law XML is the data service's
-XML form of a law, `elm` is the data service's name for one part of it,
-such as `MainProvision-Article_28`, and `TOC` is its name for the table
-of contents.
+with its anchor under "Requirements cited". `elm` is the data service's
+name for one part of a law, such as `MainProvision-Article_28`, and `TOC`
+is its name for the table of contents.
 
 ## Design decisions
 
@@ -50,12 +49,10 @@ change no requirement.
   `date` asks for the laws, or the version of a law, in force on that
   day, and `version` is a law revision ID. `size` goes with any row.
   Any other combination is an error that names the accepted ones.
-- An error costs no text until it occurs, so the explanations that do not
-  fit in the definition stand there. An error about `part` also shows how
-  a division, an article, a supplementary provision and an appendix are
-  named, such as `AppdxTable[1]`, and one about `kind` or `category`
-  lists the values of the data service's OpenAPI document. The data
-  service's own code and message are always passed on.
+- When the data service returns an error, its code and message are passed
+  on. For a call with `kind`, `category` or an `elm` as `part`, the error
+  also quotes the data service's OpenAPI document, version 2.1.139: the
+  accepted values of `kind` or `category`, or example names for `elm`.
 - Python 3.11 or later with the official package `mcp`, version 2.4.1.
   Its low-level `Server` takes the definition as written. A test server
   with this definition answered both revisions of §protocol-revisions
@@ -68,20 +65,13 @@ change no requirement.
   `size` beside it.
 - Nothing is cached. Each page of a law asks the data service for the
   whole law or part again, compressed.
-- A table of contents is taken from the whole law's XML. Asked for the
-  table of contents alone, the data service answered with the general
-  error 500001 for 出入国管理及び難民認定法施行規則, which has none
-  (2026-12-24), so that request cannot tell "none" from a failure.
-- Each entry of a table of contents shows the `elm` that opens it, built
-  from the element names and numbers in the law XML. These are reading
-  notices, which §no-legal-advice allows. In 民法,
-  出入国管理及び難民認定法 and 借地借家法, every part, chapter, section,
-  subsection and subdivision named this way was found in the law's text
-  (checked on 2026-12-24). The entry for the supplementary provision has
-  no number, so it shows `SupplProvision[1]`. On the same day that
-  returned the original supplementary provision of
-  出入国管理及び難民認定法 and of 借地借家法. The table of contents of 民法
-  lists none.
+- A table of contents is asked for with `elm=TOC`, and the reply is passed
+  on. Beside each entry stands the `elm` that opens it, built from the
+  names, without a leading `TOC` or a final `Label`, and the numbers of
+  the XML elements that lead to the entry. An element without a number is
+  named by its place among those of its kind, such as
+  `SupplProvision[1]`. These `elm` values are reading notices, which
+  §no-legal-advice allows.
 - A request to the data service waits up to 60 seconds, then the reply
   says that it failed. On 2026-12-24 the first request for a law or part
   took from 1 to 32 seconds or got no answer within 40. Of two rounds of
@@ -250,10 +240,6 @@ The checks that exist must pass, and no task waits for new ones.
   stays. `docs/intent.md` leaves open whether a reading guide ships for
   errors that recur. Its name and description would count toward the
   fixed overhead.
-- The table of contents of 出入国管理及び難民認定法 lists no appendix, so
-  an assistant may not learn how to open its 別表第一, which one question
-  needs. The error about
-  `part` shows the form, and task 7 tests whether that is enough.
 - This server's fixed overhead is only 35 code points below that of the
   smallest server counted so far, 737 against 772, and nine servers are
   not counted yet.
