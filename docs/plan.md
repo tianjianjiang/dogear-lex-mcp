@@ -61,10 +61,8 @@ change no requirement.
   call asked for, and the position, which inside a long item includes the
   code point where the next part starts. For the text or table of
   contents of a law it holds the law revision ID the first page received,
-  so later pages ask for that version. A call with `cursor` accepts only
+  so later pages are of that version. A call with `cursor` accepts only
   `size` beside it.
-- Nothing is cached. Each page of a law asks the data service for the
-  whole law or part again, compressed.
 - A table of contents is asked for with `elm=TOC`, and the reply is passed
   on. Beside each entry stands the `elm` that opens it, built from the
   names, without a leading `TOC` or a final `Label`, and the numbers of
@@ -140,7 +138,8 @@ scenario can run, and earlier tasks may already build part of it.
   Done when: the scenarios of §one-part-alone, §default-version,
   §marked-parts-of-a-long-item, §whole-law-nothing-left-out and
   §continue-in-a-later-conversation pass.
-  Needs task 2.
+  Needs task 2 and a decision record on how the pages after the first are
+  obtained.
 - [ ] **Task 5: table of contents and search for laws.**
   Done when: the scenarios of §table-of-contents-alone, §search-for-laws
   and §pages-within-page-size pass. Needs task 4.
@@ -244,11 +243,8 @@ The checks that exist must pass, and no task waits for new ones.
   smallest server counted so far, 737 against 772, and nine servers are
   not counted yet.
   Task 3 comes early for this reason.
-- A whole law is fetched again for every page, and an assistant's client
-  may give up before a slow first request ends. If task 7 shows this, the
-  question goes to the project owner, because the spec takes each page's
-  items from the reply to the call made for that page, which a cache
-  would not do.
+- An assistant's client may give up before a slow first request ends. If
+  task 7 shows this, the project owner decides.
 - A server of the comparison set may not start at its listed commit. As
   `docs/spec.md` says, that case goes to the project owner.
 - The servers of the comparison set are other people's code, so they run
