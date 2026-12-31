@@ -202,7 +202,7 @@ The checks that exist must pass, and no task waits for new ones.
 - §default-page-size:
   `docs/spec.md#default-page-size-v0.1.2-sha256-f3f521b65c57ffd89e48827d5ccf3440bf62a32bd47a8ea366da6f7bed1c74b6`
 - §continue-where-the-last-page-ended:
-  `docs/spec.md#continue-where-the-last-page-ended-v1.0.0-sha256-e8f56b37e36fecdb811a53c9806b0d3bc68e9990f9f0ccd2f0b4c60ee4340d41`
+  `docs/spec.md#continue-where-the-last-page-ended-v2.0.0-sha256-321a0db700d495721e2f3bcbff188ae7309afb08d5fc64827424dcebdf37c2b3`
 - §marked-parts-of-a-long-item:
   `docs/spec.md#marked-parts-of-a-long-item-v1.0.0-sha256-be7697b6acb7f66a1c6ede1566fda5d442e3e94b6034109dc09a5e92ae4f2a8a`
 - §whole-law-nothing-left-out:
