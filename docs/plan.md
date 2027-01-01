@@ -15,74 +15,109 @@ is its name for the table of contents.
 These replace or complete the "Design" section of `docs/spec.md`. They
 change no requirement.
 
-- One tool, `law`, instead of five. §small-footprint asks for a smaller
-  fixed overhead than every server of
-  `docs/spec.md#comparison-set-v0.2.0-sha256-ca8d6abca55d51b5d9d7f825d81f8b09b8c5ccbd3a98664d0f7030b296aa2056`.
-  The tool definitions of `groundcobra009/hourei-mcp-server`, copied from
-  its code at the listed commit, count 772 code points. Hand-written
-  definitions of this server, instructions included, count 2187 with
-  five tools, 1040 with two and 737 with one (counted on 2026-12-24, with
-  scripts that task 3 adds to `comparison/`).
-  The 737 are this definition, without its annotation `readOnlyHint`,
-  and the instructions "Hands over law text. Does not judge how it
-  applies.":
+<a name="one-tool-v0.1.0-sha256-73c51975a19a7d3f7d806f319bd2cf0730bf080fb92cff9eb5f14734c00d975c"></a>
+### One tool
 
-  ```json
-  {"name":"law","title":"Japanese law","description":"Find laws by title or number, or passages by words. Or read law: whole, or part: elm, TOC or versions. Page size in characters: default 4000, minimum 1000. cursor: next page.","inputSchema":{"type":"object","properties":{"title":{"type":"string"},"number":{"type":"string"},"words":{"type":"string"},"kind":{"type":"string"},"category":{"type":"string"},"from":{"type":"string"},"to":{"type":"string"},"date":{"type":"string"},"law":{"type":"string"},"part":{"type":"string"},"version":{"type":"string"},"size":{"type":"integer"},"cursor":{"type":"string"}}},"outputSchema":{"type":"object","properties":{"cursor":{"type":"string"}}}}
-  ```
+One tool, `law`, instead of five. §small-footprint asks for a smaller
+fixed overhead than every server of
+`docs/spec.md#comparison-set-v0.2.0-sha256-ca8d6abca55d51b5d9d7f825d81f8b09b8c5ccbd3a98664d0f7030b296aa2056`.
+The tool definitions of `groundcobra009/hourei-mcp-server`, copied from
+its code at the listed commit, count 772 code points. Hand-written
+definitions of this server, instructions included, count 2187 with
+five tools, 1040 with two and 737 with one (counted on 2026-12-24, with
+scripts that task 3 adds to `comparison/`).
+The 737 are this definition, without its annotation `readOnlyHint`,
+and the instructions "Hands over law text. Does not judge how it
+applies.":
 
-- What a call does follows from the inputs it fills:
+```json
+{"name":"law","title":"Japanese law","description":"Find laws by title or number, or passages by words. Or read law: whole, or part: elm, TOC or versions. Page size in characters: default 4000, minimum 1000. cursor: next page.","inputSchema":{"type":"object","properties":{"title":{"type":"string"},"number":{"type":"string"},"words":{"type":"string"},"kind":{"type":"string"},"category":{"type":"string"},"from":{"type":"string"},"to":{"type":"string"},"date":{"type":"string"},"law":{"type":"string"},"part":{"type":"string"},"version":{"type":"string"},"size":{"type":"integer"},"cursor":{"type":"string"}}},"outputSchema":{"type":"object","properties":{"cursor":{"type":"string"}}}}
+```
 
-  | Filled | Result |
-  | --- | --- |
-  | any of `title`, `number`, `kind`, `category`, `from`, `to`, `date`, without `words` or `law` | search for laws |
-  | `words`, optionally with any of the same inputs except `title` | keyword search |
-  | `law`, optionally with `date` or `version` | the whole law |
-  | `law` and an `elm` as `part`, optionally with `date` or `version` | that part |
-  | `law` and `TOC` as `part`, optionally with `date` or `version` | table of contents |
-  | `law` and `versions` as `part` | list of versions |
-  | `cursor` | the next page of whatever returned it |
+<a name="what-a-call-does-v0.1.0-sha256-843eeca773ec50bb169dd4946430411d287a5dfcf5f798abbf589f3c5cd6597c"></a>
+### What a call does
 
-  `number` narrows a search to a law number, while `law` names the law to
-  read by its law ID or law number. `kind` is the kind of law, `category`
-  its subject category, and `from` and `to` bound its promulgation date.
-  `date` asks for the laws, or the version of a law, in force on that
-  day, and `version` is a law revision ID. `size` goes with any row.
-  Any other combination is an error that names the accepted ones.
-- When the data service returns an error, its code and message are passed
-  on. For a call with `kind`, `category` or an `elm` as `part`, the error
-  also quotes the data service's OpenAPI document, version 2.1.139: the
-  accepted values of `kind` or `category`, or example names for `elm`.
-- Python 3.11 or later with the official package `mcp`, version 2.4.1.
-  Its low-level `Server` takes the definition as written. A test server
-  with this definition answered both revisions of §protocol-revisions
-  over both transports on 2026-12-24.
-- A cursor is URL-safe Base64 of compact JSON: a format number, what the
-  call asked for, and the position, which inside a long item includes the
-  code point where the next part starts. For the text or table of
-  contents of a law it holds the law revision ID the first page received,
-  so later pages are of that version. A call with `cursor` accepts only
-  `size` beside it.
-- A table of contents is asked for with `elm=TOC`, and the reply is passed
-  on. Beside each entry stands the `elm` that opens it, built from the
-  names, without a leading `TOC` or a final `Label`, and the numbers of
-  the XML elements that lead to the entry. An element without a number is
-  named by its place among those of its kind, such as
-  `SupplProvision[1]`. These `elm` values are reading notices, which
-  §no-legal-advice allows.
-- A request to the data service waits up to 60 seconds, then the reply
-  says that it failed. On 2026-12-24 the first request for a law or part
-  took from 1 to 32 seconds or got no answer within 40. Of two rounds of
-  the same five requests sent right after each other, the second took
-  less than one second for each.
-- The default rate is one request per second.
-- The minimum page size starts at 1000 and the default at 4000 code
-  points. Tasks 4, 5 and 6 each measure the largest overhead of a page
-  that holds one item, for the kinds of reply they add, and raise the
-  minimum if it is less than twice that overhead, as
-  `docs/spec.md#pages-and-cursors-v3.0.0-sha256-9c1188e7f9e327423dc21a5137ce93578785d29ccb3e314d4f6bd04fe6fcb4ad`
-  requires.
+What a call does follows from the inputs it fills:
 
+| Filled | Result |
+| --- | --- |
+| any of `title`, `number`, `kind`, `category`, `from`, `to`, `date`, without `words` or `law` | search for laws |
+| `words`, optionally with any of the same inputs except `title` | keyword search |
+| `law`, optionally with `date` or `version` | the whole law |
+| `law` and an `elm` as `part`, optionally with `date` or `version` | that part |
+| `law` and `TOC` as `part`, optionally with `date` or `version` | table of contents |
+| `law` and `versions` as `part` | list of versions |
+| `cursor` | the next page of whatever returned it |
+
+`number` narrows a search to a law number, while `law` names the law to
+read by its law ID or law number. `kind` is the kind of law, `category`
+its subject category, and `from` and `to` bound its promulgation date.
+`date` asks for the laws, or the version of a law, in force on that
+day, and `version` is a law revision ID. `size` goes with any row.
+Any other combination is an error that names the accepted ones.
+
+<a name="errors-passed-on-v0.1.0-sha256-b0bb9fd1dccf6ee828ba684fa567749a3c653a0724d043a4495dac2ae22400cb"></a>
+### Errors passed on
+
+When the data service returns an error, its code and message are passed
+on. For a call with `kind`, `category` or an `elm` as `part`, the error
+also quotes the data service's OpenAPI document, version 2.1.139: the
+accepted values of `kind` or `category`, or example names for `elm`.
+
+<a name="python-and-mcp-package-v0.1.0-sha256-9922314d5a50a927efc7ceeac983e246410d27ebe7870964bc49626ad67d16a8"></a>
+### Python and the package `mcp`
+
+Python 3.11 or later with the official package `mcp`, version 2.4.1.
+Its low-level `Server` takes the definition as written. A test server
+with this definition answered both revisions of §protocol-revisions
+over both transports on 2026-12-24.
+
+<a name="cursor-contents-v0.1.0-sha256-82a3b1aea3d44f6b7892e788e9978c6ec18a1643f23e9bd2c71f42d0780f5f6d"></a>
+### What a cursor holds
+
+A cursor is URL-safe Base64 of compact JSON: a format number, what the
+call asked for, and the position, which inside a long item includes the
+code point where the next part starts. For the text or table of
+contents of a law it holds the law revision ID the first page received,
+so later pages are of that version. A call with `cursor` accepts only
+`size` beside it.
+
+<a name="table-of-contents-v0.1.0-sha256-36add38601211e21205a54f92ae6fa59416e9cf63bb3af942e1cc6929fc70772"></a>
+### Table of contents
+
+A table of contents is asked for with `elm=TOC`, and the reply is passed
+on. Beside each entry stands the `elm` that opens it, built from the
+names, without a leading `TOC` or a final `Label`, and the numbers of
+the XML elements that lead to the entry. An element without a number is
+named by its place among those of its kind, such as
+`SupplProvision[1]`. These `elm` values are reading notices, which
+§no-legal-advice allows.
+
+<a name="waiting-time-v0.1.0-sha256-e7affde908a025abbf85f4dc6833ec63fba1244b5d4f339ac9f5cd5212c18d2c"></a>
+### Waiting time
+
+A request to the data service waits up to 60 seconds, then the reply
+says that it failed. On 2026-12-24 the first request for a law or part
+took from 1 to 32 seconds or got no answer within 40. Of two rounds of
+the same five requests sent right after each other, the second took
+less than one second for each.
+
+<a name="request-rate-v0.1.0-sha256-0524fe6af5c44ca2626472a2f1020f0edd622e16df13a8dded2452686e8a5259"></a>
+### Request rate
+
+The default rate is one request per second.
+
+<a name="page-sizes-v0.1.0-sha256-c07b8aac1f1930aece2de16a684d2ee28f60da4c84f47768866ca415265b47fd"></a>
+### Page sizes
+
+The minimum page size starts at 1000 and the default at 4000 code
+points. Tasks 4, 5 and 6 each measure the largest overhead of a page
+that holds one item, for the kinds of reply they add, and raise the
+minimum if it is less than twice that overhead, as
+`docs/spec.md#pages-and-cursors-v3.0.0-sha256-9c1188e7f9e327423dc21a5137ce93578785d29ccb3e314d4f6bd04fe6fcb4ad`
+requires.
+
+<a name="files-that-change-v0.1.0-sha256-a1fa214762cdb67b5ab2240c884d45d5b74fac901e9252150fc80cb38a1935a5"></a>
 ## Files that change
 
 All are new. A requirement in `docs/spec.md` changes in a pull request of
@@ -105,6 +140,7 @@ its own, and this plan changes where the work departs from it.
   its default request rate, continuous checks, documentation site and
   demonstration
 
+<a name="order-of-work-v0.1.0-sha256-d3cd242bcb115acbdda74a3fefb7abfde42700d20030475db6da1f9497b5e47a"></a>
 ## Order of work
 
 Each task is one pull request, or more when it grows large. A
@@ -230,6 +266,7 @@ The checks that exist must pass, and no task waits for new ones.
 - §read-only-tools:
   `docs/spec.md#read-only-tools-v0.1.0-sha256-5c2dac3767844808cb8a51d8f5426c221ddcfd5c22795011c91ab51798f220ea`
 
+<a name="risks-v0.1.0-sha256-4bd2acff32eca0111fef6fbfa45bc400b9bad97c3176b8af9d75fb32cd5f5693"></a>
 ## Risks
 
 - One tool with 13 inputs and almost no explanation may be misused. Task
@@ -253,6 +290,7 @@ The checks that exist must pass, and no task waits for new ones.
   before the server can state the smallest accepted one. Task 4 tests this
   through a client.
 
+<a name="proof-v0.1.0-sha256-1b0bd8649b9698fa57d97d6ae7810fb560fc59ef667c8030eeb70212d415cbba"></a>
 ## Proof
 
 - Each Given-When-Then scenario of `docs/spec.md` has a test named after
@@ -263,6 +301,7 @@ The checks that exist must pass, and no task waits for new ones.
 - The measurements of tasks 1, 3, 7, 8 and 9 are recorded in
   `comparison/` with the scripts that made them.
 
+<a name="definition-of-done-v0.1.0-sha256-964d584223f1eddce2f29668011fc4bdff1fd282bbe9c01e28fedc59a65b4766"></a>
 ## Definition of done
 
 Every pull request passes the tests and `ontology/validate.sh`, and has

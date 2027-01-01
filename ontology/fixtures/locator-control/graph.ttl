@@ -45,3 +45,12 @@ ctl:unmodelledRecordListed a dg:UnmodelledStatement ;
 
 ctl:unmodelledRecordMissing a dg:UnmodelledStatement ;
     dg:locator "docs/adr/2027-01-01-gone.md#decision-v0.1.0-sha256-9999999999999999999999999999999999999999999999999999999999999999" .
+
+ctl:unmodelledPlanListed a dg:UnmodelledStatement ;
+    dg:locator "docs/plan.md#listed-v0.1.0-sha256-3333333333333333333333333333333333333333333333333333333333333333" .
+
+ctl:unmodelledPlanSubsection a dg:UnmodelledStatement ;
+    dg:locator "docs/plan.md#subsection-v0.1.0-sha256-4444444444444444444444444444444444444444444444444444444444444444" .
+
+ctl:unmodelledPlanMissing a dg:UnmodelledStatement ;
+    dg:locator "docs/plan.md#gone-section-v0.1.0-sha256-9999999999999999999999999999999999999999999999999999999999999999" .

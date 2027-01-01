@@ -107,7 +107,7 @@ dg:isAnsweredWithLessTextBy a owl:ObjectProperty ;
     rdfs:label "has a question whose recorded part or parts all together cost the assistant strictly more text to reach with the reviewed server of the pair than with" .
 
 dg:UnmodelledStatement a owl:Class ;
-    rdfs:label "statement, or part of a statement, of docs/intent.md or of a decision record in docs/adr/, that a rule alone cannot show to be met" .
+    rdfs:label "statement, or part of a statement, of docs/intent.md, of docs/plan.md or of a decision record in docs/adr/, that a rule alone cannot show to be met" .
 
 dg:locator a owl:DatatypeProperty ;
     rdfs:label "locator" .

@@ -14,18 +14,20 @@ CTL = "https://github.com/tianjianjiang/dogear-lex-mcp/shacl-control#"
 SH = rdflib.Namespace("http://www.w3.org/ns/shacl#")
 INTENT = "docs/intent.md"
 SPEC = "docs/spec.md"
+PLAN = "docs/plan.md"
 DECISION_RECORDS = "docs/adr"
 DECISION_RECORD_NAME = f"{DECISION_RECORDS}/«YYYY-MM-DD»-«name».md"
 DECISION_RECORD_LOCATOR = f"{DECISION_RECORD_NAME}#«anchor id»"
 DECIDING_HEADINGS = ("## Decision", "## Consequences")
+PLAN_HEADINGS_THAT_STATE_NOTHING = ("## Design decisions", "## Requirements cited")
 CRITERIA_HEADING = "## Success criteria"
 DECLARED_CLASSES = (DG.IndicativeStatement, DG.UseCase, DG.UnmodelledStatement)
 ANCHOR_ID = r"[a-z0-9]+(?:-[a-z0-9]+)*-v[0-9]+\.[0-9]+\.[0-9]+-sha256-[0-9a-f]{64}"
 ANCHOR_LINE = re.compile(rf'^<a name="({ANCHOR_ID})"></a>$')
 REFERENCE = re.compile(rf"^({re.escape(INTENT)})#({ANCHOR_ID})$")
 DECISION_RECORD = rf"{re.escape(DECISION_RECORDS)}/[0-9]{{4}}-[0-9]{{2}}-[0-9]{{2}}-[a-z0-9]+(?:-[a-z0-9]+)*\.md"
-UNMODELLED_REFERENCE = re.compile(rf"^({re.escape(INTENT)}|{DECISION_RECORD})#({ANCHOR_ID})$")
-TABLE_REFERENCE = re.compile(rf"^({re.escape(INTENT)}|{re.escape(SPEC)}|{DECISION_RECORD})#({ANCHOR_ID})$")
+UNMODELLED_REFERENCE = re.compile(rf"^({re.escape(INTENT)}|{re.escape(PLAN)}|{DECISION_RECORD})#({ANCHOR_ID})$")
+TABLE_REFERENCE = re.compile(rf"^({re.escape(INTENT)}|{re.escape(SPEC)}|{re.escape(PLAN)}|{DECISION_RECORD})#({ANCHOR_ID})$")
 
 
 TABLE_HEADERS = {
@@ -165,6 +167,25 @@ def decision_records(folder):
             path.read_text(encoding="utf-8").splitlines() for path in sorted(folder.glob("**/*.md*"))}
 
 
+def coverage_problems(document, lines, headings, covered):
+    problems = []
+    for position, heading in headings:
+        match = ANCHOR_LINE.match(lines[position - 1]) if position else None
+        if not match:
+            problems.append(f"heading in {document} without an anchor: {heading}")
+        elif f"{document}#{match.group(1)}" not in covered:
+            problems.append(f"section of {document} with no rule and not listed as an UnmodelledStatement: {match.group(1)}")
+    return problems
+
+
+def plan_problems(lines, covered):
+    stating = [(position, line.rstrip()) for position, line in lines_outside_fences(lines)
+               if line.startswith(("## ", "### ")) and line.rstrip() not in PLAN_HEADINGS_THAT_STATE_NOTHING]
+    if not stating:
+        return [f"no sections found in {PLAN}"]
+    return coverage_problems(PLAN, lines, stating, covered)
+
+
 def decision_record_problems(record, lines, covered):
     if not re.fullmatch(DECISION_RECORD, record):
         return [f"{record} is not named {DECISION_RECORD_NAME}"]
@@ -172,13 +193,7 @@ def decision_record_problems(record, lines, covered):
                 if line.rstrip() in DECIDING_HEADINGS]
     present = {heading for _, heading in deciding}
     problems = [f"heading missing from {record}: {heading}" for heading in DECIDING_HEADINGS if heading not in present]
-    for position, heading in deciding:
-        match = ANCHOR_LINE.match(lines[position - 1]) if position else None
-        if not match:
-            problems.append(f"heading in {record} without an anchor: {heading}")
-        elif f"{record}#{match.group(1)}" not in covered:
-            problems.append(f"section of {record} with no rule and not listed as an UnmodelledStatement: {match.group(1)}")
-    return problems
+    return problems + coverage_problems(record, lines, deciding, covered)
 
 
 def table_rows(path):
@@ -204,7 +219,7 @@ def declared_locators(graph):
                   for locator in graph.objects(individual, DG.locator))
 
 
-def locator_problems(document, records_folder, graph_paths, table_folder):
+def locator_problems(document, plan, records_folder, graph_paths, table_folder):
     anchors, unanchored = anchor_sections(document.read_text(encoding="utf-8").splitlines())
     criteria = {anchor for anchor, section in anchors.items() if section == CRITERIA_HEADING}
     problems = [f"heading in {INTENT} without an anchor: {heading}" for heading in unanchored]
@@ -228,7 +243,8 @@ def locator_problems(document, records_folder, graph_paths, table_folder):
     problems += [f"criterion with more than one individual: {a}" for a in sorted(set(cited)) if cited.count(a) > 1]
     records = decision_records(records_folder)
     spec_anchors, _ = anchor_sections((REPOSITORY / SPEC).read_text(encoding="utf-8").splitlines())
-    document_anchors = {INTENT: anchors, SPEC: spec_anchors}
+    plan_lines = plan.read_text(encoding="utf-8").splitlines()
+    document_anchors = {INTENT: anchors, SPEC: spec_anchors, PLAN: anchor_sections(plan_lines)[0]}
     document_anchors |= {record: anchor_sections(lines)[0] for record, lines in records.items()}
     declared = declared_locators(graph)
     for name, locator in declared:
@@ -236,7 +252,7 @@ def locator_problems(document, records_folder, graph_paths, table_folder):
         match = (UNMODELLED_REFERENCE if unmodelled else REFERENCE).match(locator)
         if not match:
             problems.append(f"{name} individual locator {locator!r} is a malformed anchor reference, "
-                            f"expected {INTENT}#«anchor id»{f' or {DECISION_RECORD_LOCATOR}' if unmodelled else ''}")
+                            f"expected {INTENT}#«anchor id»{f', {PLAN}#«anchor id» or {DECISION_RECORD_LOCATOR}' if unmodelled else ''}")
         elif match.group(2) not in document_anchors.get(match.group(1), {}):
             problems.append(f"{name} individual cites a missing anchor: {locator}")
     declared_names = {name for name, _ in declared}
@@ -248,6 +264,7 @@ def locator_problems(document, records_folder, graph_paths, table_folder):
     covered |= {locator for name, locator in declared if name == "UnmodelledStatement"}
     problems += [f"section of {INTENT} with no rule and not listed as an UnmodelledStatement: {anchor}"
                  for anchor in anchors if f"{INTENT}#{anchor}" not in covered]
+    problems += plan_problems(plan_lines, covered)
     for record, lines in records.items():
         problems += decision_record_problems(record, lines, covered)
     checked = 0
@@ -260,7 +277,7 @@ def locator_problems(document, records_folder, graph_paths, table_folder):
                 match = TABLE_REFERENCE.match(part)
                 if not match:
                     problems.append(f"{table} {source}: {part!r} is a malformed anchor reference, "
-                                    f"expected a URL, {INTENT}#«anchor id», {SPEC}#«anchor id» or {DECISION_RECORD_LOCATOR}")
+                                    f"expected a URL, {INTENT}#«anchor id», {SPEC}#«anchor id», {PLAN}#«anchor id» or {DECISION_RECORD_LOCATOR}")
                 elif match.group(2) not in document_anchors.get(match.group(1), {}):
                     problems.append(f"{table} {source}: row cites a missing anchor: {part}")
     if not checked:
@@ -272,7 +289,7 @@ def locator_problems(document, records_folder, graph_paths, table_folder):
 
 
 def run_locators(paths):
-    problems = locator_problems(REPOSITORY / INTENT, REPOSITORY / DECISION_RECORDS, paths, HERE)
+    problems = locator_problems(REPOSITORY / INTENT, REPOSITORY / PLAN, REPOSITORY / DECISION_RECORDS, paths, HERE)
     for problem in problems:
         print(f"  FAIL {problem}")
     return 1 if problems else 0
@@ -281,7 +298,8 @@ def run_locators(paths):
 def run_locators_negative(paths):
     control = HERE / paths[0]
     expected = sorted((control / "expected-problems.txt").read_text(encoding="utf-8").splitlines())
-    found = sorted(locator_problems(control / "intent.md.fixture", control / "adr", [control / "graph.ttl"], control))
+    found = sorted(locator_problems(control / "intent.md.fixture", control / "plan.md.fixture", control / "adr",
+                                    [control / "graph.ttl"], control))
     for problem in sorted(set(expected) - set(found)):
         print(f"  FAIL not reported: {problem}")
     for problem in sorted(set(found) - set(expected)):

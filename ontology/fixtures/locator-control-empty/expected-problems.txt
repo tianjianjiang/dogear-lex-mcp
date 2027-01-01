@@ -4,3 +4,4 @@ no IndicativeStatement locators found
 no UseCase locators found
 no UnmodelledStatement locators found
 section of docs/intent.md with no rule and not listed as an UnmodelledStatement: out-of-scope-v0.1.0-sha256-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+no sections found in docs/plan.md

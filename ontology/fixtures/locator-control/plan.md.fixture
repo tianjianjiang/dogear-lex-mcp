@@ -1,0 +1,41 @@
+# Plan: locator control
+
+## Design decisions
+
+Only introduces the sections below.
+
+<a name="ruled-v0.1.0-sha256-1111111111111111111111111111111111111111111111111111111111111111"></a>
+### Ruled
+
+Has a rule.
+
+<a name="neither-v0.1.0-sha256-2222222222222222222222222222222222222222222222222222222222222222"></a>
+### Neither
+
+Has no rule and is not listed.
+
+### Unanchored decision
+
+Has no anchor.
+
+<a name="listed-v0.1.0-sha256-3333333333333333333333333333333333333333333333333333333333333333"></a>
+## Listed
+
+Is listed.
+
+```markdown
+## Fenced example
+```
+
+## Requirements cited
+
+Only refers to requirements.
+
+## Unanchored section
+
+Has no anchor.
+
+<a name="subsection-v0.1.0-sha256-4444444444444444444444444444444444444444444444444444444444444444"></a>
+### Subsection
+
+Is listed.
