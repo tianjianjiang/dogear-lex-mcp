@@ -39,3 +39,9 @@ ctl:unmodelledMissing a dg:UnmodelledStatement ;
 
 ctl:unmodelledLine a dg:UnmodelledStatement ;
     dg:locator "docs/intent.md#line=5,6" .
+
+ctl:unmodelledRecordListed a dg:UnmodelledStatement ;
+    dg:locator "docs/adr/2027-01-01-covered.md#consequences-v0.1.0-sha256-2222222222222222222222222222222222222222222222222222222222222222" .
+
+ctl:unmodelledRecordMissing a dg:UnmodelledStatement ;
+    dg:locator "docs/adr/2027-01-01-gone.md#decision-v0.1.0-sha256-9999999999999999999999999999999999999999999999999999999999999999" .

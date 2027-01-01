@@ -55,9 +55,14 @@ ctl:unmodelledWrongDatatype a dg:UnmodelledStatement ;
     dg:coveredBy "control" .
 
 ctl:unmodelledNoReason a dg:UnmodelledStatement ;
-    dg:locator "docs/intent.md#one-v0.1.0-sha256-0000000000000000000000000000000000000000000000000000000000000000" ;
+    dg:locator "docs/adr/2027-01-01-one.md#one-v0.1.0-sha256-0000000000000000000000000000000000000000000000000000000000000000" ;
     dg:coveredBy "control" .
 
 ctl:unmodelledNoCheck a dg:UnmodelledStatement ;
     dg:locator "docs/intent.md#one-v0.1.0-sha256-0000000000000000000000000000000000000000000000000000000000000000" ;
     dg:reason "control" .
+
+ctl:unmodelledUndatedRecord a dg:UnmodelledStatement ;
+    dg:locator "docs/adr/one.md#one-v0.1.0-sha256-0000000000000000000000000000000000000000000000000000000000000000" ;
+    dg:reason "control" ;
+    dg:coveredBy "control" .

@@ -39,7 +39,7 @@ dg:UnmodelledStatementShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:datatype xsd:string ;
-        sh:pattern "^docs/intent\\.md#[a-z0-9]+(-[a-z0-9]+)*-v[0-9]+\\.[0-9]+\\.[0-9]+-sha256-[0-9a-f]{64}$" ;
+        sh:pattern "^docs/(intent|adr/[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*)\\.md#[a-z0-9]+(-[a-z0-9]+)*-v[0-9]+\\.[0-9]+\\.[0-9]+-sha256-[0-9a-f]{64}$" ;
     ] , [
         sh:path dg:reason ;
         sh:minCount 1 ;

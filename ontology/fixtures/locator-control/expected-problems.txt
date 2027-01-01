@@ -4,8 +4,8 @@ UseCase individual cites a missing anchor: docs/intent.md#gone-case-v0.1.0-sha25
 UseCase individual locator 'docs/intent.md#line=3,4' is a malformed anchor reference, expected docs/intent.md#«anchor id»
 criterion heading in docs/intent.md without an individual: second-v0.1.0-sha256-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
 criterion with more than one individual: first-v0.1.0-sha256-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-decision-axioms.tsv X01: 'docs/intent.md#L5' is a malformed anchor reference, expected a URL, docs/intent.md#«anchor id» or docs/spec.md#«anchor id»
-decision-axioms.tsv X05: 'docs/spec.md#L5' is a malformed anchor reference, expected a URL, docs/intent.md#«anchor id» or docs/spec.md#«anchor id»
+decision-axioms.tsv X01: 'docs/intent.md#L5' is a malformed anchor reference, expected a URL, docs/intent.md#«anchor id», docs/spec.md#«anchor id» or docs/adr/«YYYY-MM-DD»-«name».md#«anchor id»
+decision-axioms.tsv X05: 'docs/spec.md#L5' is a malformed anchor reference, expected a URL, docs/intent.md#«anchor id», docs/spec.md#«anchor id» or docs/adr/«YYYY-MM-DD»-«name».md#«anchor id»
 decision-axioms.tsv X06: row cites a missing anchor: docs/spec.md#second-v0.1.0-sha256-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
 decision-axioms.tsv X04: row cites a missing anchor: docs/intent.md#fenced-v0.1.0-sha256-ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
 heading in docs/intent.md without an anchor: ### Something else without an anchor
@@ -16,5 +16,14 @@ individual without a criterion in docs/intent.md: docs/intent.md#something-v0.1.
 out-of-graph-checks.tsv X02: row cites a missing anchor: docs/intent.md#second-v0.1.0-sha256-dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
 individual with a locator but none of the declared kinds: https://github.com/tianjianjiang/dogear-lex-mcp/locator-control#caseKindTypo
 UnmodelledStatement individual cites a missing anchor: docs/intent.md#gone-statement-v0.1.0-sha256-9999999999999999999999999999999999999999999999999999999999999999
-UnmodelledStatement individual locator 'docs/intent.md#line=5,6' is a malformed anchor reference, expected docs/intent.md#«anchor id»
+UnmodelledStatement individual locator 'docs/intent.md#line=5,6' is a malformed anchor reference, expected docs/intent.md#«anchor id» or docs/adr/«YYYY-MM-DD»-«name».md#«anchor id»
 section of docs/intent.md with no rule and not listed as an UnmodelledStatement: second-v0.1.0-sha256-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+UnmodelledStatement individual cites a missing anchor: docs/adr/2027-01-01-gone.md#decision-v0.1.0-sha256-9999999999999999999999999999999999999999999999999999999999999999
+decision-axioms.tsv X10: row cites a missing anchor: docs/adr/2027-01-01-covered.md#decision-v0.1.0-sha256-9999999999999999999999999999999999999999999999999999999999999999
+section of docs/adr/2027-01-01-uncovered.md with no rule and not listed as an UnmodelledStatement: decision-v0.1.0-sha256-1111111111111111111111111111111111111111111111111111111111111111
+heading in docs/adr/2027-01-01-uncovered.md without an anchor: ## Consequences
+heading missing from docs/adr/2027-01-01-incomplete.md: ## Consequences
+decision-axioms.tsv X13: row cites a missing anchor: docs/adr/2027-01-01-gone.md#decision-v0.1.0-sha256-9999999999999999999999999999999999999999999999999999999999999999
+heading in docs/adr/2027-01-01-repeated.md without an anchor: ## Decision
+docs/adr/undated.md is not named docs/adr/«YYYY-MM-DD»-«name».md
+docs/adr/folder/2027-01-01-nested.md is not named docs/adr/«YYYY-MM-DD»-«name».md

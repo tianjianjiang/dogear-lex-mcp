@@ -1,3 +1,4 @@
 source	locator	check	why the graph cannot hold it	where it runs
 X02	docs/intent.md#second-v0.1.0-sha256-dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd	control	control	control
 X03	https://example.org/only-a-url	control	control	control
+X14	docs/adr/2027-01-01-uncovered.md#decision-v0.1.0-sha256-1111111111111111111111111111111111111111111111111111111111111111	control	control	control
