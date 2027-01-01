@@ -14,6 +14,7 @@ ctl:useCaseWrongDatatype	dg:UseCaseShape	dg:locator	Datatype
 ctl:unmodelledNoLocator	dg:UnmodelledStatementShape	dg:locator	MinCount
 ctl:unmodelledTwoLocators	dg:UnmodelledStatementShape	dg:locator	MaxCount
 ctl:unmodelledWrongDocument	dg:UnmodelledStatementShape	dg:locator	Pattern
+ctl:unmodelledUndatedRecord	dg:UnmodelledStatementShape	dg:locator	Pattern
 ctl:unmodelledWrongDatatype	dg:UnmodelledStatementShape	dg:locator	Datatype
 ctl:unmodelledNoReason	dg:UnmodelledStatementShape	dg:reason	MinCount
 ctl:unmodelledNoCheck	dg:UnmodelledStatementShape	dg:coveredBy	MinCount
