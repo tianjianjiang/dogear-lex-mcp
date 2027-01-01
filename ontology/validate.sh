@@ -73,16 +73,16 @@ anchor_control() {
 }
 
 py_cmd=(uv run --quiet --no-project --with rdflib==7.6.0 --with pyshacl==0.40.1 --with owlready2==0.51 python -I check.py)
-graph=(intent.ttl spec.ttl)
+graph=(intent.ttl spec.ttl plan.ttl)
 
 echo "== Anchors: verify-anchors.sh ($verify_anchors_source) on this checkout, and its negative control"
 expect "Every anchor and document reference in the tracked Markdown matches" 0 " 0 problems" sh "$verify_anchors" ..
 expect "verify-anchors.sh reports the problems planted in fixtures/anchor-control" 0 "every expected problem reported" anchor_control
 
-echo "== Closed world: SHACL on the success criteria, indicative statements, use cases and statements listed as dg:UnmodelledStatement, and every success criterion of docs/intent.md has exactly one individual, every anchored section of docs/intent.md has a rule in decision-axioms.tsv or is listed in intent.ttl with the reason and the check that covers it, every decision record in docs/adr/ is named by its date and has an anchored Decision section and an anchored Consequences section that meet the same condition, every docs/intent.md reference in the graph and the tables names an anchor of docs/intent.md, every docs/spec.md reference in the tables names an anchor of docs/spec.md, every docs/adr/ reference in the graph and the tables names an anchor of that decision record"
+echo "== Closed world: SHACL on the success criteria, indicative statements, use cases and statements listed as dg:UnmodelledStatement, and every success criterion of docs/intent.md has exactly one individual, every anchored section of docs/intent.md has a rule in decision-axioms.tsv or is listed in intent.ttl with the reason and the check that covers it, every section of docs/plan.md, other than the introduction to Design decisions and the list Requirements cited, is anchored and has a rule or is listed in plan.ttl in the same way, every decision record in docs/adr/ is named by its date and has an anchored Decision section and an anchored Consequences section that meet the same condition, every docs/intent.md reference in the graph and the tables names an anchor of docs/intent.md, every docs/spec.md reference in the tables names an anchor of docs/spec.md, every docs/plan.md reference in the graph and the tables names an anchor of docs/plan.md, every docs/adr/ reference in the graph and the tables names an anchor of that decision record"
 expect "SHACL on the success criteria, indicative statements, use cases and statements listed as dg:UnmodelledStatement" 0 "conforms True" "${py_cmd[@]}" shacl "${graph[@]}"
 expect "SHACL flags every bad node in fixtures/shacl-invalid.ttl for the node, shape, path and constraint listed in expected-violations.tsv" 0 "every bad node flagged" "${py_cmd[@]}" shacl-negative fixtures/shacl-invalid.ttl
-expect "Locators match docs/intent.md, docs/spec.md and docs/adr/, and every anchored section of docs/intent.md, and every Decision and Consequences section of a decision record, has a rule or a listed reason" 0 "; 0 problems" "${py_cmd[@]}" locators "${graph[@]}"
+expect "Locators match docs/intent.md, docs/spec.md, docs/plan.md and docs/adr/, and every anchored section of docs/intent.md, every section of docs/plan.md that states something, and every Decision and Consequences section of a decision record, has a rule or a listed reason" 0 "; 0 problems" "${py_cmd[@]}" locators "${graph[@]}"
 expect "Locator check reports every problem planted in fixtures/locator-control" 0 "every expected problem reported" "${py_cmd[@]}" locators-negative fixtures/locator-control
 expect "Locator check reports the empty inputs planted in fixtures/locator-control-empty" 0 "every expected problem reported" "${py_cmd[@]}" locators-negative fixtures/locator-control-empty
 expect "Locator check reports the use case kind missing beside an indicative statement in fixtures/locator-control-indicative-only" 0 "every expected problem reported" "${py_cmd[@]}" locators-negative fixtures/locator-control-indicative-only
@@ -91,7 +91,7 @@ expect "Locator check reports the indicative statement kind missing beside a use
 echo "== Open world: HermiT OWL 2 DL consistency with no unsatisfiable class, and one negative control per subject of each row of decision-axioms.tsv, run with the graph of its own document. Each never-relates and must-relate rule of the intent must also follow from the spec graph alone"
 expect "Every file the reasoner reads declares the terms it uses, because the reasoner ignores some statements with an undeclared term and does not say so" 0 "undeclared terms: \[\]" "${py_cmd[@]}" declarations "${graph[@]}" fixtures/dl-*.ttl fixtures/removed-*.ttl fixtures/unsatisfiable-control.ttl
 expect "The declaration check reports the undeclared class and property planted in fixtures/undeclared-control.ttl" 1 "ontology#Cursor'.*ontology#offers'\]" "${py_cmd[@]}" declarations fixtures/undeclared-control.ttl
-expect "HermiT on the intent and spec graphs: consistent, no unsatisfiable class" 0 "HermiT: consistent; unsatisfiable classes: \[\]" "${py_cmd[@]}" hermit "${graph[@]}"
+expect "HermiT on the intent, spec and plan graphs: consistent, no unsatisfiable class" 0 "HermiT: consistent; unsatisfiable classes: \[\]" "${py_cmd[@]}" hermit "${graph[@]}"
 expect "HermiT reports the unsatisfiable class planted in fixtures/unsatisfiable-control.ttl" 1 "unsatisfiable-control#Empty'" "${py_cmd[@]}" hermit "${graph[@]}" fixtures/unsatisfiable-control.ttl
 expect "DL controls are exactly the ones generated from decision-axioms.tsv" 0 "0 problems" python3 -I make_dl_fixtures.py check
 dl_controls=0

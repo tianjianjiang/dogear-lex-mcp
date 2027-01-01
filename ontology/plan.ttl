@@ -1,0 +1,77 @@
+@prefix dg: <https://github.com/tianjianjiang/dogear-lex-mcp/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+dg:UnmodelledStatement a owl:Class .
+dg:locator a owl:DatatypeProperty .
+dg:reason a owl:DatatypeProperty .
+dg:coveredBy a owl:DatatypeProperty .
+
+dg:planStatement01 a dg:UnmodelledStatement ;
+    dg:locator "docs/plan.md#one-tool-v0.1.0-sha256-73c51975a19a7d3f7d806f319bd2cf0730bf080fb92cff9eb5f14734c00d975c" ;
+    dg:reason "Whether one tool keeps the fixed overhead below that of every server of the comparison set is found by counting, and whether an assistant can use it is found by trial" ;
+    dg:coveredBy "test of docs/spec.md §small-footprint, plan task 3, and the trial of plan task 7" .
+
+dg:planStatement02 a dg:UnmodelledStatement ;
+    dg:locator "docs/plan.md#what-a-call-does-v0.1.0-sha256-843eeca773ec50bb169dd4946430411d287a5dfcf5f798abbf589f3c5cd6597c" ;
+    dg:reason "Whether each row of the table gives the result it names, and any other combination an error, is found by calling the server" ;
+    dg:coveredBy "tests of src/dogear_lex_mcp/server.py, plan tasks 2 and 4 to 6" .
+
+dg:planStatement03 a dg:UnmodelledStatement ;
+    dg:locator "docs/plan.md#errors-passed-on-v0.1.0-sha256-b0bb9fd1dccf6ee828ba684fa567749a3c653a0724d043a4495dac2ae22400cb" ;
+    dg:reason "Whether an error carries the data service's code and message, and quotes its OpenAPI document where the plan says so, is found by comparing the error with both" ;
+    dg:coveredBy "test of docs/spec.md §failure-said, plan task 2, and tests of src/dogear_lex_mcp/egov.py, plan tasks 2, 5 and 6" .
+
+dg:planStatement04 a dg:UnmodelledStatement ;
+    dg:locator "docs/plan.md#python-and-mcp-package-v0.1.0-sha256-9922314d5a50a927efc7ceeac983e246410d27ebe7870964bc49626ad67d16a8" ;
+    dg:reason "Whether the package takes the definition as written and answers both protocol revisions over both transports is found by running it" ;
+    dg:coveredBy "test of docs/spec.md §protocol-revisions and tests of src/dogear_lex_mcp/server.py, plan task 2" .
+
+dg:planStatement05 a dg:UnmodelledStatement ;
+    dg:locator "docs/plan.md#cursor-contents-v0.1.0-sha256-82a3b1aea3d44f6b7892e788e9978c6ec18a1643f23e9bd2c71f42d0780f5f6d" ;
+    dg:reason "Whether a cursor holds what continuing needs, and is accepted only alone or with a page size, is found by opening cursors with and without other inputs" ;
+    dg:coveredBy "tests of docs/spec.md §continue-in-a-later-conversation and §one-way-to-continue, and tests of src/dogear_lex_mcp/pages.py and src/dogear_lex_mcp/server.py, plan tasks 4 to 6" .
+
+dg:planStatement06 a dg:UnmodelledStatement ;
+    dg:locator "docs/plan.md#table-of-contents-v0.1.0-sha256-36add38601211e21205a54f92ae6fa59416e9cf63bb3af942e1cc6929fc70772" ;
+    dg:reason "Whether the reply is passed on is found by comparing it with what the data service gives, and whether each elm opens its entry is found by asking for that part" ;
+    dg:coveredBy "test of docs/spec.md §table-of-contents-alone and tests of src/dogear_lex_mcp/items.py, plan task 5" .
+
+dg:planStatement07 a dg:UnmodelledStatement ;
+    dg:locator "docs/plan.md#waiting-time-v0.1.0-sha256-e7affde908a025abbf85f4dc6833ec63fba1244b5d4f339ac9f5cd5212c18d2c" ;
+    dg:reason "Whether a request that gets no answer within 60 seconds ends in a reply that says it failed is found by leaving one unanswered" ;
+    dg:coveredBy "tests of src/dogear_lex_mcp/egov.py, plan task 2" .
+
+dg:planStatement08 a dg:UnmodelledStatement ;
+    dg:locator "docs/plan.md#request-rate-v0.1.0-sha256-0524fe6af5c44ca2626472a2f1020f0edd622e16df13a8dded2452686e8a5259" ;
+    dg:reason "Whether the server sends at most one request per second when no other rate is configured is found by timing its requests" ;
+    dg:coveredBy "test of docs/spec.md §gentle-on-the-data-service and tests of src/dogear_lex_mcp/egov.py, plan task 2" .
+
+dg:planStatement09 a dg:UnmodelledStatement ;
+    dg:locator "docs/plan.md#page-sizes-v0.1.0-sha256-c07b8aac1f1930aece2de16a684d2ee28f60da4c84f47768866ca415265b47fd" ;
+    dg:reason "Whether the minimum page size is at least twice the largest overhead of a page that holds one item is found by measuring" ;
+    dg:coveredBy "measurements of plan tasks 4 to 6, and tests of docs/spec.md §default-page-size and §page-size-below-minimum, plan task 6" .
+
+dg:planStatement10 a dg:UnmodelledStatement ;
+    dg:locator "docs/plan.md#files-that-change-v0.1.0-sha256-a1fa214762cdb67b5ab2240c884d45d5b74fac901e9252150fc80cb38a1935a5" ;
+    dg:reason "Whether the files change as listed is found by reading each pull request" ;
+    dg:coveredBy "review of every pull request" .
+
+dg:planStatement11 a dg:UnmodelledStatement ;
+    dg:locator "docs/plan.md#order-of-work-v0.1.0-sha256-d3cd242bcb115acbdda74a3fefb7abfde42700d20030475db6da1f9497b5e47a" ;
+    dg:reason "Whether a task is done is found by checking its Done when condition" ;
+    dg:coveredBy "review of the pull request of each task" .
+
+dg:planStatement12 a dg:UnmodelledStatement ;
+    dg:locator "docs/plan.md#risks-v0.1.0-sha256-4bd2acff32eca0111fef6fbfa45bc400b9bad97c3176b8af9d75fb32cd5f5693" ;
+    dg:reason "Whether a risk comes true is found only by doing the work it concerns" ;
+    dg:coveredBy "plan tasks 3, 4 and 7" .
+
+dg:planStatement13 a dg:UnmodelledStatement ;
+    dg:locator "docs/plan.md#proof-v0.1.0-sha256-1b0bd8649b9698fa57d97d6ae7810fb560fc59ef667c8030eeb70212d415cbba" ;
+    dg:reason "Whether each scenario except that of §no-legal-advice has a test, and each measurement a record, is found by comparing the tests with docs/spec.md and the records with the plan" ;
+    dg:coveredBy "review of the pull request of each task" .
+
+dg:planStatement14 a dg:UnmodelledStatement ;
+    dg:locator "docs/plan.md#definition-of-done-v0.1.0-sha256-964d584223f1eddce2f29668011fc4bdff1fd282bbe9c01e28fedc59a65b4766" ;
+    dg:reason "Whether a pull request passes the tests and the checks, and leaves no finding open that breaks what its task asks for, is found by running them and reading its review" ;
+    dg:coveredBy "tests, ontology/validate.sh and review of every pull request" .
